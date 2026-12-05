@@ -81,5 +81,8 @@
   "Why not rewrite ESLint in Rust?": "ESLint を Rust で書き直してみてはいかがでしょうか?",
   "Claude refuses to share information on Dario Amodei's wife": "クロード、ダリオ・アモデイの妻に関する情報共有を拒否",
   "What broke when I enabled PQC for Git and SSH": "Git と SSH に対して PQC を有効にすると問題が発生しました",
-  "Drop the FFN – A Column Attention Transformer for TinyStories": "Drop the FFN – TinyStories 用の列アテンショントランスフォーマー"
+  "Drop the FFN – A Column Attention Transformer for TinyStories": "Drop the FFN – TinyStories 用の列アテンショントランスフォーマー",
+  "Reinforcement Learning from Verifiable Rewards (eBook)": "検証可能な報酬からの強化学習 (eBook)",
+  "AI Cyberattack on the Government of Canada has left defence vulnerable": "カナダ政府に対する AI サイバー攻撃により防衛が脆弱に",
+  "Show HN: Scene.p10node – A handbook of camera angles, shots and film technique": "Show HN: Scene.p10node – カメラアングル、ショット、フィルムテクニックのハンドブック"
 }
