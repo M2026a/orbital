@@ -162,6 +162,7 @@ footer { color: var(--muted); }
   .stat .label { white-space: nowrap; }
   .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: 0 0 auto; white-space: nowrap; }
   .card h3 { font-size: 16px; }
   .summary { font-size: 14.5px; }
   .orb-more-btn .orb-more-label { display: none; }

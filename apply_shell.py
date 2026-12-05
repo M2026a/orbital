@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from datetime import datetime, timedelta
 from html import escape
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -131,6 +132,56 @@ def parse_cards(html: str) -> List[Dict[str, Any]]:
     return cards
 
 
+PANEL_SPLIT_RE = re.compile(r"<section class='category-panel'>")
+PANEL_HEAD_RE = re.compile(r"<h2>(.*?)</h2>")
+MINI_SPLIT_RE = re.compile(r"<div class='mini-item'")
+MINI_LINK_RE = re.compile(r"<a href='([^']*)'[^>]*>(.*?)</a>", re.S)
+MINI_JA_RE = re.compile(r"<span class='lang-ja[^']*'>(.*?)</span>", re.S)
+MINI_EN_RE = re.compile(r"<span class='lang-en[^']*'>(.*?)</span>", re.S)
+MINI_META_RE = re.compile(r"<div class='mini-meta'>(.*?)</div>", re.S)
+MINI_REGION_RE = re.compile(r"data-region='([^']*)'")
+MINI_SCORE_RE = re.compile(r"★\s*(\d+)")
+MINI_DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2})")
+
+
+def parse_mini_items(html: str) -> List[Dict[str, Any]]:
+    """Category-panel pages (sports, health, watch): short lists per category."""
+    items, seen = [], set()
+    for panel in PANEL_SPLIT_RE.split(html)[1:]:
+        panel = panel.split("</section>", 1)[0]
+        head = PANEL_HEAD_RE.search(panel)
+        category = TAG_RE.sub("", head.group(1)).strip() if head else ""
+        for chunk in MINI_SPLIT_RE.split(panel)[1:]:
+            link = MINI_LINK_RE.search(chunk)
+            if not link or link.group(1) in ("#", "") or link.group(1) in seen:
+                continue
+            inner = link.group(2)
+            ja, en = MINI_JA_RE.search(inner), MINI_EN_RE.search(inner)
+            title = (ja and TAG_RE.sub("", ja.group(1)).strip()) or (en and TAG_RE.sub("", en.group(1)).strip()) \
+                or TAG_RE.sub("", inner).strip()
+            meta = MINI_META_RE.search(chunk)
+            meta_text = meta.group(1) if meta else ""
+            score = MINI_SCORE_RE.search(meta_text)
+            when = MINI_DATE_RE.search(meta_text)
+            region = MINI_REGION_RE.search(chunk)
+            seen.add(link.group(1))
+            items.append({
+                "title": title, "summary": "", "link": link.group(1), "source": category,
+                "themes": [category] if category else [],
+                "overseas": bool(region) and region.group(1) not in ("JP", "ja"),
+                "new": False, "score": float(score.group(1)) if score else 0.0,
+                "when": when.group(1) if when else "",
+            })
+    # no "new" flag on these pages: treat the last 24 hours before the newest item as new
+    stamps = sorted(i["when"] for i in items if i["when"])
+    if stamps:
+        latest = datetime.strptime(stamps[-1], "%Y-%m-%d %H:%M")
+        for i in items:
+            if i["when"]:
+                i["new"] = latest - datetime.strptime(i["when"], "%Y-%m-%d %H:%M") <= timedelta(hours=24)
+    return items
+
+
 def pick_top(cards: List[Dict[str, Any]], n: int = 3) -> List[Dict[str, Any]]:
     pool = [c for c in cards if c["new"]] or cards
     pool = sorted(pool, key=lambda c: (c["score"], c["when"]), reverse=True)
@@ -164,7 +215,8 @@ def build_brief(cards: List[Dict[str, Any]]) -> str:
     items = []
     for i, c in enumerate(pick_top(cards), 1):
         summary = c["summary"]
-        meta = " · ".join(x for x in (escape(c["source"]), c["when"][5:].replace("-", "/")) if x)
+        source = "" if c["themes"] and c["source"] == c["themes"][0] else escape(c["source"])
+        meta = " · ".join(x for x in (source, c["when"][5:].replace("-", "/")) if x)
         theme = f'<span class="orb-brief-theme">{escape(c["themes"][0])}</span>' if c["themes"] else ""
         items.append(
             f'<li><a href="{c["link"]}" target="_blank" rel="noopener noreferrer">'
@@ -181,7 +233,7 @@ def build_brief(cards: List[Dict[str, Any]]) -> str:
 
 
 def add_brief(html: str) -> str:
-    cards = parse_cards(html)
+    cards = parse_cards(html) or parse_mini_items(html)
     if len(cards) < 5 or not MAIN_OPEN_RE.search(html):
         return html
     brief = build_brief(cards)
