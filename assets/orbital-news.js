@@ -12,6 +12,8 @@
     if (!panel || panel.querySelector('.orb-fbar')) return;
 
     var rows = Array.prototype.slice.call(panel.querySelectorAll(':scope > .filters'));
+    // two rows fit on screen as they are (e.g. Takarazuka B: theme + troupe); only fold longer sets
+    if (rows.length < 3) return;
     var search = panel.querySelector('.search');
     var key = 'orb-more:' + location.pathname;
 
