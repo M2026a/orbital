@@ -3,278 +3,431 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intelligence Suite</title>
+<title>ORBITAL</title>
+<meta name="description" content="意思決定支援・情報収集ダッシュボード">
+<meta name="theme-color" content="#07090f">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <style>
+:root {
+  --bg: #07090f;
+  --panel: #0f1420;
+  --panel-hi: #151c2c;
+  --line: #1f2838;
+  --text: #eef3ff;
+  --muted: #8b96ad;
+  --dim: #5d6880;
+  --blue: #7aa8ff;
+  --amber: #ffb547;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-  font-family: Arial, sans-serif;
-  background: #111;
-  color: #fff;
   margin: 0;
-  padding: 20px;
-  font-size: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
 }
-
-.header {
-  margin-bottom: 30px;
+.sky {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: radial-gradient(1200px 600px at 85% -10%, rgba(122,168,255,.12), transparent 60%),
+              radial-gradient(900px 500px at -10% 110%, rgba(255,181,71,.06), transparent 60%);
 }
-
-.title {
-  font-size: 32px;
-  font-weight: bold;
+.sky .ring {
+  position: absolute; left: 50%; top: -340px; border: 1px solid rgba(122,168,255,.08); border-radius: 50%;
+  transform: translateX(-50%) rotate(-12deg);
 }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 40px 28px 64px; }
 
-.subtitle {
-  color: #aaa;
-  margin-top: 5px;
-  font-size: 14px;
+.hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.brand { display: flex; align-items: center; gap: 18px; }
+.mark { width: 76px; height: 76px; flex: none; overflow: visible; }
+.mark .orbit-a { fill: none; stroke: var(--blue); stroke-width: 3; }
+.mark .orbit-b { fill: none; stroke: var(--blue); stroke-opacity: .25; stroke-width: 1.5; }
+.mark .core { fill: var(--text); }
+.mark .sat { fill: var(--amber); }
+.wordmark { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: .32em; line-height: 1; margin-right: -.32em; }
+.tagline { margin: 10px 0 0; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat { background: rgba(15,20,32,.7); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; min-width: 96px; }
+.stat b { display: block; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--dim); font-size: 11px; letter-spacing: .08em; }
+.stat.live b::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-right: 7px; vertical-align: middle; box-shadow: 0 0 0 3px rgba(74,222,128,.15); }
+
+.search { position: relative; margin-bottom: 34px; }
+.search input {
+  width: 100%; height: 48px; padding: 0 16px 0 44px; font: inherit; font-size: 15px; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; outline: none; transition: border-color .15s, box-shadow .15s;
 }
+.search input::placeholder { color: var(--dim); }
+.search input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(122,168,255,.12); }
+.search svg { position: absolute; left: 15px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); stroke: var(--dim); fill: none; stroke-width: 2; }
+.search kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font: 11px/1 inherit; color: var(--dim); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; }
 
-.update {
-  color: #777;
-  font-size: 12px;
-  margin-top: 5px;
-}
+.section { margin-bottom: 38px; }
+.section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.section-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); align-self: center; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.section h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.section-en { color: var(--dim); font-size: 11px; letter-spacing: .16em; }
+.section-count { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 
-.section {
-  margin-bottom: 32px;
-}
-
-.section h2 {
-  border-left: 4px solid #4da3ff;
-  padding-left: 10px;
-  font-size: 18px;
-  margin-bottom: 14px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}
-
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
 .card {
-  background: #1a1a1a;
-  padding: 16px;
-  border-radius: 12px;
-  text-decoration: none;
-  color: #fff;
-  border: 1px solid #222;
-  transition: 0.2s;
-  display: block;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 76px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  color: var(--text); text-decoration: none; position: relative; overflow: hidden;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
 }
+.card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); opacity: 0; transition: opacity .18s; }
+.card:hover, .card:focus-visible { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: var(--panel-hi); outline: none; }
+.card:hover::before, .card:focus-visible::before { opacity: 1; }
+.card-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; border-radius: 12px; background: var(--accent-soft); }
+.card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.card-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.card-arrow { color: var(--dim); font-size: 16px; transition: transform .18s, color .18s; }
+.card:hover .card-arrow, .card:focus-visible .card-arrow { color: var(--accent); transform: translateX(3px); }
+.card.is-missing { opacity: .45; pointer-events: none; }
+.missing-badge { display: inline-block; margin-top: 4px; color: #ff8080; font-size: 11px; }
+.card.is-hidden, .section.is-hidden { display: none; }
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: #4da3ff;
-}
+.empty { display: none; text-align: center; color: var(--muted); padding: 40px 0; }
+.empty.is-shown { display: block; }
 
-.card-title {
-  font-size: 16px;
-  font-weight: bold;
-  line-height: 1.4;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.card-icon {
-  font-size: 20px;
-  line-height: 1;
-}
-
-.card-sub {
-  font-size: 13px;
-  color: #aaa;
-  margin-top: 6px;
-  line-height: 1.4;
-}
-
-.missing-badge {
-  color: #ff6666;
-  font-size: 11px;
-  margin-top: 6px;
-}
+.foot { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--dim); font-size: 12px; }
 
 @media (max-width: 768px) {
-  body { padding: 16px; font-size: 18px; }
-  .title { font-size: 36px; }
-  .subtitle { font-size: 16px; }
-  .update { font-size: 14px; }
-  .section h2 { font-size: 24px; }
-  .grid { grid-template-columns: 1fr; gap: 14px; }
-  .card { padding: 20px; }
-  .card-title { font-size: 22px; }
-  .card-icon { font-size: 24px; }
-  .card-sub { font-size: 16px; }
-  .missing-badge { font-size: 13px; }
+  body { font-size: 16px; }
+  .wrap { padding: 28px 16px 48px; }
+  .hero { margin-bottom: 26px; }
+  .mark { width: 60px; height: 60px; }
+  .wordmark { font-size: 32px; }
+  .stats { width: 100%; }
+  .stat { flex: 1; min-width: 0; padding: 10px 12px; }
+  .stat span { font-size: 10px; letter-spacing: .03em; white-space: nowrap; }
+  .search kbd { display: none; }
+  .grid { grid-template-columns: 1fr; gap: 10px; }
+  .card { min-height: 72px; }
+  .card-title { font-size: 17px; }
+  .card-sub { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-arrow { transition: none; }
 }
 </style>
 </head>
-
 <body>
+<div class="sky" aria-hidden="true"><span class="ring" style="width:900px;height:450px"></span><span class="ring" style="width:1300px;height:650px"></span><span class="ring" style="width:1750px;height:875px"></span></div>
 
-<div class="header">
-  <div class="title">Intelligence Suite</div>
-  <div class="subtitle">意思決定支援・情報収集ダッシュボード</div>
-  <div class="update">更新日時：2026-12-05 15:03</div>
-</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="brand">
+    <svg class="mark" viewBox="-44 -44 88 88" aria-hidden="true">
+      <ellipse class="orbit-b" rx="38" ry="14" transform="rotate(32)"/>
+      <ellipse id="orbit-a" class="orbit-a" rx="38" ry="14" transform="rotate(-28)"/>
+      <circle class="core" r="11"/>
+      <g transform="rotate(-28)"><circle class="sat" r="5.5"><animateMotion dur="9s" repeatCount="indefinite" path="M38,0 A38,14 0 1,1 -38,0 A38,14 0 1,1 38,0"/></circle></g>
+    </svg>
+      <div>
+        <h1 class="wordmark">ORBITAL</h1>
+        <p class="tagline">意思決定支援・情報収集ダッシュボード</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>23</b><span>TOOLS</span></div>
+      <div class="stat"><b>3</b><span>ORBITS</span></div>
+      <div class="stat live"><b>21:02</b><span>UPDATED 2026.12.05</span></div>
+    </div>
+  </header>
 
-<div class="section">
-  <h2>■ 業務 / IT / 戦略</h2>
-  <div class="grid">
-    <a class="card" href="ai_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🤖</span>AI News +</div>
-      <div class="card-sub">AI情報収集</div>
-      
-    </a>
-
-    <a class="card" href="it_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🖥️</span>IT News +</div>
-      <div class="card-sub">IT業界ニュース</div>
-      
-    </a>
-
-    <a class="card" href="IdeaTrendEngine/output/index_im.html" style="">
-      <div class="card-title"><span class="card-icon">💡</span>Idea Trend Engine</div>
-      <div class="card-sub">改善アイデア</div>
-      
-    </a>
-
-    <a class="card" href="Strategic_IT_Suite/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🧭</span>Strategic IT Suite</div>
-      <div class="card-sub">リスク / 戦略</div>
-      
-    </a>
-
-    <a class="card" href="executive_signal/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">📊</span>Executive Signal</div>
-      <div class="card-sub">経営シグナル分析</div>
-      
-    </a>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="ツールを検索（例: 半導体、カメラ、AI）" aria-label="ツールを検索" autocomplete="off">
+    <kbd>/</kbd>
   </div>
-</div>
 
-<div class="section">
-  <h2>■ 市場 / 業界</h2>
-  <div class="grid">
-    <a class="card" href="smart_news_viewer/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">📰</span>Smart News Viewer</div>
-      <div class="card-sub">総合ニュース</div>
-      
-    </a>
+  <section class="section" style="--accent:#7aa8ff">
+    <header class="section-head">
+      <span class="section-dot" aria-hidden="true"></span>
+      <h2>業務 / IT / 戦略</h2>
+      <span class="section-en">BUSINESS &amp; TECH</span>
+      <span class="section-count">5</span>
+    </header>
+    <div class="grid">
+      <a class="card" href="ai_plus/output/index.html" data-search="ai news + ai情報収集">
+        <span class="card-icon" aria-hidden="true">🤖</span>
+        <span class="card-body">
+          <span class="card-title">AI News +</span>
+          <span class="card-sub">AI情報収集</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="it_plus/output/index.html" data-search="it news + it業界ニュース">
+        <span class="card-icon" aria-hidden="true">🖥️</span>
+        <span class="card-body">
+          <span class="card-title">IT News +</span>
+          <span class="card-sub">IT業界ニュース</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="IdeaTrendEngine/output/index_im.html" data-search="idea trend engine 改善アイデア">
+        <span class="card-icon" aria-hidden="true">💡</span>
+        <span class="card-body">
+          <span class="card-title">Idea Trend Engine</span>
+          <span class="card-sub">改善アイデア</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="Strategic_IT_Suite/output/index.html" data-search="strategic it suite リスク / 戦略">
+        <span class="card-icon" aria-hidden="true">🧭</span>
+        <span class="card-body">
+          <span class="card-title">Strategic IT Suite</span>
+          <span class="card-sub">リスク / 戦略</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="executive_signal/output/index.html" data-search="executive signal 経営シグナル分析">
+        <span class="card-icon" aria-hidden="true">📊</span>
+        <span class="card-body">
+          <span class="card-title">Executive Signal</span>
+          <span class="card-sub">経営シグナル分析</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
 
-    <a class="card" href="market_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">📈</span>Market +</div>
-      <div class="card-sub">市場分析</div>
-      
-    </a>
+  <section class="section" style="--accent:#4fd1c5">
+    <header class="section-head">
+      <span class="section-dot" aria-hidden="true"></span>
+      <h2>市場 / 業界</h2>
+      <span class="section-en">MARKETS &amp; INDUSTRY</span>
+      <span class="section-count">6</span>
+    </header>
+    <div class="grid">
+      <a class="card" href="smart_news_viewer/output/index.html" data-search="smart news viewer 総合ニュース">
+        <span class="card-icon" aria-hidden="true">📰</span>
+        <span class="card-body">
+          <span class="card-title">Smart News Viewer</span>
+          <span class="card-sub">総合ニュース</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="market_plus/output/index.html" data-search="market + 市場分析">
+        <span class="card-icon" aria-hidden="true">📈</span>
+        <span class="card-body">
+          <span class="card-title">Market +</span>
+          <span class="card-sub">市場分析</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="auto_industry_suite/output/index.html" data-search="auto industry 自動車">
+        <span class="card-icon" aria-hidden="true">🚗</span>
+        <span class="card-body">
+          <span class="card-title">Auto Industry</span>
+          <span class="card-sub">自動車</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="memory_market_plus/output/index.html" data-search="memory market + 半導体">
+        <span class="card-icon" aria-hidden="true">🧠</span>
+        <span class="card-body">
+          <span class="card-title">Memory Market +</span>
+          <span class="card-sub">半導体</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="pc_industry_suite/output/index.html" data-search="pc industry pc / gpu">
+        <span class="card-icon" aria-hidden="true">💻</span>
+        <span class="card-body">
+          <span class="card-title">PC Industry</span>
+          <span class="card-sub">PC / GPU</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="camera_industry_suite/output/index.html" data-search="camera industry カメラ">
+        <span class="card-icon" aria-hidden="true">📷</span>
+        <span class="card-body">
+          <span class="card-title">Camera Industry</span>
+          <span class="card-sub">カメラ</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
 
-    <a class="card" href="auto_industry_suite/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🚗</span>Auto Industry</div>
-      <div class="card-sub">自動車</div>
-      
-    </a>
+  <section class="section" style="--accent:#ffb547">
+    <header class="section-head">
+      <span class="section-dot" aria-hidden="true"></span>
+      <h2>娯楽 / 生活</h2>
+      <span class="section-en">LIFE &amp; CULTURE</span>
+      <span class="section-count">12</span>
+    </header>
+    <div class="grid">
+      <a class="card" href="Spot_Selection_Navigator/output/index.html" data-search="spot navigator スポット検索">
+        <span class="card-icon" aria-hidden="true">📍</span>
+        <span class="card-body">
+          <span class="card-title">Spot Navigator</span>
+          <span class="card-sub">スポット検索</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="travel_search_plus/output/index.html" data-search="travel search + 旅行">
+        <span class="card-icon" aria-hidden="true">✈️</span>
+        <span class="card-body">
+          <span class="card-title">Travel Search +</span>
+          <span class="card-sub">旅行</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="dog_information_suite/output/index.html" data-search="dog info 犬情報">
+        <span class="card-icon" aria-hidden="true">🐶</span>
+        <span class="card-body">
+          <span class="card-title">Dog Info</span>
+          <span class="card-sub">犬情報</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="plot_engine/output/index.html" data-search="plot engine 構想 / 文章プロット">
+        <span class="card-icon" aria-hidden="true">✍️</span>
+        <span class="card-body">
+          <span class="card-title">Plot Engine</span>
+          <span class="card-sub">構想 / 文章プロット</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="Photo_Finder/output/index.html" data-search="photo finder 撮影スポット探索">
+        <span class="card-icon" aria-hidden="true">📸</span>
+        <span class="card-body">
+          <span class="card-title">Photo Finder</span>
+          <span class="card-sub">撮影スポット探索</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="watch_hub_plus/output/index.html" data-search="watch hub + 映画・配信・アニメ・ゲーム・芸能">
+        <span class="card-icon" aria-hidden="true">🎥</span>
+        <span class="card-body">
+          <span class="card-title">Watch Hub +</span>
+          <span class="card-sub">映画・配信・アニメ・ゲーム・芸能</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="entertainment_plus/output/index.html" data-search="entertainment + エンタメ情報">
+        <span class="card-icon" aria-hidden="true">🎬</span>
+        <span class="card-body">
+          <span class="card-title">Entertainment +</span>
+          <span class="card-sub">エンタメ情報</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="gadget_plus/output/index.html" data-search="gadget + ガジェット">
+        <span class="card-icon" aria-hidden="true">📱</span>
+        <span class="card-body">
+          <span class="card-title">Gadget +</span>
+          <span class="card-sub">ガジェット</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="sports_plus/output/index.html" data-search="sports + スポーツ">
+        <span class="card-icon" aria-hidden="true">⚽</span>
+        <span class="card-body">
+          <span class="card-title">Sports +</span>
+          <span class="card-sub">スポーツ</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="health_medical_plus/output/index.html" data-search="health / medical + 健康・医療情報">
+        <span class="card-icon" aria-hidden="true">🩺</span>
+        <span class="card-body">
+          <span class="card-title">Health / Medical +</span>
+          <span class="card-sub">健康・医療情報</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="takarazuka_information_suite/output/index.html" data-search="takarazuka 宝塚">
+        <span class="card-icon" aria-hidden="true">🎭</span>
+        <span class="card-body">
+          <span class="card-title">Takarazuka</span>
+          <span class="card-sub">宝塚</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+      <a class="card" href="takarazuka_info_B/output/index.html" data-search="takarazuka b 宝塚_旧版">
+        <span class="card-icon" aria-hidden="true">🎟️</span>
+        <span class="card-body">
+          <span class="card-title">Takarazuka B</span>
+          <span class="card-sub">宝塚_旧版</span>
+          
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </section>
 
-    <a class="card" href="memory_market_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🧠</span>Memory Market +</div>
-      <div class="card-sub">半導体</div>
-      
-    </a>
+  <p id="empty" class="empty">該当するツールがありません</p>
 
-    <a class="card" href="pc_industry_suite/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">💻</span>PC Industry</div>
-      <div class="card-sub">PC / GPU</div>
-      
-    </a>
+  <footer class="foot">
+    <span>更新日時：2026-12-05 21:02 JST ・ 1日4回 自動更新</span>
+    <span>ORBITAL</span>
+  </footer>
+</main>
 
-    <a class="card" href="camera_industry_suite/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">📷</span>Camera Industry</div>
-      <div class="card-sub">カメラ</div>
-      
-    </a>
-  </div>
-</div>
-
-<div class="section">
-  <h2>■ 娯楽 / 生活</h2>
-  <div class="grid">
-    <a class="card" href="Spot_Selection_Navigator/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">📍</span>Spot Navigator</div>
-      <div class="card-sub">スポット検索</div>
-      
-    </a>
-
-    <a class="card" href="travel_search_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">✈️</span>Travel Search +</div>
-      <div class="card-sub">旅行</div>
-      
-    </a>
-
-    <a class="card" href="dog_information_suite/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🐶</span>Dog Info</div>
-      <div class="card-sub">犬情報</div>
-      
-    </a>
-
-    <a class="card" href="plot_engine/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">✍️</span>Plot Engine</div>
-      <div class="card-sub">構想 / 文章プロット</div>
-      
-    </a>
-
-    <a class="card" href="Photo_Finder/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">📸</span>Photo Finder</div>
-      <div class="card-sub">撮影スポット探索</div>
-      
-    </a>
-
-    <a class="card" href="watch_hub_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🎥</span>Watch Hub +</div>
-      <div class="card-sub">映画・配信・アニメ・ゲーム・芸能</div>
-      
-    </a>
-
-    <a class="card" href="entertainment_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🎬</span>Entertainment +</div>
-      <div class="card-sub">エンタメ情報</div>
-      
-    </a>
-
-    <a class="card" href="gadget_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">📱</span>Gadget +</div>
-      <div class="card-sub">ガジェット</div>
-      
-    </a>
-
-    <a class="card" href="sports_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">⚽</span>Sports +</div>
-      <div class="card-sub">スポーツ</div>
-      
-    </a>
-
-    <a class="card" href="health_medical_plus/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🩺</span>Health / Medical +</div>
-      <div class="card-sub">健康・医療情報</div>
-      
-    </a>
-
-    <a class="card" href="takarazuka_information_suite/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🎭</span>Takarazuka</div>
-      <div class="card-sub">宝塚</div>
-      
-    </a>
-
-    <a class="card" href="takarazuka_info_B/output/index.html" style="">
-      <div class="card-title"><span class="card-icon">🎟️</span>Takarazuka B</div>
-      <div class="card-sub">宝塚_旧版</div>
-      
-    </a>
-  </div>
-</div>
-
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { var m = document.querySelector('.mark animateMotion'); if (m && m.parentNode) m.parentNode.removeChild(m); }
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var total = 0;
+    document.querySelectorAll('.section').forEach(function (sec) {
+      var n = 0;
+      sec.querySelectorAll('.card').forEach(function (c) {
+        var hit = !q || c.getAttribute('data-search').indexOf(q) !== -1;
+        c.classList.toggle('is-hidden', !hit);
+        if (hit) n++;
+      });
+      sec.classList.toggle('is-hidden', n === 0);
+      total += n;
+    });
+    empty.classList.toggle('is-shown', total === 0);
+  }
+  input.addEventListener('input', apply);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+    if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; apply(); input.blur(); }
+  });
+})();
+</script>
 </body>
 </html>

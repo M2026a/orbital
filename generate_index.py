@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from typing import List, Dict, Any
@@ -8,14 +9,16 @@ from typing import List, Dict, Any
 ROOT_DIR = Path(__file__).resolve().parent
 OUTPUT_FILE = ROOT_DIR / "index.html"
 
-SITE_TITLE = "Intelligence Suite"
+SITE_TITLE = "ORBITAL"
 SITE_SUBTITLE = "意思決定支援・情報収集ダッシュボード"
 
 
 def get_groups() -> List[Dict[str, Any]]:
     return [
         {
-            "name": "■ 業務 / IT / 戦略",
+            "name": "業務 / IT / 戦略",
+            "en": "BUSINESS & TECH",
+            "accent": "#7aa8ff",
             "items": [
                 {
                     "title": "AI News +",
@@ -50,7 +53,9 @@ def get_groups() -> List[Dict[str, Any]]:
             ],
         },
         {
-            "name": "■ 市場 / 業界",
+            "name": "市場 / 業界",
+            "en": "MARKETS & INDUSTRY",
+            "accent": "#4fd1c5",
             "items": [
                 {
                     "title": "Smart News Viewer",
@@ -91,7 +96,9 @@ def get_groups() -> List[Dict[str, Any]]:
             ],
         },
         {
-            "name": "■ 娯楽 / 生活",
+            "name": "娯楽 / 生活",
+            "en": "LIFE & CULTURE",
+            "accent": "#ffb547",
             "items": [
                 {
                     "title": "Spot Navigator",
@@ -170,162 +177,248 @@ def get_groups() -> List[Dict[str, Any]]:
     ]
 
 
+LOGO_MARK = """<svg class="mark" viewBox="-44 -44 88 88" aria-hidden="true">
+      <ellipse class="orbit-b" rx="38" ry="14" transform="rotate(32)"/>
+      <ellipse id="orbit-a" class="orbit-a" rx="38" ry="14" transform="rotate(-28)"/>
+      <circle class="core" r="11"/>
+      <g transform="rotate(-28)"><circle class="sat" r="5.5"><animateMotion dur="9s" repeatCount="indefinite" path="M38,0 A38,14 0 1,1 -38,0 A38,14 0 1,1 38,0"/></circle></g>
+    </svg>"""
+
+
 def exists_file(relative_path: str) -> bool:
     return (ROOT_DIR / relative_path).exists()
 
 
 def build_card_html(item: Dict[str, str]) -> str:
     is_exists = exists_file(item["href"])
-    extra_style = "" if is_exists else "opacity:0.45;pointer-events:none;"
-    badge_html = "" if is_exists else "<div class=\"missing-badge\">未生成</div>"
-
-    return f"""    <a class="card" href="{item['href']}" style="{extra_style}">
-      <div class="card-title"><span class="card-icon">{item['icon']}</span>{item['title']}</div>
-      <div class="card-sub">{item['subtitle']}</div>
-      {badge_html}
-    </a>"""
+    cls = "card" if is_exists else "card is-missing"
+    badge_html = "" if is_exists else '<span class="missing-badge">未生成</span>'
+    search = escape(f"{item['title']} {item['subtitle']}".lower())
+    return f"""      <a class="{cls}" href="{escape(item['href'])}" data-search="{search}">
+        <span class="card-icon" aria-hidden="true">{item['icon']}</span>
+        <span class="card-body">
+          <span class="card-title">{escape(item['title'])}</span>
+          <span class="card-sub">{escape(item['subtitle'])}</span>
+          {badge_html}
+        </span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </a>"""
 
 
 def build_section_html(group: Dict[str, Any]) -> str:
-    cards_html = "\n\n".join(build_card_html(item) for item in group["items"])
-    return f"""<div class="section">
-  <h2>{group['name']}</h2>
-  <div class="grid">
+    cards_html = "\n".join(build_card_html(item) for item in group["items"])
+    return f"""  <section class="section" style="--accent:{group['accent']}">
+    <header class="section-head">
+      <span class="section-dot" aria-hidden="true"></span>
+      <h2>{escape(group['name'])}</h2>
+      <span class="section-en">{escape(group['en'])}</span>
+      <span class="section-count">{len(group['items'])}</span>
+    </header>
+    <div class="grid">
 {cards_html}
-  </div>
-</div>"""
+    </div>
+  </section>"""
+
+
+CSS = """
+:root {
+  --bg: #07090f;
+  --panel: #0f1420;
+  --panel-hi: #151c2c;
+  --line: #1f2838;
+  --text: #eef3ff;
+  --muted: #8b96ad;
+  --dim: #5d6880;
+  --blue: #7aa8ff;
+  --amber: #ffb547;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+.sky {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: radial-gradient(1200px 600px at 85% -10%, rgba(122,168,255,.12), transparent 60%),
+              radial-gradient(900px 500px at -10% 110%, rgba(255,181,71,.06), transparent 60%);
+}
+.sky .ring {
+  position: absolute; left: 50%; top: -340px; border: 1px solid rgba(122,168,255,.08); border-radius: 50%;
+  transform: translateX(-50%) rotate(-12deg);
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 40px 28px 64px; }
+
+.hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+.brand { display: flex; align-items: center; gap: 18px; }
+.mark { width: 76px; height: 76px; flex: none; overflow: visible; }
+.mark .orbit-a { fill: none; stroke: var(--blue); stroke-width: 3; }
+.mark .orbit-b { fill: none; stroke: var(--blue); stroke-opacity: .25; stroke-width: 1.5; }
+.mark .core { fill: var(--text); }
+.mark .sat { fill: var(--amber); }
+.wordmark { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: .32em; line-height: 1; margin-right: -.32em; }
+.tagline { margin: 10px 0 0; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+
+.stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.stat { background: rgba(15,20,32,.7); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; min-width: 96px; }
+.stat b { display: block; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--dim); font-size: 11px; letter-spacing: .08em; }
+.stat.live b::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-right: 7px; vertical-align: middle; box-shadow: 0 0 0 3px rgba(74,222,128,.15); }
+
+.search { position: relative; margin-bottom: 34px; }
+.search input {
+  width: 100%; height: 48px; padding: 0 16px 0 44px; font: inherit; font-size: 15px; color: var(--text);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.search input::placeholder { color: var(--dim); }
+.search input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(122,168,255,.12); }
+.search svg { position: absolute; left: 15px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); stroke: var(--dim); fill: none; stroke-width: 2; }
+.search kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font: 11px/1 inherit; color: var(--dim); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; }
+
+.section { margin-bottom: 38px; }
+.section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.section-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); align-self: center; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.section h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.section-en { color: var(--dim); font-size: 11px; letter-spacing: .16em; }
+.section-count { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.card {
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 76px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  color: var(--text); text-decoration: none; position: relative; overflow: hidden;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); opacity: 0; transition: opacity .18s; }
+.card:hover, .card:focus-visible { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: var(--panel-hi); outline: none; }
+.card:hover::before, .card:focus-visible::before { opacity: 1; }
+.card-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; border-radius: 12px; background: var(--accent-soft); }
+.card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.card-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.card-arrow { color: var(--dim); font-size: 16px; transition: transform .18s, color .18s; }
+.card:hover .card-arrow, .card:focus-visible .card-arrow { color: var(--accent); transform: translateX(3px); }
+.card.is-missing { opacity: .45; pointer-events: none; }
+.missing-badge { display: inline-block; margin-top: 4px; color: #ff8080; font-size: 11px; }
+.card.is-hidden, .section.is-hidden { display: none; }
+
+.empty { display: none; text-align: center; color: var(--muted); padding: 40px 0; }
+.empty.is-shown { display: block; }
+
+.foot { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--dim); font-size: 12px; }
+
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+  .wrap { padding: 28px 16px 48px; }
+  .hero { margin-bottom: 26px; }
+  .mark { width: 60px; height: 60px; }
+  .wordmark { font-size: 32px; }
+  .stats { width: 100%; }
+  .stat { flex: 1; min-width: 0; padding: 10px 12px; }
+  .stat span { font-size: 10px; letter-spacing: .03em; white-space: nowrap; }
+  .search kbd { display: none; }
+  .grid { grid-template-columns: 1fr; gap: 10px; }
+  .card { min-height: 72px; }
+  .card-title { font-size: 17px; }
+  .card-sub { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card-arrow { transition: none; }
+}
+"""
+
+SCRIPT = """
+(function () {
+  var input = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { var m = document.querySelector('.mark animateMotion'); if (m && m.parentNode) m.parentNode.removeChild(m); }
+  function apply() {
+    var q = input.value.trim().toLowerCase();
+    var total = 0;
+    document.querySelectorAll('.section').forEach(function (sec) {
+      var n = 0;
+      sec.querySelectorAll('.card').forEach(function (c) {
+        var hit = !q || c.getAttribute('data-search').indexOf(q) !== -1;
+        c.classList.toggle('is-hidden', !hit);
+        if (hit) n++;
+      });
+      sec.classList.toggle('is-hidden', n === 0);
+      total += n;
+    });
+    empty.classList.toggle('is-shown', total === 0);
+  }
+  input.addEventListener('input', apply);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+    if (e.key === 'Escape' && document.activeElement === input) { input.value = ''; apply(); input.blur(); }
+  });
+})();
+"""
 
 
 def build_html(groups: List[Dict[str, Any]], update_time: str) -> str:
     sections_html = "\n\n".join(build_section_html(group) for group in groups)
-
+    tool_count = sum(len(g["items"]) for g in groups)
+    rings = "".join(
+        f'<span class="ring" style="width:{w}px;height:{w // 2}px"></span>' for w in (900, 1300, 1750)
+    )
     return f"""<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{SITE_TITLE}</title>
+<meta name="description" content="{SITE_SUBTITLE}">
+<meta name="theme-color" content="#07090f">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-
-<style>
-body {{
-  font-family: Arial, sans-serif;
-  background: #111;
-  color: #fff;
-  margin: 0;
-  padding: 20px;
-  font-size: 16px;
-}}
-
-.header {{
-  margin-bottom: 30px;
-}}
-
-.title {{
-  font-size: 32px;
-  font-weight: bold;
-}}
-
-.subtitle {{
-  color: #aaa;
-  margin-top: 5px;
-  font-size: 14px;
-}}
-
-.update {{
-  color: #777;
-  font-size: 12px;
-  margin-top: 5px;
-}}
-
-.section {{
-  margin-bottom: 32px;
-}}
-
-.section h2 {{
-  border-left: 4px solid #4da3ff;
-  padding-left: 10px;
-  font-size: 18px;
-  margin-bottom: 14px;
-}}
-
-.grid {{
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}}
-
-.card {{
-  background: #1a1a1a;
-  padding: 16px;
-  border-radius: 12px;
-  text-decoration: none;
-  color: #fff;
-  border: 1px solid #222;
-  transition: 0.2s;
-  display: block;
-}}
-
-.card:hover {{
-  transform: translateY(-4px);
-  border-color: #4da3ff;
-}}
-
-.card-title {{
-  font-size: 16px;
-  font-weight: bold;
-  line-height: 1.4;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}}
-
-.card-icon {{
-  font-size: 20px;
-  line-height: 1;
-}}
-
-.card-sub {{
-  font-size: 13px;
-  color: #aaa;
-  margin-top: 6px;
-  line-height: 1.4;
-}}
-
-.missing-badge {{
-  color: #ff6666;
-  font-size: 11px;
-  margin-top: 6px;
-}}
-
-@media (max-width: 768px) {{
-  body {{ padding: 16px; font-size: 18px; }}
-  .title {{ font-size: 36px; }}
-  .subtitle {{ font-size: 16px; }}
-  .update {{ font-size: 14px; }}
-  .section h2 {{ font-size: 24px; }}
-  .grid {{ grid-template-columns: 1fr; gap: 14px; }}
-  .card {{ padding: 20px; }}
-  .card-title {{ font-size: 22px; }}
-  .card-icon {{ font-size: 24px; }}
-  .card-sub {{ font-size: 16px; }}
-  .missing-badge {{ font-size: 13px; }}
-}}
-</style>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>{CSS}</style>
 </head>
-
 <body>
+<div class="sky" aria-hidden="true">{rings}</div>
 
-<div class="header">
-  <div class="title">{SITE_TITLE}</div>
-  <div class="subtitle">{SITE_SUBTITLE}</div>
-  <div class="update">更新日時：{update_time}</div>
-</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="brand">
+    {LOGO_MARK}
+      <div>
+        <h1 class="wordmark">{SITE_TITLE}</h1>
+        <p class="tagline">{SITE_SUBTITLE}</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>{tool_count}</b><span>TOOLS</span></div>
+      <div class="stat"><b>{len(groups)}</b><span>ORBITS</span></div>
+      <div class="stat live"><b>{update_time[11:]}</b><span>UPDATED {update_time[:10].replace('-', '.')}</span></div>
+    </div>
+  </header>
+
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="ツールを検索（例: 半導体、カメラ、AI）" aria-label="ツールを検索" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
 
 {sections_html}
 
+  <p id="empty" class="empty">該当するツールがありません</p>
+
+  <footer class="foot">
+    <span>更新日時：{update_time} JST ・ 1日4回 自動更新</span>
+    <span>{SITE_TITLE}</span>
+  </footer>
+</main>
+
+<script>{SCRIPT}</script>
 </body>
 </html>
 """
