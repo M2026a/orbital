@@ -67,3 +67,36 @@ html[data-orb-tool="plot_engine"] body > .orb-shell { position: relative; }
 @media (max-width: 700px) {
   body > .orb-shell { width: calc(100% - 24px); }
 }
+
+/* ---------- shared controls (all base tools) ---------- */
+/* selected tabs and chips: tinted panel with an accent edge instead of a solid fill */
+html[data-orb-tool] .tab-btn.active,
+html[data-orb-tool="executive_signal"] .nav-btn.active,
+html[data-orb-tool="executive_signal"] .translate-btn.active,
+html[data-orb-tool="IdeaTrendEngine"] nav a.active,
+html[data-orb-tool="IdeaTrendEngine"] .category-btn.active,
+html[data-orb-tool="IdeaTrendEngine"] .suite-btn.active {
+  background: color-mix(in srgb, var(--orb-accent, #7aa8ff) 16%, #0f1420);
+  border-color: color-mix(in srgb, var(--orb-accent, #7aa8ff) 55%, transparent);
+  color: #eef3ff; font-weight: 500; box-shadow: none;
+}
+html[data-orb-tool="IdeaTrendEngine"] nav a:hover { background: #131a28; color: #eef3ff; }
+/* travel keeps its four section colours, as tints */
+html[data-orb-tool="travel_search_plus"] .overview-tab.active { background: color-mix(in srgb, var(--acc-over) 18%, #0f1420); border-color: color-mix(in srgb, var(--acc-over) 60%, transparent); color: #eef3ff; font-weight: 500; }
+html[data-orb-tool="travel_search_plus"] .search-tab.active { background: color-mix(in srgb, var(--acc-search) 18%, #0f1420); border-color: color-mix(in srgb, var(--acc-search) 60%, transparent); color: #eef3ff; font-weight: 500; }
+html[data-orb-tool="travel_search_plus"] .dom-tab.active { background: color-mix(in srgb, var(--acc-dom) 18%, #0f1420); border-color: color-mix(in srgb, var(--acc-dom) 60%, transparent); color: #eef3ff; font-weight: 500; }
+html[data-orb-tool="travel_search_plus"] .glb-tab.active { background: color-mix(in srgb, var(--acc-glb) 18%, #0f1420); border-color: color-mix(in srgb, var(--acc-glb) 60%, transparent); color: #eef3ff; font-weight: 500; }
+
+/* form fields */
+html[data-orb-tool] select,
+html[data-orb-tool] textarea,
+html[data-orb-tool] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  background-color: #0a0e17; border-color: #1f2838; color: #eef3ff; font-family: inherit;
+}
+html[data-orb-tool] select:focus,
+html[data-orb-tool] textarea:focus,
+html[data-orb-tool] input:focus {
+  outline: none; border-color: var(--orb-accent, #7aa8ff);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--orb-accent, #7aa8ff) 18%, transparent);
+}
+html[data-orb-tool] ::placeholder { color: #5d6880; }

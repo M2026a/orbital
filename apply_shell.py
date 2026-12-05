@@ -118,7 +118,10 @@ def build_head(prefix: str, accent: str, news: bool) -> str:
             f'<script src="{js_url}" defer></script>\n'
         )
     else:
-        news_links = f'<link rel="stylesheet" href="{asset_url(prefix, "orbital-base.css")}">\n'
+        news_links = (
+            f'<link rel="stylesheet" href="{asset_url(prefix, "orbital-base.css")}">\n'
+            f'<script src="{asset_url(prefix, "orbital-base.js")}" defer></script>\n'
+        )
     shell_css_url = asset_url(prefix, "orbital-shell.css")
     return f"""{HEAD_START}
 <style>:root{{--orb-accent:{accent}}}</style>
