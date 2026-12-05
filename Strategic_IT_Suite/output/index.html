@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-orb-tool="Strategic_IT_Suite">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -378,6 +378,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/orbital-shell.css?v=2f341c2b">
+<link rel="stylesheet" href="../../assets/orbital-base.css?v=f35b70af">
 <!-- ORBITAL-SHELL-HEAD:END -->
 </head>
 <body>
@@ -396,30 +397,30 @@ window.addEventListener('DOMContentLoaded', function() {
 <div class="app">
   <div class="fixed-header">
     <div class="header-row">
-      <div class="title">🛡️ Strategic IT Suite</div>
+      <div class="title">Strategic IT Suite</div>
       <div class="subtitle">｜ IT戦略・リスク・技術トレンドを収集・分類し、意思決定に活用する</div>
       <div class="timestamp">最終更新: 2026-12-05 14:52</div>
     </div>
     <div class="nav">
-      <button class="nav-btn" data-page="page-main"  onclick="showPage('page-main', this)">🏠 MAIN</button>
-      <button class="nav-btn" data-page="page-legal" onclick="showPage('page-legal', this)">⚖️ 法規制情報</button>
-      <button class="nav-btn" data-page="page-guideline" onclick="showPage('page-guideline', this)">🏭 自工会ガイドライン</button>
-      <button class="nav-btn" data-page="page-security" onclick="showPage('page-security', this)">🔐 セキュリティ動向</button>
-      <button class="nav-btn" data-page="page-incident" onclick="showPage('page-incident', this)">⚠️ インシデント / 攻撃事例</button>
-      <button class="nav-btn" data-page="page-vuln" onclick="showPage('page-vuln', this)">🧩 脆弱性 / CVE</button>
-      <button class="nav-btn" data-page="page-gov"   onclick="showPage('page-gov', this)">🛡 AIガバナンス</button>
-      <button class="nav-btn" data-page="page-dev"   onclick="showPage('page-dev', this)">🚀 開発効率</button>
-      <button class="nav-btn" data-page="page-ai"    onclick="showPage('page-ai', this)">🤖 推奨AI構成</button>
+      <button class="nav-btn" data-page="page-main"  onclick="showPage('page-main', this)">MAIN</button>
+      <button class="nav-btn" data-page="page-legal" onclick="showPage('page-legal', this)">法規制情報</button>
+      <button class="nav-btn" data-page="page-guideline" onclick="showPage('page-guideline', this)">自工会ガイドライン</button>
+      <button class="nav-btn" data-page="page-security" onclick="showPage('page-security', this)">セキュリティ動向</button>
+      <button class="nav-btn" data-page="page-incident" onclick="showPage('page-incident', this)">インシデント / 攻撃事例</button>
+      <button class="nav-btn" data-page="page-vuln" onclick="showPage('page-vuln', this)">脆弱性 / CVE</button>
+      <button class="nav-btn" data-page="page-gov"   onclick="showPage('page-gov', this)">AIガバナンス</button>
+      <button class="nav-btn" data-page="page-dev"   onclick="showPage('page-dev', this)">開発効率</button>
+      <button class="nav-btn" data-page="page-ai"    onclick="showPage('page-ai', this)">推奨AI構成</button>
     </div>
   </div>
 
   <div class="content">
     <div id="page-main" class="page active">
-      <div class="section-title">📊 エグゼクティブ・サマリー</div>
+      <div class="section-title">エグゼクティブ・サマリー</div>
       <div class="notice-box" style="margin-bottom:18px; font-size:13px;">MAIN は全体の入口です。法規制の最新動向、AIリスク件数、開発記事件数、現在の推奨構成、過去ログをまとめて確認します。</div>
 
       <div class="panel" style="margin-bottom:18px;">
-        <div class="section-title" style="font-size:18px; margin-bottom:4px;">⚖️ 法規制情報　最新動向</div>
+        <div class="section-title" style="font-size:18px; margin-bottom:4px;">法規制情報　最新動向</div>
         <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">自工会ガイドライン対応5法令　／　最新更新日時の新しい順</div>
         
       <div style="display:grid; grid-template-columns:140px 1fr; gap:0; border-bottom:1px solid #17202a; padding:12px 0; align-items:start;">
@@ -578,7 +579,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
 
     <div id="page-guideline" class="page">
-      <div class="section-title">🏭 自工会ガイドライン</div>
+      <div class="section-title">自工会ガイドライン</div>
       
     <div class="notice-box" style="margin-bottom:16px;">上段で関連資料と変更内容を見て、下段で Lv1 / Lv2 / Lv3 の条項イメージを確認する構成です。</div>
     <div class="panel" style="margin-bottom:16px;">
@@ -701,13 +702,13 @@ window.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div id="page-security" class="page">
-      <div class="section-title">🔐 セキュリティ動向</div>
+      <div class="section-title">セキュリティ動向</div>
       <div class="notice-box" style="margin-bottom:18px; font-size:13px;">セキュリティ全体の流れ、注意喚起、制度動向、主要トレンドを見る入口タブです。</div>
 
-    <div class="section-title" style="font-size:18px; margin-bottom:6px;">🟢 今日</div>
+    <div class="section-title" style="font-size:18px; margin-bottom:6px;">今日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">本日の取得記事 / 0件</div>
     <div class="empty-box">通知なし</div>
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">🟡 昨日</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">昨日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">前日の取得記事 / 1件</div>
     
         <div class="item-card">
@@ -718,7 +719,7 @@ window.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">📚 過去</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">過去</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">SQLiteに蓄積された過去履歴 / 35件（最大200件表示）</div>
     
         <div class="item-card">
@@ -1039,10 +1040,10 @@ window.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div id="page-incident" class="page">
-      <div class="section-title">⚠️ インシデント / 攻撃事例</div>
+      <div class="section-title">インシデント / 攻撃事例</div>
       <div class="notice-box" style="margin-bottom:18px; font-size:13px;">情報漏えい、不正アクセス、ランサムウェア被害など、実被害・事例寄りの情報を集約します。</div>
 
-    <div class="section-title" style="font-size:18px; margin-bottom:6px;">🟢 今日</div>
+    <div class="section-title" style="font-size:18px; margin-bottom:6px;">今日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">本日の取得記事 / 9件</div>
     
         <div class="item-card">
@@ -1125,7 +1126,7 @@ window.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">🟡 昨日</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">昨日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">前日の取得記事 / 9件</div>
     
         <div class="item-card">
@@ -1208,7 +1209,7 @@ window.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">📚 過去</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">過去</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">SQLiteに蓄積された過去履歴 / 18件（最大200件表示）</div>
     
         <div class="item-card">
@@ -1376,10 +1377,10 @@ window.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div id="page-vuln" class="page">
-      <div class="section-title">🧩 脆弱性 / CVE</div>
+      <div class="section-title">脆弱性 / CVE</div>
       <div class="notice-box" style="margin-bottom:18px; font-size:13px;">CVE、ゼロデイ、脆弱性情報、パッチ、アップデート、緊急対策情報をまとめて確認します。</div>
 
-    <div class="section-title" style="font-size:18px; margin-bottom:6px;">🟢 今日</div>
+    <div class="section-title" style="font-size:18px; margin-bottom:6px;">今日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">本日の取得記事 / 4件</div>
     
         <div class="item-card">
@@ -1417,7 +1418,7 @@ window.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">🟡 昨日</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">昨日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">前日の取得記事 / 20件</div>
     
         <div class="item-card">
@@ -1599,7 +1600,7 @@ window.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">📚 過去</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">過去</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">SQLiteに蓄積された過去履歴 / 24件（最大200件表示）</div>
     
         <div class="item-card">
@@ -1821,13 +1822,13 @@ window.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div id="page-gov" class="page">
-      <div class="section-title">🛡 AIガバナンス</div>
+      <div class="section-title">AIガバナンス</div>
       <div class="panel"><div class="notice-box" style="margin-bottom:18px; font-size:13px;">AI関連の規制・脆弱性・漏えい・ガバナンス動向を、今日 / 昨日 / 過去 で確認します。</div>
 
-    <div class="section-title" style="font-size:18px; margin-bottom:6px;">🟢 今日</div>
+    <div class="section-title" style="font-size:18px; margin-bottom:6px;">今日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">本日の取得記事 / 0件</div>
     <div class="empty-box">通知なし</div>
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">🟡 昨日</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">昨日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">前日の取得記事 / 2件</div>
     
         <div class="item-card">
@@ -1847,7 +1848,7 @@ window.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">📚 過去</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">過去</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">SQLiteに蓄積された過去履歴 / 123件（最大200件表示）</div>
     
         <div class="item-card">
@@ -2960,9 +2961,9 @@ window.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div id="page-dev" class="page">
-      <div class="section-title">🚀 AI開発効率</div>
+      <div class="section-title">AI開発効率</div>
       <div class="panel">
-    <div class="section-title" style="font-size:18px; margin-bottom:6px;">🔥 今日</div>
+    <div class="section-title" style="font-size:18px; margin-bottom:6px;">今日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">Zenn AIトピックの最新記事 / 48件</div>
     
         <div class="item-card">
@@ -3396,10 +3397,10 @@ window.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
         
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">🟡 昨日</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">昨日</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">前日の取得記事 / 0件</div>
     <div class="empty-box">通知なし</div>
-    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">📚 過去</div>
+    <div class="section-title" style="font-size:18px; margin-top:22px; margin-bottom:6px;">過去</div>
     <div style="font-size:12px; color:#7f8a99; margin-bottom:12px;">SQLiteに蓄積された過去履歴 / 48件（最大200件表示）</div>
     
         <div class="item-card">
@@ -3837,7 +3838,7 @@ window.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div id="page-ai" class="page">
-      <div class="section-title">🤖 推奨AI構成</div>
+      <div class="section-title">推奨AI構成</div>
 
       <div class="ai-top">
         <div class="panel">
@@ -3880,7 +3881,7 @@ window.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div id="page-legal" class="page">
-      <div class="section-title">⚖️ 法規制動向</div>
+      <div class="section-title">法規制動向</div>
       <div class="notice-box" style="margin-bottom:18px; font-size:13px;">
         自工会ガイドラインに基づく情報セキュリティ関連法令の最新動向を追跡します。改正・施行・通達などの情報が更新されます。
       </div>

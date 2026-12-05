@@ -101,6 +101,7 @@ header { background: rgba(7, 9, 15, .92); border-bottom: 1px solid var(--line); 
 .lang-badge { border-radius: 999px; padding: 2px 8px; }
 
 /* ---------- section headers & pickup ---------- */
+h2, h3 { font-weight: 500; }
 .theme-header h2, .sec-hdr h2 { font-size: 18px; font-weight: 500; letter-spacing: .02em; }
 .ranking-hdr h3 { font-weight: 500; }
 .count-badge { background: transparent; border-color: var(--orb-accent-line); color: var(--text); font-family: Oswald, "Segoe UI", sans-serif; font-weight: 400; }
@@ -123,12 +124,12 @@ footer { color: var(--muted); }
 
 @media (max-width: 700px) {
   body > .orb-shell { width: calc(100% - 24px); }
-  .stat-grid { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 12px; scroll-snap-type: x proximity; }
+  .stat-grid { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
   .stat-grid::-webkit-scrollbar { display: none; }
   .stat { flex: 0 0 auto; min-width: 104px; padding: 10px 14px; scroll-snap-align: start; }
   .stat .num { font-size: 24px; }
   .stat .label { white-space: nowrap; }
-  .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 12px; }
+  .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .card h3 { font-size: 16px; }
   .summary { font-size: 14.5px; }

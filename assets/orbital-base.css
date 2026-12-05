@@ -1,0 +1,69 @@
+/* ORBITAL base theme for tools with their own templates
+   (IdeaTrendEngine, executive_signal, Strategic_IT_Suite, Spot_Selection_Navigator,
+   travel_search_plus, Photo_Finder, plot_engine).
+   Each tool names its colour variables differently; all the names are mapped to the
+   ORBITAL palette here. Names a tool doesn't use are simply ignored.
+   Meaningful colours (good/bad, genre colours, travel accents) are left alone. */
+:root {
+  /* backgrounds */
+  --bg: #07090f;
+  --panel: #0f1420;
+  --panel2: #131a28;
+  --sur: #0f1420;
+  --sur2: #131a28;
+  /* lines */
+  --line: #1f2838;
+  --brd: #1f2838;
+  /* text */
+  --text: #eef3ff;
+  --tx: #eef3ff;
+  --muted: #8b96ad;
+  --mt: #8b96ad;
+  --sub: #a9b3c7;
+  /* accent follows the tool's ORBITAL category colour */
+  --accent: var(--orb-accent, #7aa8ff);
+  --ac: var(--orb-accent, #7aa8ff);
+}
+html { background: #07090f; }
+body {
+  background: #07090f;
+  font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body > .orb-shell { margin: 12px auto 0; max-width: 1440px; width: calc(100% - 40px); }
+h1, h2, h3 { font-weight: 500; letter-spacing: .01em; }
+
+/* ---------- per tool ---------- */
+
+/* Strategic IT Suite: pure black and saturated blue tab blocks */
+html[data-orb-tool="Strategic_IT_Suite"] { --blue: #16305a; --blue2: var(--orb-accent, #7aa8ff); }
+html[data-orb-tool="Strategic_IT_Suite"] .fixed-header { background: rgba(7, 9, 15, .94); border-bottom-color: #1f2838; }
+html[data-orb-tool="Strategic_IT_Suite"] .title { font-size: 24px; font-weight: 500; color: #eef3ff; }
+html[data-orb-tool="Strategic_IT_Suite"] .section-title { font-weight: 500; }
+html[data-orb-tool="Strategic_IT_Suite"] .nav { display: flex; flex-wrap: wrap; gap: 4px; }
+html[data-orb-tool="Strategic_IT_Suite"] .nav-btn {
+  width: auto; padding: 8px 14px; border: 1px solid transparent; border-radius: 10px;
+  background: transparent; color: #8b96ad; font-size: 13.5px; font-weight: 500;
+}
+html[data-orb-tool="Strategic_IT_Suite"] .nav-btn:hover { background: #0f1420; border-color: #1f2838; color: #eef3ff; }
+html[data-orb-tool="Strategic_IT_Suite"] .nav-btn.active {
+  outline: none; color: #eef3ff; border-color: color-mix(in srgb, var(--orb-accent, #7aa8ff) 55%, transparent);
+  background: color-mix(in srgb, var(--orb-accent, #7aa8ff) 16%, #0f1420);
+}
+@media (max-width: 700px) {
+  html[data-orb-tool="Strategic_IT_Suite"] .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html[data-orb-tool="Strategic_IT_Suite"] .nav::-webkit-scrollbar { display: none; }
+  html[data-orb-tool="Strategic_IT_Suite"] .nav-btn { flex: 0 0 auto; font-size: 13px; padding: 8px 12px; }
+  html[data-orb-tool="Strategic_IT_Suite"] .title { font-size: 20px; }
+}
+
+/* Executive Signal: the sticky toolbar used a dark navy gradient */
+html[data-orb-tool="executive_signal"] .hero-title,
+html[data-orb-tool="executive_signal"] .title { font-weight: 500; }
+
+/* plot_engine sets height:100% on body; keep the shell visible above its layout */
+html[data-orb-tool="plot_engine"] body > .orb-shell { position: relative; }
+
+@media (max-width: 700px) {
+  body > .orb-shell { width: calc(100% - 24px); }
+}

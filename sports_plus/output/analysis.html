@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang='ja'>
+<html lang='ja' data-orb-tool="sports_plus">
 <head>
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1'>
@@ -50,6 +50,8 @@ footer{width:min(1480px,94vw);margin:20px auto 36px;color:var(--muted);font-size
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/orbital-shell.css?v=2f341c2b">
+<link rel="stylesheet" href="../../assets/orbital-news.css?v=e9c3e311">
+<script src="../../assets/orbital-news.js?v=b7a6d8ab" defer></script>
 <!-- ORBITAL-SHELL-HEAD:END -->
 </head>
 <body>
@@ -69,15 +71,15 @@ footer{width:min(1480px,94vw);margin:20px auto 36px;color:var(--muted);font-size
 <div class='wrap'>
   <div class='top'>
     <div class='title'>
-      <h1>🎭 Sports + <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ スポーツ情報</span></h1>
+      <h1>Sports + <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ スポーツ情報</span></h1>
       <div class='sub'>更新日時：2026-12-05 14:57</div>
     </div>
     <div class='right-controls'>
-      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
-      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">日本語表示</button>
     </div>
   </div>
-  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="baseball.html" class="">⚾ 野球</a><a href="soccer.html" class="">⚽ サッカー</a><a href="basketball.html" class="">🏀 バスケット</a><a href="tennis.html" class="">🎾 テニス</a><a href="motorsports.html" class="">🏁 モータースポーツ</a><a href="combat.html" class="">🥊 格闘技</a><a href="analysis.html" class="active">📊 分析</a></nav>
+  <nav class='nav'><a href="index.html" class="">メイン</a><a href="baseball.html" class="">野球</a><a href="soccer.html" class="">サッカー</a><a href="basketball.html" class="">バスケット</a><a href="tennis.html" class="">テニス</a><a href="motorsports.html" class="">モータースポーツ</a><a href="combat.html" class="">格闘技</a><a href="analysis.html" class="active">分析</a></nav>
 </div>
 </header>
 <div class='main'>
@@ -85,9 +87,9 @@ footer{width:min(1480px,94vw);margin:20px auto 36px;color:var(--muted);font-size
 <div class='panel'>
   <div class='filters'>
     <span class='filter-label'>地域:</span>
-    <button type='button' class='flt-btn flt-region active' data-region='all' onclick="setRegionFilter('all', this)">🌍 全部</button>
-    <button type='button' class='flt-btn flt-region ' data-region='JP' onclick="setRegionFilter('JP', this)">🇯🇵 国内</button>
-    <button type='button' class='flt-btn flt-region ' data-region='Global' onclick="setRegionFilter('Global', this)">🌐 海外</button>
+    <button type='button' class='flt-btn flt-region active' data-region='all' onclick="setRegionFilter('all', this)">全部</button>
+    <button type='button' class='flt-btn flt-region ' data-region='JP' onclick="setRegionFilter('JP', this)">国内</button>
+    <button type='button' class='flt-btn flt-region ' data-region='Global' onclick="setRegionFilter('Global', this)">海外</button>
     <span class='filter-label'>スコア:</span>
     <button type='button' class='flt-btn flt-score active' data-score='all' onclick="setScoreFilter('all', this)">全部</button>
     <button type='button' class='flt-btn flt-score' data-score='4' onclick="setScoreFilter('4', this)">★4以上</button>
@@ -97,64 +99,64 @@ footer{width:min(1480px,94vw);margin:20px auto 36px;color:var(--muted);font-size
 </div>
 
 <section class='panel'>
-  <div class='section-head'><h2>📊 分析サマリー</h2><span class='count-badge'>110件 / 更新:2026-12-05 14:57</span></div>
+  <div class='section-head'><h2>分析サマリー</h2><span class='count-badge'>110件 / 更新:2026-12-05 14:57</span></div>
   <div class='category-grid'><section class='category-panel'><div class='section-head'><h2>種目別件数</h2></div><div class='mini-list'><div class='mini-item'><div style='font-weight:700'>⚾ 野球</div><div class='mini-meta'>30件</div></div><div class='mini-item'><div style='font-weight:700'>⚽ サッカー</div><div class='mini-meta'>28件</div></div><div class='mini-item'><div style='font-weight:700'>🏀 バスケット</div><div class='mini-meta'>0件</div></div><div class='mini-item'><div style='font-weight:700'>🎾 テニス</div><div class='mini-meta'>0件</div></div><div class='mini-item'><div style='font-weight:700'>🏁 モータースポーツ</div><div class='mini-meta'>0件</div></div><div class='mini-item'><div style='font-weight:700'>🥊 格闘技</div><div class='mini-meta'>4件</div></div></div></section><section class='category-panel'><div class='section-head'><h2>地域別件数</h2></div><div class='mini-list'><div class='mini-item'><div style='font-weight:700'>国内</div><div class='mini-meta'>70件</div></div><div class='mini-item'><div style='font-weight:700'>海外</div><div class='mini-meta'>40件</div></div></div></section><section class='category-panel'><div class='section-head'><h2>トピック件数</h2></div><div class='mini-list'><div class='mini-item'><div style='font-weight:700'>大会・リーグ</div><div class='mini-meta'>63件</div></div><div class='mini-item'><div style='font-weight:700'>選手・チーム</div><div class='mini-meta'>44件</div></div><div class='mini-item'><div style='font-weight:700'>試合・結果</div><div class='mini-meta'>43件</div></div><div class='mini-item'><div style='font-weight:700'>故障・欠場</div><div class='mini-meta'>16件</div></div><div class='mini-item'><div style='font-weight:700'>移籍・契約</div><div class='mini-meta'>11件</div></div><div class='mini-item'><div style='font-weight:700'>ビジネス・放映権</div><div class='mini-meta'>1件</div></div></div></section><section class='category-panel'><div class='section-head'><h2>直近7日 活発な種目</h2></div><div class='mini-list'><div class='mini-item'><div style='font-weight:700'>• その他</div><div class='mini-meta'>直近7日 43件</div></div><div class='mini-item'><div style='font-weight:700'>⚽ サッカー</div><div class='mini-meta'>直近7日 23件</div></div><div class='mini-item'><div style='font-weight:700'>⚾ 野球</div><div class='mini-meta'>直近7日 20件</div></div><div class='mini-item'><div style='font-weight:700'>🥊 格闘技</div><div class='mini-meta'>直近7日 4件</div></div></div></section></div>
 </section>
 <section>
-  <div class='section-head'><h2>⭐ 注目記事</h2><span class='count-badge'>スコア上位</span></div>
+  <div class='section-head'><h2>注目記事</h2><span class='count-badge'>スコア上位</span></div>
   <div class='grid'>
 <article class='card item-card score-5' data-cardid='15e659cf6c271dbdaa44a0104c4a4b10' data-region='JP' data-score='5'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>日刊スポーツ サッカー</span><span>2026-12-05 09:12</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge ja'>国内</span><span>日刊スポーツ サッカー</span><span>2026-12-05 09:12</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this, '15e659cf6c271dbdaa44a0104c4a4b10')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【U17W杯】日本、南米王者を下して２大会連続８強 初の４強入りへ、準々決勝でフランスと対戦</h3><div class='summary'>FIFA U－17ワールドカップ（W杯）カタール2026は4日、16チームによる決勝トーナメント2回戦が行われ、U－17日本代表は南米王者の同コロンビア代表を2－1で下し、2大会連続で8強入りした。日本初の4強進出を懸けて7日の準々決勝…</div></div>
-  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>⚽ サッカー</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>🏟️ 試合・結果</span><span class='tag' style='background:#00a8ff22;border-color:#00a8ff;color:#00a8ff'>⭐ 選手・チーム</span><span class='tag' style='background:#f7b73122;border-color:#f7b731;color:#f7b731'>🏆 大会・リーグ</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>サッカー</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>試合・結果</span><span class='tag' style='background:#00a8ff22;border-color:#00a8ff;color:#00a8ff'>選手・チーム</span><span class='tag' style='background:#f7b73122;border-color:#f7b731;color:#f7b731'>大会・リーグ</span><span class='tag tag-neutral'>通常</span><span class='tag tag-neutral'>★5</span></div>
   <a class='open-btn' href='https://www.nikkansports.com/soccer/japan/news/202612050000230.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card score-5' data-cardid='ed35ddc20ffe8b0e91acb961e8f4f868' data-region='JP' data-score='5'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>日刊スポーツ サッカー</span><span>2026-12-05 10:03</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge ja'>国内</span><span>日刊スポーツ サッカー</span><span>2026-12-05 10:03</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this, 'ed35ddc20ffe8b0e91acb961e8f4f868')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【U17W杯】日本初の４強へ 過去４戦未勝利フランスと準々決勝 久保建英、中村敬斗らは敗戦</h3><div class='summary'>FIFA U－17ワールドカップ（W杯）カタール2026は4日、16チームによる決勝トーナメント2回戦が行われた。U－17日本代表はMF北原槙（17＝藤枝MYFC）の今大会4ゴール目などで南米王者の同コロンビア代表を2－1で下し、2大会…</div></div>
-  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>⚽ サッカー</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>🏟️ 試合・結果</span><span class='tag' style='background:#00a8ff22;border-color:#00a8ff;color:#00a8ff'>⭐ 選手・チーム</span><span class='tag' style='background:#f7b73122;border-color:#f7b731;color:#f7b731'>🏆 大会・リーグ</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>サッカー</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>試合・結果</span><span class='tag' style='background:#00a8ff22;border-color:#00a8ff;color:#00a8ff'>選手・チーム</span><span class='tag' style='background:#f7b73122;border-color:#f7b731;color:#f7b731'>大会・リーグ</span><span class='tag tag-hot'>Hot</span><span class='tag tag-neutral'>★5</span></div>
   <a class='open-btn' href='https://www.nikkansports.com/soccer/japan/news/202612050000261.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card score-5' data-cardid='0af1371cae7dddf97437a5892e2dfd52' data-region='JP' data-score='5'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>日刊スポーツ サッカー</span><span>2026-12-05 12:23</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge ja'>国内</span><span>日刊スポーツ サッカー</span><span>2026-12-05 12:23</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this, '0af1371cae7dddf97437a5892e2dfd52')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【水戸】クラブ初の４連勝へ 木本恭生はJ1タイのDF４戦連発なるか 達成なら日本人19年ぶり</h3><div class='summary'>水戸ホーリーホックのDF木本恭生（33）が、DFとしてはJ1タイ記録となる4試合連続ゴールなるか注目だ。 11月20日のヴィッセル神戸戦で1－1の後半44分に決勝点。同25日の東京ヴェルディ戦と同29日のV・ファーレン長崎戦でも後半に1…</div></div>
-  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>⚽ サッカー</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>🏟️ 試合・結果</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>サッカー</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>試合・結果</span><span class='tag tag-hot'>Hot</span><span class='tag tag-neutral'>★5</span></div>
   <a class='open-btn' href='https://www.nikkansports.com/soccer/news/202612050000472.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card score-5' data-cardid='385e1e0dea8b963cb41546ffcf258770' data-region='JP' data-score='5'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>日刊スポーツ スポーツ</span><span>2026-12-05 13:57</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge ja'>国内</span><span>日刊スポーツ スポーツ</span><span>2026-12-05 13:57</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this, '385e1e0dea8b963cb41546ffcf258770')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【柔道】阿部詩、因縁の相手と決勝で再戦 パリ五輪で敗れたケルディヨロワと激突…号泣から２年</h3><div class='summary'>阿部詩（26＝パーク24）が決勝へ進み、24年パリオリンピック（五輪）2回戦で敗れたディヨラ・ケルディヨロワ（ウズベキスタン）と再戦することが決まった。 2人が激突するのは、パリ五輪以来となる。詩は今年10月の世界選手権で6度目の優勝を…</div></div>
-  <div class='tags'><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>🥊 格闘技</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>🏟️ 試合・結果</span><span class='tag' style='background:#00a8ff22;border-color:#00a8ff;color:#00a8ff'>⭐ 選手・チーム</span><span class='tag' style='background:#f7b73122;border-color:#f7b731;color:#f7b731'>🏆 大会・リーグ</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <div class='tags'><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>格闘技</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>試合・結果</span><span class='tag' style='background:#00a8ff22;border-color:#00a8ff;color:#00a8ff'>選手・チーム</span><span class='tag' style='background:#f7b73122;border-color:#f7b731;color:#f7b731'>大会・リーグ</span><span class='tag tag-hot'>Hot</span><span class='tag tag-neutral'>★5</span></div>
   <a class='open-btn' href='https://www.nikkansports.com/sports/news/202612050000591.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card score-4' data-cardid='af1cd7492cb51f6ad319f482e3ace9df' data-region='JP' data-score='4'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>NHK スポーツ</span><span>2026-08-08 22:57</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK スポーツ</span><span>2026-08-08 22:57</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this, 'af1cd7492cb51f6ad319f482e3ace9df')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>サッカーJ1 第1節 ヴィッセル神戸が白星スタート</h3><div class='summary'>7日に開幕したサッカーJ1は8日に第1節の6試合が行われ、特別大会に続いて優勝を目指すヴィッセル神戸がアビスパ福岡に勝って白星スタートを切りました。</div></div>
-  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>⚽ サッカー</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>🏟️ 試合・結果</span><span class='tag' style='background:#f7b73122;border-color:#f7b731;color:#f7b731'>🏆 大会・リーグ</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>サッカー</span><span class='tag' style='background:#7c4dff22;border-color:#7c4dff;color:#7c4dff'>試合・結果</span><span class='tag' style='background:#f7b73122;border-color:#f7b731;color:#f7b731'>大会・リーグ</span><span class='tag tag-hot'>Hot</span><span class='tag tag-neutral'>★4</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015200381000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card score-4' data-cardid='fd5cddeba109a05b81c496ca80d670a7' data-region='JP' data-score='4'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>日刊スポーツ 野球</span><span>2026-12-05 09:00</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge ja'>国内</span><span>日刊スポーツ 野球</span><span>2026-12-05 09:00</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this, 'fd5cddeba109a05b81c496ca80d670a7')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【オリックス後藤駿太氏】育成コーチ就任で伝えたいこと 大切にする「寄り添う」姿勢</h3><div class='summary'>【オリックス後藤駿太氏】育成コーチ就任で伝えたいこと 大切にする「寄り添う」姿勢 オリックスは11月23日、来季の育成コーチに球団OBでもある後藤駿太氏(33)が就任したことを発表しました。同日行われた大阪・舞洲での就任会見で同氏は「オ…</div></div>
-  <div class='tags'><span class='tag' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚾ 野球</span><span class='tag' style='background:#00a8ff22;border-color:#00a8ff;color:#00a8ff'>⭐ 選手・チーム</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★4</span></div>
+  <div class='tags'><span class='tag' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>野球</span><span class='tag' style='background:#00a8ff22;border-color:#00a8ff;color:#00a8ff'>選手・チーム</span><span class='tag tag-neutral'>通常</span><span class='tag tag-neutral'>★4</span></div>
   <a class='open-btn' href='https://www.nikkansports.com/premium/baseball/news/202611300000065.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article></div>
 </section>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-orb-tool="Spot_Selection_Navigator">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/orbital-shell.css?v=2f341c2b">
+<link rel="stylesheet" href="../../assets/orbital-base.css?v=f35b70af">
 <!-- ORBITAL-SHELL-HEAD:END -->
 </head>
 <body>
@@ -30,18 +31,18 @@
 <div class="wrap">
   <div class="top">
     <div class="title">
-      <h1>🔍 スポット検索<span>｜ お店やショップを検索</span></h1>
+      <h1>スポット検索<span>｜ お店やショップを検索</span></h1>
       <div class="sub">更新日時：2026-12-05 14:51</div>
     </div>
   </div>
-  <div class="tab-wrap"><div class="tabs"><button class="tab-btn active" data-cat="food" onclick="switchCat('food')">🍽️ 食事・グルメ</button><button class="tab-btn" data-cat="cafe" onclick="switchCat('cafe')">☕ カフェ・喫茶</button><button class="tab-btn" data-cat="bar" onclick="switchCat('bar')">🍺 飲み・バー</button><button class="tab-btn" data-cat="sweets" onclick="switchCat('sweets')">🍰 スイーツ・パン</button><button class="tab-btn" data-cat="travel" onclick="switchCat('travel')">🗺️ 観光・旅行</button><button class="tab-btn" data-cat="onsen" onclick="switchCat('onsen')">♨️ 温泉・サウナ</button><button class="tab-btn" data-cat="outdoor" onclick="switchCat('outdoor')">🏕️ アウトドア・自然</button><button class="tab-btn" data-cat="leisure" onclick="switchCat('leisure')">🎡 遊び・レジャー</button><button class="tab-btn" data-cat="entertainment" onclick="switchCat('entertainment')">🎬 映画・エンタメ</button><button class="tab-btn" data-cat="sports" onclick="switchCat('sports')">💪 スポーツ・フィットネス</button><button class="tab-btn" data-cat="spectator" onclick="switchCat('spectator')">🏟️ スポーツ観戦</button><button class="tab-btn" data-cat="shopping" onclick="switchCat('shopping')">🛍️ ショッピング</button><button class="tab-btn" data-cat="beauty_hair" onclick="switchCat('beauty_hair')">💇 美容・ヘア</button><button class="tab-btn" data-cat="nail_esthetic" onclick="switchCat('nail_esthetic')">💅 ネイル・エステ</button><button class="tab-btn" data-cat="medical" onclick="switchCat('medical')">🏥 医療・病院</button><button class="tab-btn" data-cat="dental" onclick="switchCat('dental')">🦷 歯医者</button><button class="tab-btn" data-cat="pet" onclick="switchCat('pet')">🐾 ペット</button><button class="tab-btn" data-cat="kids" onclick="switchCat('kids')">🧒 子ども・公園</button><button class="tab-btn" data-cat="learning" onclick="switchCat('learning')">📚 学び・教室</button><button class="tab-btn" data-cat="culture" onclick="switchCat('culture')">🎭 カルチャー・芸術</button><button class="tab-btn" data-cat="oshi" onclick="switchCat('oshi')">⭐ 推し活</button><button class="tab-btn" data-cat="car" onclick="switchCat('car')">🚗 車・ドライブ</button><button class="tab-btn" data-cat="daily" onclick="switchCat('daily')">🔧 生活・実用</button><button class="tab-btn" data-cat="seasonal" onclick="switchCat('seasonal')">🌸 季節・イベント</button><button class="tab-btn" data-cat="spiritual" onclick="switchCat('spiritual')">🔮 占い・スピリチュアル</button></div></div>
+  <div class="tab-wrap"><div class="tabs"><button class="tab-btn active" data-cat="food" onclick="switchCat('food')">食事・グルメ</button><button class="tab-btn" data-cat="cafe" onclick="switchCat('cafe')">カフェ・喫茶</button><button class="tab-btn" data-cat="bar" onclick="switchCat('bar')">飲み・バー</button><button class="tab-btn" data-cat="sweets" onclick="switchCat('sweets')">スイーツ・パン</button><button class="tab-btn" data-cat="travel" onclick="switchCat('travel')">観光・旅行</button><button class="tab-btn" data-cat="onsen" onclick="switchCat('onsen')">温泉・サウナ</button><button class="tab-btn" data-cat="outdoor" onclick="switchCat('outdoor')">アウトドア・自然</button><button class="tab-btn" data-cat="leisure" onclick="switchCat('leisure')">遊び・レジャー</button><button class="tab-btn" data-cat="entertainment" onclick="switchCat('entertainment')">映画・エンタメ</button><button class="tab-btn" data-cat="sports" onclick="switchCat('sports')">スポーツ・フィットネス</button><button class="tab-btn" data-cat="spectator" onclick="switchCat('spectator')">スポーツ観戦</button><button class="tab-btn" data-cat="shopping" onclick="switchCat('shopping')">ショッピング</button><button class="tab-btn" data-cat="beauty_hair" onclick="switchCat('beauty_hair')">美容・ヘア</button><button class="tab-btn" data-cat="nail_esthetic" onclick="switchCat('nail_esthetic')">ネイル・エステ</button><button class="tab-btn" data-cat="medical" onclick="switchCat('medical')">医療・病院</button><button class="tab-btn" data-cat="dental" onclick="switchCat('dental')">歯医者</button><button class="tab-btn" data-cat="pet" onclick="switchCat('pet')">ペット</button><button class="tab-btn" data-cat="kids" onclick="switchCat('kids')">子ども・公園</button><button class="tab-btn" data-cat="learning" onclick="switchCat('learning')">学び・教室</button><button class="tab-btn" data-cat="culture" onclick="switchCat('culture')">カルチャー・芸術</button><button class="tab-btn" data-cat="oshi" onclick="switchCat('oshi')">推し活</button><button class="tab-btn" data-cat="car" onclick="switchCat('car')">車・ドライブ</button><button class="tab-btn" data-cat="daily" onclick="switchCat('daily')">生活・実用</button><button class="tab-btn" data-cat="seasonal" onclick="switchCat('seasonal')">季節・イベント</button><button class="tab-btn" data-cat="spiritual" onclick="switchCat('spiritual')">占い・スピリチュアル</button></div></div>
 </div>
 </header>
 
 <div class="wrap">
 
   <div class="card">
-    <div class="card-title" id="catTitle">🍽️ 食事・グルメ</div>
+    <div class="card-title" id="catTitle">食事・グルメ</div>
     <div class="controls">
       <div><label for="region">地方</label><select id="region" onchange="updatePrefectures()"><option value=""></option><option value="北海道">北海道</option><option value="東北">東北</option><option value="関東">関東</option><option value="中部">中部</option><option value="関西">関西</option><option value="中国">中国</option><option value="四国">四国</option><option value="九州・沖縄">九州・沖縄</option></select></div>
       <div><label for="pref">都道府県</label><select id="pref" onchange="updateAreaHints(true)"><option value=""></option></select></div>

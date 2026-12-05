@@ -27,29 +27,43 @@ BODY_OPEN_RE = re.compile(r"<body\b[^>]*>", re.I)
 NEWS_TOOLS = {
     "ai_plus", "it_plus", "smart_news_viewer", "dog_information_suite", "entertainment_plus",
     "gadget_plus", "auto_industry_suite", "memory_market_plus", "camera_industry_suite", "pc_industry_suite",
+    # same template with extra genre pages
+    "market_plus", "sports_plus", "health_medical_plus", "takarazuka_information_suite", "takarazuka_info_B",
+    "watch_hub_plus",
 }
 
 # Leading pictographs on buttons, tabs, badges and headings. Text symbols such as
 # ★ (U+2605), ☆ (U+2606) and ₿ are kept because they carry meaning.
 EMOJI = (
     "[\U0001F000-\U0001FAFF\u2300-\u23FF\u2600-\u2604\u2607-\u27BF"
-    "\u2B00-\u2BFF\u2190-\u21FF\uFE0F\u200D\u20E3]"
+    "\u2B00-\u2BFF\uFE0F\u200D\u20E3]"
 )
 UI_CLASSES = (
     "flt-btn|page-lang-btn|reading-tab|tag|tag-theme|lang-badge|card-lang-btn|open-btn|theme-badge|"
     "filter-label|count-badge|fx-tab|cb-name|rank-open|read-btn|label"
 )
+# Emoji run to remove; the lookahead keeps it when nothing but the emoji is in the
+# element (an icon-only button would otherwise become empty).
+LEAD = r"\s*(?:" + EMOJI + r"+\s*)+(?=[^\s<])"
 UI_EMOJI_RE = re.compile(
     r"(<(?:button|a|span|div|label)\b[^>]*\bclass=(['\"])(?:[^'\"]*\s)?(?:" + UI_CLASSES + r")(?:\s[^'\"]*)?\2[^>]*>)"
-    r"\s*(?:" + EMOJI + r"+\s*)+"
+    + LEAD
 )
-HEADING_EMOJI_RE = re.compile(r"(<h[1-3]\b[^>]*>)\s*(?:" + EMOJI + r"+\s*)+")
-CELL_EMOJI_RE = re.compile(r"(<t[dh]\b[^>]*>(?:\s*<(?:span|a|b|strong)\b[^>]*>)?)\s*(?:" + EMOJI + r"+\s*)+")
+HEADING_EMOJI_RE = re.compile(r"(<h[1-3]\b[^>]*>)" + LEAD)
+CELL_EMOJI_RE = re.compile(r"(<t[dh]\b[^>]*>(?:\s*<(?:span|a|b|strong)\b[^>]*>)?)" + LEAD)
 NAV_RE = re.compile(r"(<nav\b[^>]*\bclass=(['\"])nav\2[^>]*>)(.*?)(</nav>)", re.S)
-NAV_LINK_EMOJI_RE = re.compile(r"(<a\b[^>]*>)\s*(?:" + EMOJI + r"+\s*)+")
+NAV_LINK_EMOJI_RE = re.compile(r"(<a\b[^>]*>)" + LEAD)
+BUTTON_EMOJI_RE = re.compile(r"(<button\b[^>]*>)" + LEAD)
+TITLE_CLASSES = "title|section-title|card-title|app-name|tab-row-label"
+TITLE_EMOJI_RE = re.compile(
+    r"(<(?:div|span|p)\b[^>]*\bclass=(['\"])(?:[^'\"]*\s)?(?:" + TITLE_CLASSES + r")(?:\s[^'\"]*)?\2[^>]*>)" + LEAD
+)
+HTML_TAG_RE = re.compile(r"<html\b([^>]*)>", re.I)
+TOOL_ATTR_RE = re.compile(r'\s+data-orb-tool="[^"]*"')
 
 
 def strip_ui_emoji(html: str) -> str:
+    """News template: badges, filter chips, tabs, headings and table cells."""
     html = UI_EMOJI_RE.sub(lambda m: m.group(1), html)
     html = HEADING_EMOJI_RE.sub(lambda m: m.group(1), html)
     html = CELL_EMOJI_RE.sub(lambda m: m.group(1), html)
@@ -57,6 +71,23 @@ def strip_ui_emoji(html: str) -> str:
         lambda m: m.group(1) + NAV_LINK_EMOJI_RE.sub(lambda n: n.group(1), m.group(3)) + m.group(4), html
     )
     return html
+
+
+def strip_generic_emoji(html: str) -> str:
+    """Other templates: only elements every tool uses the same way."""
+    html = BUTTON_EMOJI_RE.sub(lambda m: m.group(1), html)
+    html = TITLE_EMOJI_RE.sub(lambda m: m.group(1), html)
+    html = HEADING_EMOJI_RE.sub(lambda m: m.group(1), html)
+    html = CELL_EMOJI_RE.sub(lambda m: m.group(1), html)
+    return html
+
+
+def tag_tool(html: str, name: str) -> str:
+    """Mark <html> with the tool name so per-tool CSS can target it."""
+    def repl(m: "re.Match[str]") -> str:
+        attrs = TOOL_ATTR_RE.sub("", m.group(1))
+        return f'<html{attrs} data-orb-tool="{name}">'
+    return HTML_TAG_RE.sub(repl, html, count=1)
 
 
 MARK_SVG = (
@@ -79,7 +110,6 @@ def tool_dir(item: Dict[str, Any]) -> str:
 
 
 def build_head(prefix: str, accent: str, news: bool) -> str:
-    news_links = ""
     if news:
         css_url = asset_url(prefix, "orbital-news.css")
         js_url = asset_url(prefix, "orbital-news.js")
@@ -87,6 +117,8 @@ def build_head(prefix: str, accent: str, news: bool) -> str:
             f'<link rel="stylesheet" href="{css_url}">\n'
             f'<script src="{js_url}" defer></script>\n'
         )
+    else:
+        news_links = f'<link rel="stylesheet" href="{asset_url(prefix, "orbital-base.css")}">\n'
     shell_css_url = asset_url(prefix, "orbital-shell.css")
     return f"""{HEAD_START}
 <style>:root{{--orb-accent:{accent}}}</style>
@@ -151,8 +183,9 @@ def main() -> None:
             for page in sorted(out_dir.glob("*.html")):
                 text = page.read_text(encoding="utf-8")
                 new = apply(text, head, body)
-                if new is not None and news:
-                    new = strip_ui_emoji(new)
+                if new is not None:
+                    new = strip_ui_emoji(new) if news else strip_generic_emoji(new)
+                    new = tag_tool(new, tool_dir(item))
                 if new is None:
                     skipped += 1
                     print(f"skip (no <head>/<body>): {page.relative_to(ROOT_DIR)}")
