@@ -259,6 +259,9 @@ jobs:
           echo "===== downloaded files ====="
           find . -type f | sort
 
+      - name: ORBITAL 共通ヘッダーを各ツールに適用
+        run: python apply_shell.py
+
       - name: トップ index.html を生成
         run: python generate_index.py
 

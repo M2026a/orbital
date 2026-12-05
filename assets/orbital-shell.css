@@ -1,0 +1,73 @@
+/* ORBITAL shared shell: injected into every tool page by apply_shell.py */
+.orb-shell, .orb-shell * { box-sizing: border-box; }
+.orb-shell {
+  position: relative;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin: 0 0 16px;
+  padding: 6px 10px 6px 14px;
+  background: #0b0f17;
+  border: 1px solid #1f2838;
+  border-radius: 14px;
+  color: #eef3ff;
+  font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+}
+.orb-shell a { color: inherit; text-decoration: none; }
+.orb-home { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 4px; border-radius: 8px; }
+.orb-home:hover .orb-word, .orb-home:focus-visible .orb-word { color: #7aa8ff; }
+.orb-home svg { width: 28px; height: 28px; flex: none; overflow: visible; }
+.orb-word { font-family: Oswald, "Segoe UI", sans-serif; font-size: 16px; font-weight: 500; letter-spacing: .28em; transition: color .15s; }
+.orb-sep { color: #3a465c; }
+.orb-current { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.orb-code {
+  flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  font-family: Oswald, "Segoe UI", sans-serif; font-size: 11.5px; letter-spacing: .04em;
+  color: var(--orb-accent, #7aa8ff);
+  border: 1px solid color-mix(in srgb, var(--orb-accent, #7aa8ff) 45%, transparent);
+  background: color-mix(in srgb, var(--orb-accent, #7aa8ff) 14%, transparent);
+}
+.orb-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.orb-switch { margin-left: auto; position: relative; }
+.orb-switch > summary {
+  list-style: none; cursor: pointer; user-select: none;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px;
+  border: 1px solid #1f2838; border-radius: 10px; background: #0f1420; color: #c7d0e3; font-size: 13px;
+}
+.orb-switch > summary::-webkit-details-marker { display: none; }
+.orb-switch > summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.orb-switch[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.orb-switch > summary:hover, .orb-switch[open] > summary { border-color: #7aa8ff; color: #eef3ff; }
+.orb-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); width: min(680px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow: auto;
+  padding: 14px; background: #0b0f17; border: 1px solid #1f2838; border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.55);
+}
+.orb-group + .orb-group { margin-top: 12px; }
+.orb-group-head { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12px; color: #8b96ad; letter-spacing: .04em; }
+.orb-group-head::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--orb-accent); }
+.orb-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.orb-item { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 8px; border-radius: 10px; border: 1px solid transparent; }
+.orb-item:hover, .orb-item:focus-visible { background: #151c2c; border-color: #1f2838; outline: none; }
+.orb-item[aria-current="page"] { border-color: color-mix(in srgb, var(--orb-accent) 50%, transparent); background: #111827; }
+.orb-item .orb-name { font-size: 13px; }
+
+@media (max-width: 640px) {
+  .orb-shell { gap: 6px; padding: 6px 8px 6px 10px; border-radius: 12px; }
+  .orb-word { display: none; }
+  .orb-sep { display: none; }
+  .orb-name { font-size: 14px; }
+  .orb-switch > summary { padding: 0 10px; }
+  .orb-switch .orb-label-long { display: none; }
+  .orb-panel { position: fixed; left: 12px; right: 12px; top: 72px; width: auto; max-height: calc(100vh - 96px); }
+  .orb-list { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-word, .orb-switch > summary::after { transition: none; }
+}

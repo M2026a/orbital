@@ -333,7 +333,7 @@ a:hover { text-decoration:underline; }
 .card-header, .meta-row, .signal-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
 .eyebrow { color:#b7c7de; font-size:12px; }
 .score, .signal-strength { color:#a9c6ff; font-weight:700; font-size:12px; }
-.title { display:block; color:var(--text); font-size:19px; font-weight:800; line-height:1.45; margin:10px 0 10px; }
+.title { display:block; color:var(--text); font-size:19px; font-weight:800; line-height:1.45; margin:10px 0 10px; overflow-wrap:anywhere; }
 .summary, .signal-reason { color:#d5dfef; font-size:14px; line-height:1.7; margin:0; }
 .meta-left { color:var(--sub); font-size:12px; }
 .tags { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }

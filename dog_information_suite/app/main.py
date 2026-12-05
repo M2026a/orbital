@@ -752,6 +752,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(13,16,22,.96);backdrop-f
 .filter-label{color:var(--muted);font-size:12px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
 .grid.list{grid-template-columns:1fr}
+.grid>*{min-width:0}
+.item-card{overflow-wrap:anywhere}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .18s,opacity .18s}
 .card:hover{border-color:var(--accent)}
 .card.is-read{opacity:.45}

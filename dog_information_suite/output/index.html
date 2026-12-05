@@ -41,6 +41,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(13,16,22,.96);backdrop-f
 .filter-label{color:var(--muted);font-size:12px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
 .grid.list{grid-template-columns:1fr}
+.grid>*{min-width:0}
+.item-card{overflow-wrap:anywhere}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .18s,opacity .18s}
 .card:hover{border-color:var(--accent)}
 .card.is-read{opacity:.45}
@@ -93,14 +95,32 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   .card-top{flex-direction:column}
 }
 </style>
+<!-- ORBITAL-SHELL-HEAD:START -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/orbital-shell.css">
+<!-- ORBITAL-SHELL-HEAD:END -->
 </head>
 <body>
+<!-- ORBITAL-SHELL:START -->
+<nav class="orb-shell" aria-label="ORBITAL">
+  <a class="orb-home" href="../../index.html" title="ORBITAL トップへ"><svg viewBox="-44 -44 88 88" aria-hidden="true"><ellipse rx="38" ry="14" transform="rotate(-28)" fill="none" stroke="#7aa8ff" stroke-width="6"/><circle r="12" fill="#eef3ff"/><circle cx="31" cy="-18" r="7" fill="#ffb547"/></svg><span class="orb-word">ORBITAL</span></a>
+  <span class="orb-sep" aria-hidden="true">/</span>
+  <span class="orb-current" style="--orb-accent:#ffb547"><span class="orb-code">DG</span><span class="orb-name">Dog Info</span></span>
+  <details class="orb-switch">
+    <summary><span><span class="orb-label-long">ツールを</span>切り替え</span></summary>
+    <div class="orb-panel"><div class="orb-group" style="--orb-accent:#7aa8ff"><p class="orb-group-head">業務 / IT / 戦略</p><div class="orb-list"><a class="orb-item" href="../../ai_plus/output/index.html"><span class="orb-code">AI</span><span class="orb-name">AI News +</span></a><a class="orb-item" href="../../it_plus/output/index.html"><span class="orb-code">IT</span><span class="orb-name">IT News +</span></a><a class="orb-item" href="../../IdeaTrendEngine/output/index_im.html"><span class="orb-code">ID</span><span class="orb-name">Idea Trend Engine</span></a><a class="orb-item" href="../../Strategic_IT_Suite/output/index.html"><span class="orb-code">SI</span><span class="orb-name">Strategic IT Suite</span></a><a class="orb-item" href="../../executive_signal/output/index.html"><span class="orb-code">EX</span><span class="orb-name">Executive Signal</span></a></div></div><div class="orb-group" style="--orb-accent:#4fd1c5"><p class="orb-group-head">市場 / 業界</p><div class="orb-list"><a class="orb-item" href="../../smart_news_viewer/output/index.html"><span class="orb-code">NW</span><span class="orb-name">Smart News Viewer</span></a><a class="orb-item" href="../../market_plus/output/index.html"><span class="orb-code">MK</span><span class="orb-name">Market +</span></a><a class="orb-item" href="../../auto_industry_suite/output/index.html"><span class="orb-code">AU</span><span class="orb-name">Auto Industry</span></a><a class="orb-item" href="../../memory_market_plus/output/index.html"><span class="orb-code">MM</span><span class="orb-name">Memory Market +</span></a><a class="orb-item" href="../../pc_industry_suite/output/index.html"><span class="orb-code">PC</span><span class="orb-name">PC Industry</span></a><a class="orb-item" href="../../camera_industry_suite/output/index.html"><span class="orb-code">CM</span><span class="orb-name">Camera Industry</span></a></div></div><div class="orb-group" style="--orb-accent:#ffb547"><p class="orb-group-head">娯楽 / 生活</p><div class="orb-list"><a class="orb-item" href="../../Spot_Selection_Navigator/output/index.html"><span class="orb-code">SP</span><span class="orb-name">Spot Navigator</span></a><a class="orb-item" href="../../travel_search_plus/output/index.html"><span class="orb-code">TR</span><span class="orb-name">Travel Search +</span></a><a class="orb-item" href="../../dog_information_suite/output/index.html" aria-current="page"><span class="orb-code">DG</span><span class="orb-name">Dog Info</span></a><a class="orb-item" href="../../plot_engine/output/index.html"><span class="orb-code">PL</span><span class="orb-name">Plot Engine</span></a><a class="orb-item" href="../../Photo_Finder/output/index.html"><span class="orb-code">PH</span><span class="orb-name">Photo Finder</span></a><a class="orb-item" href="../../watch_hub_plus/output/index.html"><span class="orb-code">WH</span><span class="orb-name">Watch Hub +</span></a><a class="orb-item" href="../../entertainment_plus/output/index.html"><span class="orb-code">EN</span><span class="orb-name">Entertainment +</span></a><a class="orb-item" href="../../gadget_plus/output/index.html"><span class="orb-code">GD</span><span class="orb-name">Gadget +</span></a><a class="orb-item" href="../../sports_plus/output/index.html"><span class="orb-code">SN</span><span class="orb-name">Sports +</span></a><a class="orb-item" href="../../health_medical_plus/output/index.html"><span class="orb-code">HM</span><span class="orb-name">Health / Medical +</span></a><a class="orb-item" href="../../takarazuka_information_suite/output/index.html"><span class="orb-code">TK</span><span class="orb-name">Takarazuka</span></a><a class="orb-item" href="../../takarazuka_info_B/output/index.html"><span class="orb-code">TB</span><span class="orb-name">Takarazuka B</span></a></div></div></div>
+  </details>
+</nav>
+<script>(function(){var d=document.querySelector('.orb-switch');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});})();</script>
+<!-- ORBITAL-SHELL:END -->
 <header>
 <div class='wrap'>
   <div class='top'>
     <div class='title'>
       <h1>🐶 Dog Information Suite <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 犬の健康・お出かけ・グッズ・譲渡情報を収集</span></h1>
-      <div class='sub'>更新日時：2026-12-05 14:56</div>
+      <div class='sub'>更新日時：2026-12-05 21:15</div>
     </div>
     <div class='right-controls'>
       <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
@@ -113,16 +133,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='main'>
 
 <div class='stat-grid'>
-  <div class='stat'><div class='icon'>📰</div><div class='num'>210</div><div class='label'>総記事数</div></div>
-  <div class='stat'><div class='icon'>🆕</div><div class='num' style='color:#2ecc71'>15</div><div class='label'>直近6h 新着</div></div>
-  <div class='stat'><div class='icon'>🟢</div><div class='num' style='color:#4ea1ff'>29</div><div class='label'>健康・症状</div></div>
-  <div class='stat'><div class='icon'>🔴</div><div class='num' style='color:#e74c3c'>26</div><div class='label'>フード・リコール</div></div>
-  <div class='stat'><div class='icon'>🔵</div><div class='num' style='color:#2ecc71'>31</div><div class='label'>しつけ・行動</div></div>
-  <div class='stat'><div class='icon'>🟡</div><div class='num' style='color:#f39c12'>120</div><div class='label'>犬種・保護</div></div>
-  <div class='stat'><div class='icon'>🏛</div><div class='num'>6</div><div class='label'>公式ソース</div></div>
+  <div class='stat'><div class='icon'>📰</div><div class='num'>212</div><div class='label'>総記事数</div></div>
+  <div class='stat'><div class='icon'>🆕</div><div class='num' style='color:#2ecc71'>9</div><div class='label'>直近6h 新着</div></div>
+  <div class='stat'><div class='icon'>🟢</div><div class='num' style='color:#4ea1ff'>32</div><div class='label'>健康・症状</div></div>
+  <div class='stat'><div class='icon'>🔴</div><div class='num' style='color:#e74c3c'>32</div><div class='label'>フード・リコール</div></div>
+  <div class='stat'><div class='icon'>🔵</div><div class='num' style='color:#2ecc71'>29</div><div class='label'>しつけ・行動</div></div>
+  <div class='stat'><div class='icon'>🟡</div><div class='num' style='color:#f39c12'>117</div><div class='label'>犬種・保護</div></div>
+  <div class='stat'><div class='icon'>🏛</div><div class='num'>7</div><div class='label'>公式ソース</div></div>
 </div>
 <div class='panel'>
-  <div class='filters'><button class='flt-btn flt-theme active' data-theme='all'>📋 すべて</button><button class='flt-btn flt-theme' data-theme='健康・病気'>🩺 健康・病気 (26)</button><button class='flt-btn flt-theme' data-theme='しつけ・行動'>🎓 しつけ・行動 (27)</button><button class='flt-btn flt-theme' data-theme='フード・栄養'>🍖 フード・栄養 (11)</button><button class='flt-btn flt-theme' data-theme='犬種・子犬'>🐾 犬種・子犬 (181)</button><button class='flt-btn flt-theme' data-theme='お出かけ・スポット'>🌳 お出かけ・スポット (13)</button><button class='flt-btn flt-theme' data-theme='グッズ・用品'>🛍️ グッズ・用品 (21)</button><button class='flt-btn flt-theme' data-theme='譲渡会・保護活動'>🤝 譲渡会・保護活動 (83)</button><button class='flt-btn flt-theme' data-theme='ペット制度・マナー'>📘 ペット制度・マナー (5)</button><button class='flt-btn flt-theme' data-theme='保護・暮らし'>🏠 保護・暮らし (112)</button></div>
+  <div class='filters'><button class='flt-btn flt-theme active' data-theme='all'>📋 すべて</button><button class='flt-btn flt-theme' data-theme='健康・病気'>🩺 健康・病気 (29)</button><button class='flt-btn flt-theme' data-theme='しつけ・行動'>🎓 しつけ・行動 (24)</button><button class='flt-btn flt-theme' data-theme='フード・栄養'>🍖 フード・栄養 (13)</button><button class='flt-btn flt-theme' data-theme='犬種・子犬'>🐾 犬種・子犬 (183)</button><button class='flt-btn flt-theme' data-theme='お出かけ・スポット'>🌳 お出かけ・スポット (13)</button><button class='flt-btn flt-theme' data-theme='グッズ・用品'>🛍️ グッズ・用品 (23)</button><button class='flt-btn flt-theme' data-theme='譲渡会・保護活動'>🤝 譲渡会・保護活動 (78)</button><button class='flt-btn flt-theme' data-theme='ペット制度・マナー'>📘 ペット制度・マナー (4)</button><button class='flt-btn flt-theme' data-theme='保護・暮らし'>🏠 保護・暮らし (105)</button></div>
   <div class='filters'>
     <span class='filter-label'>地域:</span>
     <button class='flt-btn flt-lang active' data-lang='all'>🌍 全部</button>
@@ -208,7 +228,68 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 </div>
 <div class='grid' id='itemGrid'>
 <article class='card item-card'
-  data-cardid='item-02716058514f'
+  data-cardid='item-445a36f9afd6'
+  data-themes='犬種・子犬'
+  data-lang='en'
+  data-score='2'
+  data-source='Google News EN - Dog Goods'
+  data-sentiment='neutral'
+  data-importance='food_recall'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Goods</span><span>2026-12-05 20:46</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-445a36f9afd6')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>LEGO Slinky Dog Bookends hits lowest-ever price with a huge £50 saving - Brick Fanatics</h3><div class='summary'>LEGO Slinky Dog Bookends hits lowest-ever price with a huge £50 saving Brick Fanatics</div></div>
+<div class='lang-pane lang-ja hidden'><h3>LEGO Slinky Dog Bookends hits lowest-ever price with a huge £50 saving - Brick Fanatics</h3><div class='summary'>LEGO Slinky Dog Bookends hits lowest-ever price with a huge £50 saving Brick Fanatics</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-usd-weak'>🍖 フード・リコール</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMihgFBVV95cUxQSER3ZkI0eHlmRDNLazFCaGpNc1pqVjFZSVNsQ1NHbXFQWnh3dGdsc1VyNUZWcDk5SWtUX2lyZTJWRFlKZkxmTFBiTnVHdmdCYlVrQk5aSWxtcG5jX3ZHS1Bpd1loNmJDVEhZVzNBaGlJR2RXdzZtX25wUXUxM3JRTF9pYmNTUQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-b88a3732fbb3'
+  data-themes='犬種・子犬'
+  data-lang='ja'
+  data-score='2'
+  data-source='Google News JP - 犬 子犬'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-12-05 20:06</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-b88a3732fbb3')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>コロコロとした「毛玉」のようだった子犬→生後8カ月の今、「ぬいぐるみ」のような愛らしいコに成長！ - au Webポータル</h3><div class='summary'>コロコロとした「毛玉」のようだった子犬→生後8カ月の今、「ぬいぐるみ」のような愛らしいコに成長！ au Webポータル</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMibkFVX3lxTFAtY3RJWUd3VDJENnlYMjA5b3ZHa3JFZWg5OXBESVhBR3k3cDRnbkIzeTNEX3ktdjBVZ1hPc0V2bTZQODlZN01RSU1YeEZsVThWS2V1a2FzanlWY0lCQ0d1OHM2QkdCejd2UnN6OEJB?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-5fadc171b526'
+  data-themes='犬種・子犬'
+  data-lang='en'
+  data-score='2'
+  data-source='Google News EN - Dog Goods'
+  data-sentiment='neutral'
+  data-importance='food_recall'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Goods</span><span>2026-12-05 19:00</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-5fadc171b526')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Canine cousins celebrate a dog’s favorite holiday together - Your Ohio News</h3><div class='summary'>Canine cousins celebrate a dog’s favorite holiday together Your Ohio News</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Canine cousins celebrate a dog’s favorite holiday together - Your Ohio News</h3><div class='summary'>Canine cousins celebrate a dog’s favorite holiday together Your Ohio News</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-usd-weak'>🍖 フード・リコール</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiqwFBVV95cUxOcnVVZkRvZ1dveXZkeW53cEI3UVR1bGd5U3FKVnpOMTVhWHhJWXJBMWFOVmhhOUxDczExZEY0aXVTcFl6WnpRVkZIZ2FqUVpOaGR1WFhCMFFpeG41c0QxdklKakY1R2tnbElTWGRQNVVLdUV3czY1TzloVHhEZWMtZTA4UWxSR3RUd1JBM1VUMUxzSGN1MlQ2M1UzYUZYdGhNcWNmWWRVaWlHT3c?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-960e8fb1fdb9'
   data-themes='譲渡会・保護活動|保護・暮らし'
   data-lang='en'
   data-score='4'
@@ -217,7 +298,129 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-isnew='true'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 14:44</span></div>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 18:35</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-960e8fb1fdb9')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>8th adoption fair with animal welfare associations in La Laguna - Teneriffa News</h3><div class='summary'>8th adoption fair with animal welfare associations in La Laguna Teneriffa News</div></div>
+<div class='lang-pane lang-ja hidden'><h3>8th adoption fair with animal welfare associations in La Laguna - Teneriffa News</h3><div class='summary'>8th adoption fair with animal welfare associations in La Laguna Teneriffa News</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMikwFBVV95cUxNZ2h6MWZWSUFuRzMxMXYwcVM3OHppM29zcURLa3BkRW8yaHFOMWRCUlVKZzhpTFBtMWtjbE95QmJqRDc3ZlRscHVzY0VHZEs4Y194OFVvV2tsRG5USEVkbVFqUkwxOTZrbndXa3RZYlRrY0Y0RF95YlRpUkJ1RTR3cnF1Wl9ZM1lFdDRQVDZRWkV4alE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-37f5adef33d8'
+  data-themes='犬種・子犬'
+  data-lang='ja'
+  data-score='2'
+  data-source='Google News JP - 犬 子犬'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-12-05 18:21</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-37f5adef33d8')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【道路で見つけた小さな命】引き返して箱のそばで呼びかけると… 黒い子犬2匹が腕の中へ「あなたはヒーロー」「スター」 - LIMO | くらしとお金の経済メディア</h3><div class='summary'>【道路で見つけた小さな命】引き返して箱のそばで呼びかけると… 黒い子犬2匹が腕の中へ「あなたはヒーロー」「スター」 LIMO | くらしとお金の経済メディア</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTFBxWVo0ajFsYWowSXpibHVEYjJiNV9UdmpRc1NQQkI2RGhIUHpzbnBUbjM4VkZCR2RuSlViM2ZVdHUxMDd6Vk84eVFNOEs?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-42e050737845'
+  data-themes='犬種・子犬'
+  data-lang='ja'
+  data-score='2'
+  data-source='Google News JP - 犬 フード'
+  data-sentiment='neutral'
+  data-importance='food_recall'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 フード</span><span>2026-12-05 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-42e050737845')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>犬にとって「酵素」とは何か？ 発酵食品メーカーが伝える酵素の科学と食の価値 - STRAIGHT PRESS</h3><div class='summary'>犬にとって「酵素」とは何か？ 発酵食品メーカーが伝える酵素の科学と食の価値 STRAIGHT PRESS</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-usd-weak'>🍖 フード・リコール</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMidkFVX3lxTE81X3k5VWExVFNEZ3pULXc0T0d2WF85aDhvZ1lGaFdzYkZrTURWbUE3ZV82VFB4NXZqVG9YWkhmWjlCMWY3Y3k2MEd4R3laOElmNEpjaENWUkVqZl8zazBwR1VnalZkdy1lSUFMdGlZU1VJTUhad1E?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1dd284d5d356'
+  data-themes='健康・病気|しつけ・行動|犬種・子犬|保護・暮らし'
+  data-lang='en'
+  data-score='3'
+  data-source='Google News EN - Dog Health'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Health</span><span>2026-12-05 17:00</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-1dd284d5d356')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Dog flu or kennel cough? Vets reveal the symptoms every dog owner should know owners need to know - Companion Life</h3><div class='summary'>Dog flu or kennel cough? Vets reveal the symptoms every dog owner should know owners need to know Companion Life</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Dog flu or kennel cough? Vets reveal the symptoms every dog owner should know owners need to know - Companion Life</h3><div class='summary'>Dog flu or kennel cough? Vets reveal the symptoms every dog owner should know owners need to know Companion Life</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🩺 健康・病気</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎓 しつけ・行動</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-usd-strong'>🩺 健康・病気</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiyAFBVV95cUxPWjRZSVBNS3NhQnVpVndCZDdqZGlsVVFyc2FtdW9sYlZPTV9aSzh0QUE2d0pMWjRoRkZNeGhWbHU4TUNmOU9DMlZtMWgzSWx0WndaMUFsYlNpNVlVbDR6ZWRDa254ZzY2bFEyTW84dzNBenlxaTIyeHVNUV9Ub2FoZ2ZFT0w1cTBZZDBGbnYyQ2lrbUxkaF8zOE80TkZRNzdmeTNxd0dmSmltcjU4Z3E5eTdyZFZEalJFbU9NMWgyam5MZkQ5N09Ucg?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1849191f0c7f'
+  data-themes='譲渡会・保護活動|保護・暮らし'
+  data-lang='en'
+  data-score='4'
+  data-source='Google News EN - Dog Rescue Adoption'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 15:16</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-1849191f0c7f')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Holiday pet adoption event set for Dec. 12-13 at Reid’s Orchard - The Owensboro Times</h3><div class='summary'>Holiday pet adoption event set for Dec. 12-13 at Reid’s Orchard The Owensboro Times</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Holiday pet adoption event set for Dec. 12-13 at Reid’s Orchard - The Owensboro Times</h3><div class='summary'>Holiday pet adoption event set for Dec. 12-13 at Reid’s Orchard The Owensboro Times</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMirwFBVV95cUxPN0Q0YXU2cDJqOGVXaGVjNUwtZ3p3LWNLNVBTSF9MUmZGNjRLclV4ZW82VFFSWVZlZ3FNdHBuSnN0dGtZejNOaDJTY3NSa0lkSEQ3UFBtSXJVLXltT29KR0tLTmlEaTFhVDFVbXY1Mkl5LWg0UmZYODA5akdXSnpCZG1VSnVfQTV2UU9Rb0ZSTjdDVnFHREZoVjVRcVZlTUhSdGxfZ05lcTFxeFBDbnZv?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-4f7dad117821'
+  data-themes='譲渡会・保護活動|保護・暮らし'
+  data-lang='en'
+  data-score='4'
+  data-source='Google News EN - Dog Rescue Adoption'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 15:15</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-4f7dad117821')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Haven Humane Society waives adoption fees Dec. 4-5 - KRCR</h3><div class='summary'>Haven Humane Society waives adoption fees Dec. 4-5 KRCR</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Haven Humane Society waives adoption fees Dec. 4-5 - KRCR</h3><div class='summary'>Haven Humane Society waives adoption fees Dec. 4-5 KRCR</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMihgFBVV95cUxNQjJ2UEFUZzRaZ1FpWTJBdko0STRkc3MwSTFrQmhteHJvbmY3QkVtNXA1VGRSdC1mdlFSeWVkTEtSZlpKaWhWemthRmdMeURMQ1F0LTh1U2VNbWFZclJLd3RIX1BoRjFBaUN6MEZiRFpLaXRxYjhFSmQ1UGV2RWVndm4zVlVNdw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-02716058514f'
+  data-themes='譲渡会・保護活動|保護・暮らし'
+  data-lang='en'
+  data-score='4'
+  data-source='Google News EN - Dog Rescue Adoption'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 14:44</span></div>
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
@@ -237,9 +440,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News EN - Dog Training'
   data-sentiment='bullish'
   data-importance='training_behavior'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Training</span><span>2026-12-05 13:41</span></div>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Training</span><span>2026-12-05 13:48</span></div>
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
@@ -259,9 +462,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News JP - 犬 子犬'
   data-sentiment='neutral'
   data-importance='breed_adoption'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-12-05 12:33</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-12-05 12:33</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4b91740a470b')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>柵に顔をハメる母犬→見ていた子犬が、そのまま覚えてしまって…あまりにも尊い『柵越しの表情』が46万再生「たまらんｗ」「受け継がれてて草」 - 千葉テレビ放送</h3><div class='summary'>柵に顔をハメる母犬→見ていた子犬が、そのまま覚えてしまって…あまりにも尊い『柵越しの表情』が46万再生「たまらんｗ」「受け継がれてて草」 千葉テレビ放送</div></div>
@@ -276,9 +479,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News JP - 犬 子犬'
   data-sentiment='neutral'
   data-importance='breed_adoption'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-12-05 12:21</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-12-05 12:21</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-00383a167c79')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>幼いころは先住犬が寄り添っていたハスキーの子犬→1才の今は自分からべったり！ 仲良しな姿にほっこり - au Webポータル</h3><div class='summary'>幼いころは先住犬が寄り添っていたハスキーの子犬→1才の今は自分からべったり！ 仲良しな姿にほっこり au Webポータル</div></div>
@@ -293,9 +496,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News JP - 犬 グッズ'
   data-sentiment='neutral'
   data-importance='food_recall'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 グッズ</span><span>2026-12-05 12:11</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 グッズ</span><span>2026-12-05 12:11</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1ee6da4a083f')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>食べ物が散らばる地面を歩いていた白い子犬… ハーネスをつけて座る姿に「美しい救出の物語」 - LIMO | くらしとお金の経済メディア</h3><div class='summary'>食べ物が散らばる地面を歩いていた白い子犬… ハーネスをつけて座る姿に「美しい救出の物語」 LIMO | くらしとお金の経済メディア</div></div>
@@ -303,21 +506,21 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE5DZHRONmZNZGNkV1V1SWFxcXRON1BQNHc4TUtqTXRxZUlYb0hZXzdYNC04cS1XQm5ELWVvZ3FXUkpwcUVicGowbzV6S2Q?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-65965a56c392'
+  data-cardid='item-fd0204f0a9f6'
   data-themes='しつけ・行動|フード・栄養|犬種・子犬|保護・暮らし'
   data-lang='ja'
   data-score='3'
   data-source='Google News JP - 犬 フード'
   data-sentiment='neutral'
   data-importance='food_recall'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 フード</span><span>2026-12-05 11:30</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-65965a56c392')">既読</button></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 フード</span><span>2026-12-05 11:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-fd0204f0a9f6')">既読</button></div>
   </div>
-  <div class='lang-pane lang-ja'><h3>食事中の飼い主の足元に犬3匹がずらり 「おこぼれ待ち」の見事なフォーメーションに海外からも反響「可愛らしいケルベロスwww」 - Yahoo!ニュース</h3><div class='summary'>食事中の飼い主の足元に犬3匹がずらり 「おこぼれ待ち」の見事なフォーメーションに海外からも反響「可愛らしいケルベロスwww」 Yahoo!ニュース</div></div>
+  <div class='lang-pane lang-ja'><h3>食事中の飼い主の足元に犬3匹がずらり 「おこぼれ待ち」の見事なフォーメーションに海外からも反響「可愛らしいケルベロスwww」 - まいどなニュース</h3><div class='summary'>食事中の飼い主の足元に犬3匹がずらり 「おこぼれ待ち」の見事なフォーメーションに海外からも反響「可愛らしいケルベロスwww」 まいどなニュース</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎓 しつけ・行動</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🍖 フード・栄養</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-usd-weak'>🍖 フード・リコール</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMif0FVX3lxTFAtbElsaHEtcFh3Zm9XR0JHNFpoSE5GZjFXOElLODNxYUtDakp1QVlxYjlqZXhUaWVtVmZiU0NjVEtFZmI4UFRIcFVGaHhZbGF4bnBRZ3ZaU3gxQlcxckkyYXhPNXJRRjFsUnY2dzhZMDlPbGpFd3VnekFTZnFsSUE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiUEFVX3lxTFB3ekVYNGRUWUhXUzY4bFBaYUkyNVY2MzVjUTVsVFBMQjMzaGtGaVZMQlUxN1FYSHlmQnJLeHZ4NGYtaG1RZ2xMRXZfZUNiVWZ0?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-63b507ec81cb'
@@ -327,9 +530,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News JP - 犬 健康'
   data-sentiment='neutral'
   data-importance='health_alert'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 健康</span><span>2026-12-05 11:06</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 健康</span><span>2026-12-05 11:06</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-63b507ec81cb')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>「保健所で最期を迎えるのはあまりにも悲しい」 行き場を失った推定15歳の老犬 動物病院に迎えられた現在の姿に2.2万“いいね” - 千葉テレビ放送</h3><div class='summary'>「保健所で最期を迎えるのはあまりにも悲しい」 行き場を失った推定15歳の老犬 動物病院に迎えられた現在の姿に2.2万“いいね” 千葉テレビ放送</div></div>
@@ -344,9 +547,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News JP - 犬 しつけ'
   data-sentiment='neutral'
   data-importance='training_behavior'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 しつけ</span><span>2026-12-05 10:48</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 しつけ</span><span>2026-12-05 10:48</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-ee9a33d615af')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>朝、すれ違ったワンコに吠えられた犬→その場で『心が折れたフリ』をして…しれっと見せた『散歩拒否』が2万いいね「急にｗｗ」「可愛すぎる」 - 千葉テレビ放送</h3><div class='summary'>朝、すれ違ったワンコに吠えられた犬→その場で『心が折れたフリ』をして…しれっと見せた『散歩拒否』が2万いいね「急にｗｗ」「可愛すぎる」 千葉テレビ放送</div></div>
@@ -361,9 +564,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News EN - Dog Goods'
   data-sentiment='neutral'
   data-importance='food_recall'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Goods</span><span>2026-12-05 10:30</span></div>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Goods</span><span>2026-12-05 10:30</span></div>
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
@@ -383,9 +586,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News EN - Dog Rescue Adoption'
   data-sentiment='neutral'
   data-importance='breed_adoption'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 10:27</span></div>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 10:27</span></div>
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
@@ -405,9 +608,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News JP - 譲渡会・保護'
   data-sentiment='neutral'
   data-importance='breed_adoption'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-12-05 10:00</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-12-05 10:00</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4dd94a5fb8ff')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>〜保護犬大集合！！〜 クリスマス保護いぬ大譲渡会 - ｄメニューニュース</h3><div class='summary'>〜保護犬大集合！！〜 クリスマス保護いぬ大譲渡会 ｄメニューニュース</div></div>
@@ -422,9 +625,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News EN - Dog Health'
   data-sentiment='neutral'
   data-importance='health_alert'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Health</span><span>2026-12-05 09:56</span></div>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Health</span><span>2026-12-05 09:56</span></div>
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
@@ -437,50 +640,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMi1wFBVV95cUxOdnJvZ1MtRnV3bF9EY3NuRDNEdnM0bzB5M1pOZGJGdjk2MzFMc1RXVGJNSnFoUlhmcEhBUkdKeUprNk81THg1bDhfOEZiRm5vMVlSY3NfaWdKb0o3dWxsT2ViNS11NlhhNlZadUVKMHdsYWFtMmFRVDdOR0U5U3hXM19WMGEzTndMeTV6NE5Na1BneGhrRjRSbDFWZUJHM0Jld3BGX3ItQUVGaE8yU3o0OC1JZzdjT0dsZEowOHIyb0V2R2NvbmJFZnMtU1VNaXBYN0l3TG9Wcw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-d39dc08f672a'
-  data-themes='譲渡会・保護活動|保護・暮らし'
-  data-lang='en'
-  data-score='4'
-  data-source='Google News EN - Dog Rescue Adoption'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='true'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 09:42</span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-d39dc08f672a')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Kingsville Animal Shelter waives adoption fees this Saturday for families who donate food - KRIS 6 News Corpus Christi</h3><div class='summary'>Kingsville Animal Shelter waives adoption fees this Saturday for families who donate food KRIS 6 News Corpus Christi</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Kingsville Animal Shelter waives adoption fees this Saturday for families who donate food - KRIS 6 News Corpus Christi</h3><div class='summary'>Kingsville Animal Shelter waives adoption fees this Saturday for families who donate food KRIS 6 News Corpus Christi</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMixwFBVV95cUxQNFpwSm1nM3FQUURRdGpXWWp6Qm8tcE5udWF2SGpud3NFN09TLVZLclVfaTVyRW9mN1h4ZC16akM3elByMTVmNURkakZyZ3JUT0FTOUNHQ0thZmJKZ1Q0Sk5Jd3ZibjNqdnZsejZ4VjhQNnQydXpyLWRXcm44eEpHMEVZcm1MTEwyaWFTV2d1Yno4azVzVWNFU2d4Z1BobkZrVXY2TG01WERzTU95Q3dpUHJZWUZZZk5ScVRsXzZueUswRnhBZmdV?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-4f7dad117821'
-  data-themes='譲渡会・保護活動|保護・暮らし'
-  data-lang='en'
-  data-score='4'
-  data-source='Google News EN - Dog Rescue Adoption'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='true'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 09:19</span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-4f7dad117821')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Haven Humane Society waives adoption fees Dec. 4-5 - KRCR</h3><div class='summary'>Haven Humane Society waives adoption fees Dec. 4-5 KRCR</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Haven Humane Society waives adoption fees Dec. 4-5 - KRCR</h3><div class='summary'>Haven Humane Society waives adoption fees Dec. 4-5 KRCR</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMihgFBVV95cUxNQjJ2UEFUZzRaZ1FpWTJBdko0STRkc3MwSTFrQmhteHJvbmY3QkVtNXA1VGRSdC1mdlFSeWVkTEtSZlpKaWhWemthRmdMeURMQ1F0LTh1U2VNbWFZclJLd3RIX1BoRjFBaUN6MEZiRFpLaXRxYjhFSmQ1UGV2RWVndm4zVlVNdw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-8eeabd14a030'
   data-themes='健康・病気|犬種・子犬'
   data-lang='ja'
@@ -488,9 +647,9 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-source='Google News JP - 犬 健康'
   data-sentiment='neutral'
   data-importance='health_alert'
-  data-isnew='true'>
+  data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 健康</span><span>2026-12-05 09:18</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 健康</span><span>2026-12-05 09:18</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8eeabd14a030')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>動物病院にやってきた赤ちゃん犬→獣医に『聴診器』を当てられると…思わず笑う『姿勢』が44万再生「尻尾フリフリｗ」「仁王立ちしてて草」 - 千葉テレビ放送</h3><div class='summary'>動物病院にやってきた赤ちゃん犬→獣医に『聴診器』を当てられると…思わず笑う『姿勢』が44万再生「尻尾フリフリｗ」「仁王立ちしてて草」 千葉テレビ放送</div></div>
@@ -518,6 +677,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>Rabid fox found in Shasta County; dog and people potentially exposed - KRCR</h3><div class='summary'>Rabid fox found in Shasta County; dog and people potentially exposed KRCR</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-usd-strong'>🩺 健康・病気</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMingFBVV95cUxOYTVvc255SEZzcFNNNHl1SnlwcGpmbkNkUTNFc2VncFczRVFPRHNBRnFhTF9pS2ZwYW1hdUFqdEJCLWRoVDZfbW9RS1k0SUs2aWpwQVFxWnIyMXNxN2M3Sm9SV0t2eENsU1FpX1JHbzdnRHEtc0czcUltOW1yWkJGZDdrQzVVRGpRLW41MUVXV01YWWMtTFpRZ010TTI4QQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-d39dc08f672a'
+  data-themes='譲渡会・保護活動|保護・暮らし'
+  data-lang='en'
+  data-score='4'
+  data-source='Google News EN - Dog Rescue Adoption'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-05 07:07</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-d39dc08f672a')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Kingsville Animal Shelter waives adoption fees this Saturday for families who donate food - KRIS 6 News Corpus Christi</h3><div class='summary'>Kingsville Animal Shelter waives adoption fees this Saturday for families who donate food KRIS 6 News Corpus Christi</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Kingsville Animal Shelter waives adoption fees this Saturday for families who donate food - KRIS 6 News Corpus Christi</h3><div class='summary'>Kingsville Animal Shelter waives adoption fees this Saturday for families who donate food KRIS 6 News Corpus Christi</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMixwFBVV95cUxQNFpwSm1nM3FQUURRdGpXWWp6Qm8tcE5udWF2SGpud3NFN09TLVZLclVfaTVyRW9mN1h4ZC16akM3elByMTVmNURkakZyZ3JUT0FTOUNHQ0thZmJKZ1Q0Sk5Jd3ZibjNqdnZsejZ4VjhQNnQydXpyLWRXcm44eEpHMEVZcm1MTEwyaWFTV2d1Yno4azVzVWNFU2d4Z1BobkZrVXY2TG01WERzTU95Q3dpUHJZWUZZZk5ScVRsXzZueUswRnhBZmdV?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-5ff0b8f51558'
@@ -644,26 +825,26 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiVkFVX3lxTE9sTHhDRmdEd2VUXzdqSEpVSXUyWXlvc2VVNFRKZUFPemhScVZudERuLXVFeEdBMFgxT1V4cml5MTJ2cXp2RzF0MVhyYzRONlh2YVU2UzB3?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-1facb993e5c4'
-  data-themes='犬種・子犬|保護・暮らし'
+  data-cardid='item-187f6c2ea24f'
+  data-themes='しつけ・行動|犬種・子犬|保護・暮らし'
   data-lang='en'
-  data-score='3'
-  data-source='Google News EN - Dog Goods'
-  data-sentiment='neutral'
+  data-score='4'
+  data-source='Google News EN - Dog Training'
+  data-sentiment='bullish'
   data-importance='breed_adoption'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Goods</span><span>2026-12-05 04:30</span></div>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Training</span><span>2026-12-05 04:07</span></div>
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-1facb993e5c4')">既読</button>
+  <button class='read-btn' onclick="markRead(this,'item-187f6c2ea24f')">既読</button>
 </div>
   </div>
-  <div class='lang-pane lang-en'><h3>City of Brownsville, TX - Municipal Government. . BTX BARCC is hosting a FREE community dog house distribution event to help provide a safe and comfortable shelter for your furry family members! 🗓️ Tomorrow, December 5 🕗 8:00 a.m. - 11:00 a.m. (while supplies last) 📍 1207 S. Central Ave., Brownsville, TX ⚠️ Supplies are limited (130 available), so arrive early! Distribution is first-come, first-served. A huge thank-you to the ASPCA for supporting our Brownsville community! Read More: https://vist.ly/5wqid - Facebook</h3><div class='summary'>City of Brownsville, TX - Municipal Government. . BTX BARCC is hosting a FREE community dog house distribution event to help provide a safe and comfortable shelter for your furry family members! 🗓️ Tomorrow, December 5 🕗 8:00 a.m. - 11:00 a.m. (while supplies last) 📍 1207 S. Central Ave., Brownsvill</div></div>
-<div class='lang-pane lang-ja hidden'><h3>City of Brownsville, TX - Municipal Government. . BTX BARCC is hosting a FREE community dog house distribution event to help provide a safe and comfortable shelter for your furry family members! 🗓️ Tomorrow, December 5 🕗 8:00 a.m. - 11:00 a.m. (while supplies last) 📍 1207 S. Central Ave., Brownsville, TX ⚠️ Supplies are limited (130 available), so arrive early! Distribution is first-come, first-served. A huge thank-you to the ASPCA for supporting our Brownsville community! Read More: https://vist.ly/5wqid - Facebook</h3><div class='summary'>City of Brownsville, TX - Municipal Government. . BTX BARCC is hosting a FREE community dog house distribution event to help provide a safe and comfortable shelter for your furry family members! 🗓️ Tomorrow, December 5 🕗 8:00 a.m. - 11:00 a.m. (while supplies last) 📍 1207 S. Central Ave., Brownsvill</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMimwFBVV95cUxNWUt6Q3RmU0FQaGkzR0laZXd2bG5nNUVWQVQybFk0UWVhSy05bWFJUlFUbUtpTmxrMlhZU0lYZ3ViY3pHeGF0VVh4MkNrckhOV215aWVjd0F5X3pWR2NaTEgwbTJuUkxWS1VTQUt0VUlDVlJ2c0hPZllKNHlPOFZ3UERxRXBlb01SZnZHa2VKaTdIVE9zd00tNGJYSQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <div class='lang-pane lang-en'><h3>Christmas Dog Training Tips and Advice for New Puppy Owners - 1851 Franchise</h3><div class='summary'>Christmas Dog Training Tips and Advice for New Puppy Owners 1851 Franchise</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Christmas Dog Training Tips and Advice for New Puppy Owners - 1851 Franchise</h3><div class='summary'>Christmas Dog Training Tips and Advice for New Puppy Owners 1851 Franchise</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎓 しつけ・行動</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMioAFBVV95cUxNdkFHc3FxejB4dGxtb2p2aE1sVGMzUkdBTFd5SEpIZGprRlA5X21uOTNacDhTRHlJMkVTaThLOHkzakZSeGZVSkR1cUtKRVB4akJqTU9FWmtDeTBsSHljRTliRmRTWUFPWjI3d19jV1F0b2N2cGlaYUo1NlBzczVGWFlXS3FHaFZjdzBIQVRpc2lqSkpWS05MdTQ3eWI0WVk2?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-f09fbfd9a06b'
@@ -788,23 +969,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiekFVX3lxTE9ra3RZRVlXNllZYXZwWDZfSnA4cGlLSmEyMzJVWEdQaUU0UmhRT3FoY3VhbEswMXYwT3owaUo2emZZLXVwaDNEUjdyYm14bm5xSWVXMzdFYW9wUXRtdHNKNUNBYjFySC01RmFqcnRHYzVxS0JQd2o2YlB3?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-9f0c050f25c8'
-  data-themes='犬種・子犬|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 犬 子犬'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-12-04 21:08</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-9f0c050f25c8')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>短い前足を“のびーっ”と伸ばす柴犬の子犬→生後9カ月の今、表情豊かに成長！ 家族を気づかう一面も - au Webポータル</h3><div class='summary'>短い前足を“のびーっ”と伸ばす柴犬の子犬→生後9カ月の今、表情豊かに成長！ 家族を気づかう一面も au Webポータル</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMibkFVX3lxTFBYaXhYT2lyc1k4dnBDR0tCd2h1VjNPay00djlXZzdCN1JuUFBwQUcwa19pcjhUVHRuckxoVGkyRGdkS1Bpd01DQmZiNm91b1Z5ZzZ6dkRoZHlRd3BuRjdwb1FiZEpRWDZyX2RyUGJB?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-f80c6e251ca6'
   data-themes='しつけ・行動|犬種・子犬|保護・暮らし'
   data-lang='ja'
@@ -878,45 +1042,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMibkFVX3lxTE1BY3Fvb0hPSC03emJKWTdPbWRXUnBkMXFsMTBFV0xCc3puRmR0dkRPTDZtQkpIUS03RVBzemh3WE1ZR1FTd1NsazQ5aU9nQ1pIYzZPQmRqNGhZYnBzb0NyR0FfeDk4MEh2c0otX09n?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-cf60f8ec36ba'
-  data-themes='犬種・子犬'
-  data-lang='ja'
-  data-score='2'
-  data-source='Google News JP - 犬 総合'
-  data-sentiment='neutral'
-  data-importance='neutral'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 総合</span><span>2026-12-04 19:01</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-cf60f8ec36ba')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>【動画】アフリカ豚熱防げ、持ち込み警戒 探知犬、発見で「お座り」 羽田空港 - 時事通信ニュース</h3><div class='summary'>【動画】アフリカ豚熱防げ、持ち込み警戒 探知犬、発見で「お座り」 羽田空港 時事通信ニュース</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiT0FVX3lxTE5pZ2ZfUzZnTmc3OUl0V3N0Q0tSZXNRT3kwMlJtSmxINVhkcTQ0U2pSZUc4dGRKRlNFOGZPVkc2R0dKMUNCZkZ2Nl9NZFM1Ykk?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-a4b1d29f313e'
-  data-themes='しつけ・行動|犬種・子犬|保護・暮らし'
-  data-lang='en'
-  data-score='3'
-  data-source='Google News EN - Dog Goods'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Goods</span><span>2026-12-04 18:00</span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-a4b1d29f313e')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Dog owners urged to set up a ‘pet pot’ as UK inflation rises to 3.6% - Dogs Today Magazine</h3><div class='summary'>Dog owners urged to set up a ‘pet pot’ as UK inflation rises to 3.6% Dogs Today Magazine</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Dog owners urged to set up a ‘pet pot’ as UK inflation rises to 3.6% - Dogs Today Magazine</h3><div class='summary'>Dog owners urged to set up a ‘pet pot’ as UK inflation rises to 3.6% Dogs Today Magazine</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎓 しつけ・行動</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMirgFBVV95cUxQMlQ0eGV4MW9PQlo0T1hwc0ZuRi1WQVJyUzJoZVo3MGxJQTg2Rmw5Tm92LVdVank5WUVlQUdaQzBNN1lVaEZhVmI3em1VUDZ3T2h0UDVjTGJWZVlEc3hnU1pjMzZYVk1VakVIVTVrUWswMzBUVzBfZ3NiQWFwYkxxX1V3Mkp5dEUtYkR2cU10Qjh1UGxOMmE4S3dQVlRBUXBVLW5uekdDYmZFS2EzMXc?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-8b9fe107014c'
   data-themes='犬種・子犬|お出かけ・スポット'
   data-lang='ja'
@@ -951,7 +1076,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE1lSGZXOEM5Z1NIMTU4bUNIejR5M3QtVHBVcDdmX1RNXzg2bGJrYVB5cXFPendsWUQ4dFZTWm1ILWxMY0NoYTMwWXltSVQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-a579091b43ce'
+  data-cardid='item-ff547ff66454'
   data-themes='犬種・子犬'
   data-lang='en'
   data-score='2'
@@ -964,13 +1089,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-a579091b43ce')">既読</button>
+  <button class='read-btn' onclick="markRead(this,'item-ff547ff66454')">既読</button>
 </div>
   </div>
-  <div class='lang-pane lang-en'><h3>Ranked Comparison: Dog Plush Toy Suppliers for Private-Label Retail Programs - EIN Presswire</h3><div class='summary'>Ranked Comparison: Dog Plush Toy Suppliers for Private-Label Retail Programs EIN Presswire</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Ranked Comparison: Dog Plush Toy Suppliers for Private-Label Retail Programs - EIN Presswire</h3><div class='summary'>Ranked Comparison: Dog Plush Toy Suppliers for Private-Label Retail Programs EIN Presswire</div></div>
+  <div class='lang-pane lang-en'><h3>Ranked Comparison: Dog Plush Toy Suppliers for Private-Label Retail Programs - EIN News</h3><div class='summary'>Ranked Comparison: Dog Plush Toy Suppliers for Private-Label Retail Programs EIN News</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Ranked Comparison: Dog Plush Toy Suppliers for Private-Label Retail Programs - EIN News</h3><div class='summary'>Ranked Comparison: Dog Plush Toy Suppliers for Private-Label Retail Programs EIN News</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-usd-weak'>🍖 フード・リコール</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMivwFBVV95cUxNaDN2NVJIVi1LWllNUFhYVk93MDh6UnJRR2xnQzlqd2ZzUDdDclRVS0NEemdDNmRVb2ZDY0ttOHhvaXZSMzdJSG81dnBJYkVGTjBxT1lhRU5HbUE2UmZwQ05DQnFlVUx3NlB5dXlKanhKT09uZHhwSk5DdkFQSXpyZ2ZYMXNBWWdNanZrSEE4UW0xQWZxQ21tcjhxNDF1c3R4cEpYSW5rc3d3VkNjZlk1YXV2YTFxMlNscHk4VTdQVQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiuAFBVV95cUxOYXFWNGpvT1VhNjk1WDVqa3JHTUE1N2VPUEFrZ29KeXhmeUh0cjFEOGx3QnBzUEdnbGh5eFNvRlNqRl9JOGRKTHJlZmFZRDI3Q1FpNm9hWml2bENIeFVLdXJRaElNMXZSTFR3MHlEQ1pzQmlZVG9fNl9lUGdHdTZYT2ptclZMeWd1S3BZWmE3X2VQc0hFRFJaczl0Y21oR0QtU0wzOWtzcHlzeldmYTBxWk1ZOGlfS0Fn?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-bde134a062bc'
@@ -1112,28 +1237,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE5IeUlNNHFyU0tWS0JDcjJZdXpraExpTDZaT1lIX0RyQ1prY0UtcTZ2X1ZBTk5UV2tPcFdWWU0zbFlCTm5zWTFoc1dsU1A?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-1ec00b9dbbc9'
-  data-themes='犬種・子犬|保護・暮らし'
-  data-lang='en'
-  data-score='3'
-  data-source='Google News EN - Dog Rescue Adoption'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-04 12:27</span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-1ec00b9dbbc9')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Dog rescue walkathon carries on Sabrina’s legacy - Jericho News Journal</h3><div class='summary'>Dog rescue walkathon carries on Sabrina’s legacy Jericho News Journal</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Dog rescue walkathon carries on Sabrina’s legacy - Jericho News Journal</h3><div class='summary'>Dog rescue walkathon carries on Sabrina’s legacy Jericho News Journal</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiYkFVX3lxTFB0QVA5SHBYdlJLemhPeGpYS0w0bjVqekcyaU01WnlPd3JNZWE1dDZkX3Z3ekcyMU1Mb3FFWlRqOWJVSUhkd0ladzFqb0Y5YmNhRlUta09pVzg2cFk0WWVLcXlR?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-e0f2c6274f60'
   data-themes='犬種・子犬|お出かけ・スポット'
   data-lang='ja'
@@ -1205,6 +1308,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>犬生3回目のお散歩、舗装路ではスタスタ歩くトイプードルのラン→芝生に乗ったとたんお尻を落として固まり…ランは芝生を歩けるのか - au Webポータル</h3><div class='summary'>犬生3回目のお散歩、舗装路ではスタスタ歩くトイプードルのラン→芝生に乗ったとたんお尻を落として固まり…ランは芝生を歩けるのか au Webポータル</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎓 しつけ・行動</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-jpy-strong'>🎓 しつけ・行動</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMibkFVX3lxTFA5ZnBmd0lWQzBleXZFTEpFUDJDUTdUQ1ZObENqZ2Z2bzRJTUtHc2xab0t0UjBDdi1DSlI4c054dlJldjZROV9tend2eEhtbHVyWldsblM1OE0xZzBIYkVwYlYtZ2VGNHMzVmxkRFl3?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-38effa39f105'
+  data-themes='犬種・子犬|保護・暮らし'
+  data-lang='ja'
+  data-score='3'
+  data-source='Google News JP - 犬 子犬'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-12-04 08:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-38effa39f105')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>ぬいぐるみのような子犬と暮らして3カ月後「満員電車内で見てはならぬものを笑」 175万再生の変貌に「吹いたｗ」（2/2） - ねとらぼ</h3><div class='summary'>ぬいぐるみのような子犬と暮らして3カ月後「満員電車内で見てはならぬものを笑」 175万再生の変貌に「吹いたｗ」（2/2） ねとらぼ</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiYEFVX3lxTE9Sc0hod21JS1hCSk1HcTcwemdLck81eTlNQ0gxeTdPRzBGa253bkdlZ2xfSGFkWnhyNl9lSEZNUW5xV3JDSGpfYjBfd1BNQ0traEMyZXVnSTEzRDY5cF9LcQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-499889313d18'
@@ -1312,40 +1432,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiogFBVV95cUxNa1B4cGRxY1BYLUhscW5rUlB3WVBqU1RPSTlvLURCT2JiSllpNHBLOGFpa1FTUGgwUmFERnNESk1kR3J0V0dlOFNfNkY1cmMwT2g2QVdlMldfX1p0SkVYQXlJR3dJcHhaT2hmODl1eUY4ZmxVazRkeV9BMmF4bHo4NEllWGdTSEZVNGdkU00waEVxSVNxSFcxT0REekR2eFpiUFE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-90d537a7918d'
-  data-themes='犬種・子犬|譲渡会・保護活動|ペット制度・マナー|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 譲渡会・保護'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-12-04 02:00</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-90d537a7918d')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>シニアのくらしセミナー：ペットの悩み 解決へ取り組み 高齢保護犬猫とマッチング - 毎日新聞</h3><div class='summary'>シニアのくらしセミナー：ペットの悩み 解決へ取り組み 高齢保護犬猫とマッチング 毎日新聞</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>📘 ペット制度・マナー</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiaEFVX3lxTE9NVUpJNWN1R1R2TXNSM2RCMFhYcERYXzNINDgwTkZPVEZnXzZsNnk0WHVWMW53YV9Va2tfTS0wSDEySGtGaVoyMzJvdmRRY1hIWEFFOHFha0ZkQ01iUVpDa3E3WVNuQnNC?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-dd216bf810fa'
-  data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 譲渡会・保護'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-12-04 01:52</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-dd216bf810fa')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>支援物資が届きました！ 2026/12/04 | 保護犬「アキタ」君、脾臓摘出手術の為、ご支援宜しくお願い致します！（漆原美香 - クラウドファンディング - READYFOR</h3><div class='summary'>支援物資が届きました！ 2026/12/04 | 保護犬「アキタ」君、脾臓摘出手術の為、ご支援宜しくお願い致します！（漆原美香 クラウドファンディング - READYFOR</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMia0FVX3lxTE9LWWsyaVRtZGI3VlIxSWl5eG5RRTZUdTRxa09Ocm0zdWpwY210X2Z2OHI5NEpwUmkyc3hEQkdGSGZveFFISHJ2UVNCckVqc3J2cUdoSkNvbVEwSVpLNENJTVBhWldZRHhMQk1r?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-cdcf3242d723'
   data-themes='保護・暮らし'
   data-lang='en'
@@ -1412,6 +1498,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMijAJBVV95cUxOcUI0MXVtTnd2azBEY3RWd05kajMtM3JqVFBYT0dzZjA4WnAwUnpVcWpVdGtzRUFRd0lmVzBUSEdRVlRGOE55Y21XdnV2WEdZdHFHTXJtN0pTNmV3QnM4ek5UX1hfOWI5WWkzX2ljSXctWHRsZFFHdnA2SW1rREpvekZHaFBKUHYyckRTRVlxQzZPRkVGNXdSVGNsMnNmOURtemZEYkwzd2VNMWFMYXRqbjBEZENTaGZvMEtYM19lbVNDNVBuOGdVdXBxT2tyT3FLQmRTRUQ2d1hhVGRmeGFnWE1uNFZ1QTJGYlktWHoxZGRTZjdLWVZsNlBoVWJmaHVGU183TlJLaWk1dzA4?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-fced1ee33bd9'
+  data-themes='犬種・子犬|保護・暮らし'
+  data-lang='ja'
+  data-score='3'
+  data-source='Google News JP - 犬 子犬'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-12-04 00:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-fced1ee33bd9')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>短い前足を“のびーっ”と伸ばす柴犬の子犬→生後9カ月の今、表情豊かに成長！ 家族を気づかう一面も - いぬのきもちWEB MAGAZINE</h3><div class='summary'>短い前足を“のびーっ”と伸ばす柴犬の子犬→生後9カ月の今、表情豊かに成長！ 家族を気づかう一面も いぬのきもちWEB MAGAZINE</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ZLVptdGo5NmFlSkV1V3JQYjRyQ3lSTmZHNlhrVG5MMWdUVVFWNGJ5VGRNalVaXzk2dFZRcWp6UG9NYmt0eG1aRTR6OTZIZEQ4bDRQNnRCMkMxMF9hcUpRMFdn?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-82bffef25eef'
   data-themes='しつけ・行動|犬種・子犬|保護・暮らし'
   data-lang='ja'
@@ -1444,6 +1547,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>生後3カ月でお迎えした大型犬の子犬→生後8カ月の今、先住犬のバーニーズに迫る大きさに！ - 千葉テレビ放送</h3><div class='summary'>生後3カ月でお迎えした大型犬の子犬→生後8カ月の今、先住犬のバーニーズに迫る大きさに！ 千葉テレビ放送</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiX0FVX3lxTE5sQjVMbV9Vd2V3QU1tbmhRWktCZDZLMFFFSU91Uk4ySVRobmR1NnM5NkpaNUpGUS1MekNsR2NZcmRDSTJWdTkxVTZheTdwYm91cTdFN21icF82bktDVzBv?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-fc754041a8e9'
+  data-themes='犬種・子犬|保護・暮らし'
+  data-lang='en'
+  data-score='3'
+  data-source='Google News EN - Dog Rescue Adoption'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-03 20:14</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-fc754041a8e9')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>National Mill Dog Rescue to host Santa, Paws, and Pals on Dec. 6 - FOX21 News Colorado</h3><div class='summary'>National Mill Dog Rescue to host Santa, Paws, and Pals on Dec. 6 FOX21 News Colorado</div></div>
+<div class='lang-pane lang-ja hidden'><h3>National Mill Dog Rescue to host Santa, Paws, and Pals on Dec. 6 - FOX21 News Colorado</h3><div class='summary'>National Mill Dog Rescue to host Santa, Paws, and Pals on Dec. 6 FOX21 News Colorado</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMingFBVV95cUxPT2FyUk5vY25pbm1RVWFWcDB4dmtNY2VwMjhKOXRzLWlTa3RpR0NIZ085YUdqbkZnTHhpTEdIaHRNcVRoZV9STHFaUFlZYjAtS3dfbFVHamgwRU80aTI0TmdjNzhRZ21jTjA2VEkyNWhjLXFnYm1pTnlqT0xKSWozZ0JzQnlhRWc3S3d6T2ctdlVwR1A3YXhWQno0OVFad9IBngFBVV95cUxPT2FyUk5vY25pbm1RVWFWcDB4dmtNY2VwMjhKOXRzLWlTa3RpR0NIZ085YUdqbkZnTHhpTEdIaHRNcVRoZV9STHFaUFlZYjAtS3dfbFVHamgwRU80aTI0TmdjNzhRZ21jTjA2VEkyNWhjLXFnYm1pTnlqT0xKSWozZ0JzQnlhRWc3S3d6T2ctdlVwR1A3YXhWQno0OVFadw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-57c9b7b17ec5'
@@ -1505,23 +1630,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>Man, elderly mother killed in attack by their own dogs, Virginia officials say - WSTM</h3><div class='summary'>Man, elderly mother killed in attack by their own dogs, Virginia officials say WSTM</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-usd-weak'>🍖 フード・リコール</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMi6gFBVV95cUxQVEtOaTRqUlFpRVU1Zi1sbXB5RkV4a0IxT29DZjVqeVNRVEV4cUl1QzIxellYdGhMZmlpcVVUcWtjaVRFTUJGMjl4Y1BoNTFQZE1vNlI4aUlIblN6YUpMX3JQZnBqQ1ZVLTBuWHlCcmgtLW16ZWl4RUtfWjZtNnlNNFNsVS00bV9xM2xrWG5DOS1zZFBZWVk4eTU0cmZ4dGdEcm5lQnJCeG5iYmhDVEs5OVBneVMwQmlyVXRYR0JobHhrQmVpRnRTbG1hQWYzMFhUbVVkTk9CT1VGZ3hWU3N5bElGUWp3N0tYOFE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-8ea567057c01'
-  data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 譲渡会・保護'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-12-03 14:56</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8ea567057c01')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>愛子さま迎えた犬の名は「海鈴(まりん)」名付け親は?保護犬で生後8か月 - わたしとニュース【(火)-(金)ひる12時~生放送】 - 最新ニュース (ニュース) | 無料動画・見逃し配信を見るなら - ABEMA</h3><div class='summary'>愛子さま迎えた犬の名は「海鈴(まりん)」名付け親は?保護犬で生後8か月 - わたしとニュース【(火)-(金)ひる12時~生放送】 - 最新ニュース (ニュース) | 無料動画・見逃し配信を見るなら ABEMA</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiWEFVX3lxTFB3X0lJN0lmLThDZi1QQXp1WldMMVdDOEw2X01XSkcxNmI5M1pqSzJmY0NZa3p4bFQ4TjFucGxtTktlZHZtY3hnb3ZYbHNhT21NZlptdUV3aHA?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-29ec7c51d474'
@@ -1731,6 +1839,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiZEFVX3lxTE5fZDBRY09PeXJDUmRvTXVOemFRUUNKSm82TnRiUVlxRE1pOWpjX29vSFdEQl9JV1o2TTg3d0hqb1Z0ZjExUGRUZUhNcHZnSjJxdVNacXNCdXYtMEM5Z0Via1UzeTc?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-57e3b12c2b14'
+  data-themes='犬種・子犬|保護・暮らし'
+  data-lang='en'
+  data-score='3'
+  data-source='Google News EN - Dog Rescue Adoption'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Rescue Adoption</span><span>2026-12-03 05:36</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-57e3b12c2b14')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Winston-Salem rescue&#x27;s longest-waiting dog, Kaliha, hopes to find a home before the new year - wfmynews2.com</h3><div class='summary'>Winston-Salem rescue&#x27;s longest-waiting dog, Kaliha, hopes to find a home before the new year wfmynews2.com</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Winston-Salem rescue&#x27;s longest-waiting dog, Kaliha, hopes to find a home before the new year - wfmynews2.com</h3><div class='summary'>Winston-Salem rescue&#x27;s longest-waiting dog, Kaliha, hopes to find a home before the new year wfmynews2.com</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMihAJBVV95cUxOUTEzZXJfZW5BUkJQTEFPSEsyMk1NVGVUd1U3S0xLXzYxTHJ0anZpcHJ1d1NHYlhlYnZ0Mk91d1dDRVhHSlpYREZlVERIMHluYjRIS0ZMbnIwejBLY1BIYlM0Z3l6bnpHRnhVMXJqczdrSTVYSlNvU3YyVUNNSXFqa0FqcGd5ai1lX2lteGQ5cGZad0g0YlVyVTFLNGJLblQwVWlFdXllNG42S3l1SHhtZ1k5elB2Q2w2OURYcUZmcEY2R2Q1aXIwMXFQWEs2OHdwTXdiQkhDWHJneHdsYi1vdDd1cHJmR0JkaDVqWDI3NzNFUGptVHNhQlE4ekhkQXktbVNjdA?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-5a109afe9332'
   data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
   data-lang='en'
@@ -1795,6 +1925,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>Brandywine Valley SPCA to offer $35 pet adoptions Dec. 12-13 - CoastTV</h3><div class='summary'>Brandywine Valley SPCA to offer $35 pet adoptions Dec. 12-13 CoastTV</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMi0wFBVV95cUxPakhJaWRCVUdNekVXS3dCUTdTUy1QcHdQNWRkdWloUnFEeWNzYldTOThJSFNsSUtCU3Y4VFJ6RnFQeTRpcEVzckNVQUtkNDBUNkNfOTlsMWU3bFVJRmtfRWI3V0dkMzlwZFZDMUwtbTRIblBqTi1zaEJnSkxwRXA2SkRuXzR5Q1NIdmFwUVVaeHg3SF9VR21yMHRiS0ZQOVY2NVR4SkFNUGNGUXRrVkh6UUpiYnJaV2E5TklDdWVCNndaaTNQek1iNFhoZ0wxQ3VManVz?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-9aeb5ba9b891'
+  data-themes='犬種・子犬'
+  data-lang='en'
+  data-score='3'
+  data-source='Google News EN - Dog Goods'
+  data-sentiment='neutral'
+  data-importance='food_recall'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Goods</span><span>2026-12-03 00:58</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-9aeb5ba9b891')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Alpharetta local wins big at national Thanksgiving dog show. Meet Aslan - USA Today</h3><div class='summary'>Alpharetta local wins big at national Thanksgiving dog show. Meet Aslan USA Today</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Alpharetta local wins big at national Thanksgiving dog show. Meet Aslan - USA Today</h3><div class='summary'>Alpharetta local wins big at national Thanksgiving dog show. Meet Aslan USA Today</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-usd-weak'>🍖 フード・リコール</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMi5wFBVV95cUxPRXRHQ1A2dkdZeXBBRUVaTWlxMWVZd18yZS1wb3JUMUpUZlRMbkN1UDRETm5HTUxtX2tlN2hRalBVR3hXSzZIaW5BVGlXcVJOTmY2REVwWDltWjItQkh4TGIyYnFUVjVlTkdNejFVdTBjWXRuYU01cmhvX0lRUy1DVEtFR1FpQXF1VUZiVnZtZDU1WHF4bktZN0JFSnBwRGhlVHlRUzlUakU3WF8xcTV6MzZBVDJsVW5NTGN4ZFlUSW5aZXdZcE4tUUxEaEJwSnNCYV8xNlhQSnJJTVJKaDRQWTNzR1lQMHM?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-907f0c5426f2'
@@ -1909,6 +2061,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE1zalFzY3JWUXFaUlFpNnpjRDd6d1dHUUJURW0teDF1Nk9SVHFZSDdSazBuaTdfb2RwLThONnkyckVySG40WGV1MlBYeFo?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-0d13c305b581'
+  data-themes='フード・栄養|犬種・子犬|グッズ・用品'
+  data-lang='en'
+  data-score='5'
+  data-source='Google News EN - Dog Food Recall'
+  data-sentiment='bearish'
+  data-importance='food_recall'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Food Recall</span><span>2026-12-02 17:20</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-0d13c305b581')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Taste of the Wild Dog Food Review 2026: Recalls, Pros &amp; Cons - Dogster</h3><div class='summary'>Taste of the Wild Dog Food Review 2026: Recalls, Pros &amp; Cons Dogster</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Taste of the Wild Dog Food Review 2026: Recalls, Pros &amp; Cons - Dogster</h3><div class='summary'>Taste of the Wild Dog Food Review 2026: Recalls, Pros &amp; Cons Dogster</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🍖 フード・栄養</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🛍️ グッズ・用品</span><span class='tag tag-usd-weak'>🍖 フード・リコール</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMifEFVX3lxTE8xeUhpd1RwMGJBZk1VdWVEQjg1SjEydk5MTDB1MlZ4R01HWW84alFWdUdvcVRMd0NxV0UzUk5NRWJIdTVMSTcxazN6TUFZLXBNemdxdjhzTDlXVEwyT0Z0OFlzaXR1TXl5VGdyUDdUTllSLU1oU2phZFRaaHQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-284782651ff7'
   data-themes='健康・病気|グッズ・用品'
   data-lang='en'
@@ -1948,7 +2122,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiZ0FVX3lxTE00RVZpX2ctazZVTG9ESmgzQWhnTG5jTGJXem10U2laR1diYV9IcldBOGFPankwM3k0SWFtZThGeUNCWUJEaTVkUTBXTE9mZXE3VXRfbjNaQ3pXUVhaX0NWVGhsRnRkbzg?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-3879307acc4a'
+  data-cardid='item-cf19f166ac95'
   data-themes='譲渡会・保護活動|保護・暮らし'
   data-lang='en'
   data-score='4'
@@ -1961,13 +2135,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-3879307acc4a')">既読</button>
+  <button class='read-btn' onclick="markRead(this,'item-cf19f166ac95')">既読</button>
 </div>
   </div>
-  <div class='lang-pane lang-en'><h3>‘Holiday Hope’ event waives pet adoption fees at Lafayette Animal Shelter - KTTC</h3><div class='summary'>‘Holiday Hope’ event waives pet adoption fees at Lafayette Animal Shelter KTTC</div></div>
-<div class='lang-pane lang-ja hidden'><h3>‘Holiday Hope’ event waives pet adoption fees at Lafayette Animal Shelter - KTTC</h3><div class='summary'>‘Holiday Hope’ event waives pet adoption fees at Lafayette Animal Shelter KTTC</div></div>
+  <div class='lang-pane lang-en'><h3>‘Holiday Hope’ event waives pet adoption fees at Lafayette Animal Shelter - fox10tv.com</h3><div class='summary'>‘Holiday Hope’ event waives pet adoption fees at Lafayette Animal Shelter fox10tv.com</div></div>
+<div class='lang-pane lang-ja hidden'><h3>‘Holiday Hope’ event waives pet adoption fees at Lafayette Animal Shelter - fox10tv.com</h3><div class='summary'>‘Holiday Hope’ event waives pet adoption fees at Lafayette Animal Shelter fox10tv.com</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiqwFBVV95cUxPLWVWY3FHcGZZRVIyb2kwbmJZQ2N3RkJWUTlMVk5QSVd5V1Jkazhoa2lvT21hRWd5Q1J4d0I1Ym92cUQydDJSZEppQUNtcXROaFZqZ1oxSFpuYXZWRm16OFZOUDItVHdLZXdHWDZFUllBS051TWFSUjZTX0dHdkktNmNlOVFsYXA2RVNKWHV3WkZ1aWtxNU9ZYW82SG1lcElNclJJMG5NalNPVDQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMirwFBVV95cUxPVkpId0dVWlg2OTBVU05MaHJRM0RJQ1habUN6SzdQdEoxWVpJYUhmX25keFh5TXJIQWtIQ0hib0ZZaWM5M0I0UGNpYkh4d0xoVEdmdXRpUmoxN1FFOHdaY1R1ejFFbnF1SmdXbENBb1R1ZDdDR2FHRi04dExsVFhIN0FEUEhJTzh5bVdaRFlKLUpRczRMRUZXS19XcHVzc2xtVU96MzVycS0xQmFhUDF3?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-9efb164a6d69'
@@ -2150,28 +2324,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiW0FVX3lxTFBsc3E2ZFN0N3RwN1FWNUNVd1h2M3hOTVdSc3I5alJwQ2NtZzhwU0lzLWMwNkREVlZha1RBNDAwN1J6dm5DcFlFeGtVNWU1VE9fbXBIUTZoZWJ5ZHM?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-4449df8f6b58'
-  data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
-  data-lang='en'
-  data-score='3'
-  data-source='Google News EN - Dog Goods'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Goods</span><span>2026-12-02 08:45</span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-4449df8f6b58')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Isabel Klee&#x27;s New Rescue Dog Plays with a Toy for the First Time, But the Toy Has a Special Meaning - Yahoo</h3><div class='summary'>Isabel Klee&#x27;s New Rescue Dog Plays with a Toy for the First Time, But the Toy Has a Special Meaning Yahoo</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Isabel Klee&#x27;s New Rescue Dog Plays with a Toy for the First Time, But the Toy Has a Special Meaning - Yahoo</h3><div class='summary'>Isabel Klee&#x27;s New Rescue Dog Plays with a Toy for the First Time, But the Toy Has a Special Meaning Yahoo</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMinwFBVV95cUxNRTZhcDl6b1E0TnJoQkxXaFcwTEJZWHpDLXNKRHpMRGNEVW5yOFd0LVBDaFNRMll5Z3RmUHBEdWxfZTQtODh4TVpjQjRyVFRGclFLbDgwLVRGeGhJbVZoWGpzajJUR0Vhb05yWUtpaUE0ZnJ0VnBxWU9adUtqRzNTNUhMMnVHcVdLWGU5LWFGUnhLNklObHlsNGhwZ21qRHc?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-a8c3340643e3'
   data-themes='健康・病気|犬種・子犬|譲渡会・保護活動'
   data-lang='ja'
@@ -2193,39 +2345,17 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
   data-lang='ja'
   data-score='3'
-  data-source='Google News JP - 譲渡会・保護'
+  data-source='Google News JP - 犬 グッズ'
   data-sentiment='neutral'
   data-importance='breed_adoption'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-12-02 08:01</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 グッズ</span><span>2026-12-02 08:01</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1ea19b51334e')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>愛子さま25歳、新たな保護犬との暮らしが伝える命の尊さ 天皇ご一家が示すペットショップ以外の選択肢 #エキスパートトピ - Yahoo!ニュース</h3><div class='summary'>愛子さま25歳、新たな保護犬との暮らしが伝える命の尊さ 天皇ご一家が示すペットショップ以外の選択肢 #エキスパートトピ Yahoo!ニュース</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQjgyVnFwNDZ6RktCZTZocmdiTW13aGFKYWVrTWJKNm9iVXdJYkNxbVFvcklJVFJKd1BibV9mODR6R3JmMVR1SkZnTXlyeFU4TjRpVkgtazFPT3F4R2EyLVhPVVlBdFdrMGc2MVl2NVh3LTZaZUR1QzFnM2pCSzZYV0xyNVpnNXNN?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-7f1b34ca7bd4'
-  data-themes='しつけ・行動|保護・暮らし'
-  data-lang='en'
-  data-score='3'
-  data-source='Google News EN - Dog Training'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Training</span><span>2026-12-02 06:34</span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-7f1b34ca7bd4')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Police search for owner of pit bulls after attack; felony charges possible in North Carolina - WCNC</h3><div class='summary'>Police search for owner of pit bulls after attack; felony charges possible in North Carolina WCNC</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Police search for owner of pit bulls after attack; felony charges possible in North Carolina - WCNC</h3><div class='summary'>Police search for owner of pit bulls after attack; felony charges possible in North Carolina WCNC</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎓 しつけ・行動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiggJBVV95cUxQV2xuS0ZuckZEbUMwZ19HM1JaTXRoSVlubEdRLU5XTGdiRWtWdGhJZkJtZTVTUUsxMGtNYllMMmpkWlJoWDNMVTNNTVdKZ2RhNUxlUkdvYjhhOHI4MzdhMVBHYWdDRDZ6NS04TDE2RkpIZ3BvRkpEYi05akVDZmlIZlk4Q1hGbE56dzh6bUxuYjg0aHpzUlYwNnRNMHhRMXpVclIzOFRtdkMyTkhYajZWWDZIcWp2TkYzUmVjMHZXcjdiNi1jbmV6eDNtQ0NlM2JCQmlvNEgwQzd3aXBRWThTMFBjTzdaYWV1Zk9vY19DcER3X0RtZkJid25rWDFiTFM1a3c?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-337469e3e9cf'
@@ -2282,6 +2412,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>Dechra Veterinary Products, LLC Recalls Eighteen Lots of Tzed® (tiletamine and zolazepam [A1.1]for injection), 100 mg/mL, 5 mL Vials For Use in Dogs and Cats Due to Potential Presence of Particulate Matter - U.S. Food and Drug Administration (.gov)</h3><div class='summary'>Dechra Veterinary Products, LLC Recalls Eighteen Lots of Tzed® (tiletamine and zolazepam [A1.1]for injection), 100 mg/mL, 5 mL Vials For Use in Dogs and Cats Due to Potential Presence of Particulate Matter U.S. Food and Drug Administration (.gov)</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🩺 健康・病気</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🍖 フード・栄養</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🛍️ グッズ・用品</span><span class='tag tag-usd-strong'>🩺 健康・病気</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMi_AFBVV95cUxNZXpVUUFDTkFvdnZrMm0wU29zWnkwRE5lalliY1oyc2piWkRDbXBkaFBmR3l3TG1jbGRzeVRjTXhqd1picXZ0YXYzeHF1Y29BN0s3Z2lmdlh5cWFtb2xHVUxRclNVek1GcGtERERGNVNGX1NiTWtuVjMtUEpOc0Vmb1BjTHBhRFltOTFHYnBzZGdOdWRUQmFrdkU4bjlsOVVxckkwbkpNTEJDWTk0blhFdjZyS0dkMXpHSXlyaXc0Zlp4UU0yb2xSc0w4ZTJKX05kNTJadjQyWmhyV3VSNDZGV0FabXBrTTVyTDY2dWs3clJIOXl5T081THhzT2c?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-37d1f3395a8a'
+  data-themes='犬種・子犬'
+  data-lang='en'
+  data-score='2'
+  data-source='Google News EN - Dog Goods'
+  data-sentiment='neutral'
+  data-importance='food_recall'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Goods</span><span>2026-12-02 03:56</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-37d1f3395a8a')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Is Ace Hardware&#x27;s $13 dog tumbler cuter than a Starbucks Bearista? - USA Today</h3><div class='summary'>Is Ace Hardware&#x27;s $13 dog tumbler cuter than a Starbucks Bearista? USA Today</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Is Ace Hardware&#x27;s $13 dog tumbler cuter than a Starbucks Bearista? - USA Today</h3><div class='summary'>Is Ace Hardware&#x27;s $13 dog tumbler cuter than a Starbucks Bearista? USA Today</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-usd-weak'>🍖 フード・リコール</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiwgFBVV95cUxOd3dNVThNQ3NVSHo4WHA2NElZNktKSnd2X3psRUFkS0lRVmVOTm5aXzI4VzVSaXZINkV3TXRhZ1FOU3YzdjNRTHZ5dV9vWHdUMUhvVWMwMkd6WDdhSFhnUGpEVkF3ZTQ5MFZiRFcwR2UtTnc4bWNuXzMzRXRJYXl3VmpyVm5nR1FPc0hSd1c0Z0d1V1hZU1hEeERBV1ZMNnV3My1vdzUtclpDNkk5ZTR1QWNMQklTN1U2cndiY1FHWHJVUQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-3388ddece717'
@@ -2389,23 +2541,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>愛子さま25歳の誕生日 公務や日赤勤務など充実の1年 保護犬「海鈴（まりん）」迎える 2回目の外国公式訪問でシンガポールへ - FNNプライムオンライン</h3><div class='summary'>愛子さま25歳の誕生日 公務や日赤勤務など充実の1年 保護犬「海鈴（まりん）」迎える 2回目の外国公式訪問でシンガポールへ FNNプライムオンライン</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTkFVX3lxTE1PcHo1OVNSNlFnVnZPeW1RclhMTjRwRFYyR3p0NGxLdWZqNngzRzBteDY0ZHdlZDVnemVORnY2OVZKT2lNNUU0MGFyWFNsdw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-1ad7e9172b99'
-  data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 譲渡会・保護'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-12-01 18:12</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1ad7e9172b99')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>保護犬猫の未来を支えるミルクを届ける「第４回みずいろりぼんプロジェクト」 - CAMPFIRE (キャンプファイヤー)</h3><div class='summary'>保護犬猫の未来を支えるミルクを届ける「第４回みずいろりぼんプロジェクト」 CAMPFIRE (キャンプファイヤー)</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiU0FVX3lxTFBVblc5eGs0ZFo0dnBSQXg5MVpFQTg1QlBoeWgzTks3cl83SEZhUUhod0hMUGFnRlhLMjU5QTQ3QzlTMlZzeC1Nc0pvZ3hjOFhXSTVv?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-bcd713d8a1c7'
@@ -2634,6 +2769,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMi1wFBVV95cUxQcll2cl92ZW4wS0RwczZ6ZkJSUDVXd2pjbVBMMWpaQ0YxenV2VjJNb3hlUng1MWFkTVZYUmRSREg1VWN6NFlYa05zNWEtQTNsLVpqWUVGQ1ZpOUJwcGFlaU1EMnV3a2VNSVMzLVdVckFwNU5rQWpUVkpyc0NsRFkyckpwc2JfT0Z3YzBZbjRBU2lDVDR1ZTNubWNsX1pNeG5LeGZPR2JYc2JBZmZQdENLVFJUZnNoZGJQSFNnLVRNcjg2bkdEU3FSbmxvbU5RMzhBR2FPcUVvMA?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-b66fe81a62bc'
+  data-themes='健康・病気|フード・栄養|犬種・子犬'
+  data-lang='en'
+  data-score='5'
+  data-source='Google News - AVMA Dog'
+  data-sentiment='bullish'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Google News - AVMA Dog</span><span>2026-12-01 04:45</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-b66fe81a62bc')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Study demonstrates effective alternative heartworm treatment protocol for dogs - American Veterinary Medical Association</h3><div class='summary'>Study demonstrates effective alternative heartworm treatment protocol for dogs American Veterinary Medical Association</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Study demonstrates effective alternative heartworm treatment protocol for dogs - American Veterinary Medical Association</h3><div class='summary'>Study demonstrates effective alternative heartworm treatment protocol for dogs American Veterinary Medical Association</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🩺 健康・病気</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🍖 フード・栄養</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-usd-strong'>🩺 健康・病気</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiogFBVV95cUxPYl9xbk9kYThEVTNFaDU3eVVUekw1eDlTSzFwU2VoTDFqeW95RXV1Y3c1X09sS3lzMmNzSUJvbndSSGthTUwzdVZnazNYa2tadmpwQXMtS04xckxOYW1EdUp5NC0yVHNnajVHMGlUOUpSLUZOYlZiQmExYk00aFlFMV8zYktPSnZZLXVTX1VhbDQtZUdEWG51czh4ZmdvMXNBLVE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-a37728182221'
   data-themes='グッズ・用品|譲渡会・保護活動|保護・暮らし'
   data-lang='en'
@@ -2841,6 +2998,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9KbEdla1E2VE1WUFc4TDVKOGdJa0RtXzJIaWdDV3lDeGcwVFpWLVNkU0VfVmEyeWR5Qmk5QkRPb25RTVhkRHdJUlBOMVlOWXV3OFJTb0FRZXNtZTVnazVMTGJHclZtTnM?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-1ad7e9172b99'
+  data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
+  data-lang='ja'
+  data-score='3'
+  data-source='Google News JP - 譲渡会・保護'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-11-30 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1ad7e9172b99')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>保護犬猫の未来を支えるミルクを届ける「第４回みずいろりぼんプロジェクト」 - CAMPFIRE (キャンプファイヤー)</h3><div class='summary'>保護犬猫の未来を支えるミルクを届ける「第４回みずいろりぼんプロジェクト」 CAMPFIRE (キャンプファイヤー)</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiU0FVX3lxTFBVblc5eGs0ZFo0dnBSQXg5MVpFQTg1QlBoeWgzTks3cl83SEZhUUhod0hMUGFnRlhLMjU5QTQ3QzlTMlZzeC1Nc0pvZ3hjOFhXSTVv?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-c6a4f93ebb29'
   data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
   data-lang='ja'
@@ -2958,23 +3132,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>引退した盲導犬や介助犬の「老後」をカレンダーで支援…ＮＰＯが販売、旅行楽しむ犬たち描く - 読売新聞</h3><div class='summary'>引退した盲導犬や介助犬の「老後」をカレンダーで支援…ＮＰＯが販売、旅行楽しむ犬たち描く 読売新聞</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🛍️ グッズ・用品</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiZkFVX3lxTFBqMVc4emlUZ3haa3ItUmdpMVBONU5GbFJIMW9BbHAwVDdLczFMNGNzWjlCVDhZbUZBN0kxZktiZWtiR0NIbVgtMjFjeUNGcklSYzVxMUdkSXUybEhPakpKaVNTdHpTdw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-8429c7d9d7f5'
-  data-themes='しつけ・行動|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 犬 しつけ'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 しつけ</span><span>2026-11-30 07:30</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8429c7d9d7f5')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>19歳おじいちゃんワンちゃんが散歩中にでんぐり返し 飼い主への思いに「こっちまで泣いてる」と感動の声 - Yahoo!ニュース</h3><div class='summary'>19歳おじいちゃんワンちゃんが散歩中にでんぐり返し 飼い主への思いに「こっちまで泣いてる」と感動の声 Yahoo!ニュース</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎓 しつけ・行動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-strong'>🎓 しつけ・行動</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMif0FVX3lxTE8zVmRWNTk1eU9FMENCcDFiMDV5SkVwUUd0SlNJYzBqZzlGR0RjQU9RQnlFTzBzVUVuS3dfbnVyd1pxZXNRQURWR05xbFp6UDhjMTVJeWFSdFg2bTJibjd0LWRRZk9oQjVWTlRvWFFOcmlqbUEzcFFhTWI4M3UtSUE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-c89ceae0eae5'
@@ -3257,8 +3414,8 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMif0FVX3lxTFBzbG41dzhNdlFRT0ExbmdhRXBVX0lvQjRYZHZEWU5lQlo0WFR2SXE0ZVY0MnMtNDhKdjhHUVZlWEhrbTFwVE41Rnp5dzFKQ2NXLThNLTc1RUo1aG5QUUhKSUhKc1I3SmhpMzlfQlROcmZmeHNTRkstM1ZraWdYck0?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-a13318ba34e3'
-  data-themes='健康・病気|フード・栄養|犬種・子犬|グッズ・用品'
+  data-cardid='item-2c6f63809978'
+  data-themes='健康・病気|犬種・子犬|グッズ・用品'
   data-lang='ja'
   data-score='3'
   data-source='Google News JP - 犬 健康'
@@ -3266,12 +3423,12 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 健康</span><span>2026-11-27 17:00</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a13318ba34e3')">既読</button></div>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 健康</span><span>2026-11-27 18:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-2c6f63809978')">既読</button></div>
   </div>
-  <div class='lang-pane lang-ja'><h3>愛媛の動物病院グループPAWSが初のプライベートブランド『PAWS No.1 Choice』を発売。第1弾は獣医師が自分の愛猫のために開発した犬猫用関節ケアサプリメント - 山陽新聞</h3><div class='summary'>愛媛の動物病院グループPAWSが初のプライベートブランド『PAWS No.1 Choice』を発売。第1弾は獣医師が自分の愛猫のために開発した犬猫用関節ケアサプリメント 山陽新聞</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🩺 健康・病気</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🍖 フード・栄養</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🛍️ グッズ・用品</span><span class='tag tag-usd-strong'>🩺 健康・病気</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiUkFVX3lxTE9OWjBuaWQyR1RWWkxKU2lkTDh4VXFOcVA5ME9iRW9lWkpONDNBRVNaZ25LWDYtLXVKczBLeEt0bWpfbWt3d05wNXZ2Ykt2M0lQWXc?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <div class='lang-pane lang-ja'><h3>獣医用創傷洗浄剤の世界市場（2026年～2032年）、市場規模（犬、猫、その他）・分析レポートを発表 - Newscast.jp</h3><div class='summary'>獣医用創傷洗浄剤の世界市場（2026年～2032年）、市場規模（犬、猫、その他）・分析レポートを発表 Newscast.jp</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🩺 健康・病気</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🛍️ グッズ・用品</span><span class='tag tag-usd-strong'>🩺 健康・病気</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiT0FVX3lxTE5yWmNodkVSOUNZYkRycGp5OEVoMzd6NEFWdW5pN1JUcW01b1R3TmtUdUJSeU8yeFItRkhRUkVpQUVlNVBhVVUzUVFsQXMxSGM?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-11b343c6bc46'
@@ -3289,6 +3446,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>11月26日 東京・銀座 首都圏ネットワーク “おでかけしゅと犬くん” - NHK</h3><div class='summary'>11月26日 東京・銀座 首都圏ネットワーク “おでかけしゅと犬くん” NHK</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>🌳 お出かけ・スポット</span><span class='tag tag-jpy-strong'>🎓 しつけ・行動</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9DNDRXTnp4NENPTTJxclRwWXZJMTdBQU1Pamt5UUE1aXEybVgwbDREZFpaRUV6TXY3QmNSeWtCRVB5dXlnYlpkSzJMMzhzcFNuM2U1TnNLeGZ3bGFhUUgwVl9sMkRXMjA?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-a13318ba34e3'
+  data-themes='健康・病気|フード・栄養|犬種・子犬|グッズ・用品'
+  data-lang='ja'
+  data-score='3'
+  data-source='Google News JP - 犬 健康'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 健康</span><span>2026-11-27 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a13318ba34e3')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>愛媛の動物病院グループPAWSが初のプライベートブランド『PAWS No.1 Choice』を発売。第1弾は獣医師が自分の愛猫のために開発した犬猫用関節ケアサプリメント - 山陽新聞</h3><div class='summary'>愛媛の動物病院グループPAWSが初のプライベートブランド『PAWS No.1 Choice』を発売。第1弾は獣医師が自分の愛猫のために開発した犬猫用関節ケアサプリメント 山陽新聞</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🩺 健康・病気</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🍖 フード・栄養</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🛍️ グッズ・用品</span><span class='tag tag-usd-strong'>🩺 健康・病気</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiUkFVX3lxTE9OWjBuaWQyR1RWWkxKU2lkTDh4VXFOcVA5ME9iRW9lWkpONDNBRVNaZ25LWDYtLXVKczBLeEt0bWpfbWt3d05wNXZ2Ykt2M0lQWXc?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-7c36c484bdd0'
@@ -3554,6 +3728,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMigwFBVV95cUxQbE84alB0TGhFZVVZT1hQa2UydWU1ak55Ykh3aFFjNXNvQmJUeVNJcXVpNldDZGVGbl9mU2QzZ3ZDOTFWTFhBa1c3UjRTR2J6M2lPSTZVNFBTZndoeHNPdEZXWGFjdC1WeEtaOG5uMXpmM3gxNFEyOGJyWUJXbW5CbHJBWQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-bbfe3bfadd8b'
+  data-themes='犬種・子犬'
+  data-lang='ja'
+  data-score='2'
+  data-source='Google News JP - 犬 子犬'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-11-25 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-bbfe3bfadd8b')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>活発な生後4カ月のマルチーズ子犬→生後8カ月になりぐんぐん成長！ 先住犬と寄り添う姿にほっこり - Yahoo!ニュース</h3><div class='summary'>活発な生後4カ月のマルチーズ子犬→生後8カ月になりぐんぐん成長！ 先住犬と寄り添う姿にほっこり Yahoo!ニュース</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMif0FVX3lxTE9JU2RXRWtMX0lpMGdHR01WbE52VHNsSWhHUVRpSkhOR3FiV1pidTFEbTZQV0xjaVgtZE9Eb2NwMEVUOEdqVV9JX0FRdHhoMDZTQXdCS1RkTWNUcVJjNVNWd3I4dDNzOFdvWVA2aHp1VzdGdHE5ODd6ZW81cEl1Nk0?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-16e83766166a'
   data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
   data-lang='en'
@@ -3649,6 +3840,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMiakFVX3lxTFA2TTlMc1N4dzYxMnRvaFZGYTdxZDBnc3IzOU9PeW44eHJNNVViTlFqTVVrSW05WVR2SHN6SHJHaDVXd1JPQVBmbUJIanJ1WllabXh0WHNmd1RLUHNtRUE0dU91OHVtd0xrMUE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-4f9eec39e527'
+  data-themes='犬種・子犬|保護・暮らし'
+  data-lang='ja'
+  data-score='3'
+  data-source='Google News JP - 犬 お出かけ'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 お出かけ</span><span>2026-11-24 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4f9eec39e527')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>山田涼介の長髪ポニテ＆ロングコート姿の家族旅行ショットに反響！「プラベでも王子様」「いつもと違った雰囲気」愛犬を“犬吸い”する仲睦まじい様子に「れおちゃんうらやましい」の声 - THE FIRST TIMES</h3><div class='summary'>山田涼介の長髪ポニテ＆ロングコート姿の家族旅行ショットに反響！「プラベでも王子様」「いつもと違った雰囲気」愛犬を“犬吸い”する仲睦まじい様子に「れおちゃんうらやましい」の声 THE FIRST TIMES</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-strong'>🎓 しつけ・行動</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiWEFVX3lxTFB0Wl9LdzlWNG9MTmFCNmVveEVPeXRpRUw4eEoyRXhCbmtQOHRfTGNuZm5ia2hIdDJ1RzdILWl1MjhURjh5azZ2TE9DSzhXMXNBMjZBYTBGLXI?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-f7cfde9cb912'
   data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
   data-lang='ja'
@@ -3681,23 +3889,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>ブラジル1部クラブの選手11人が保護犬と入場！ 国歌演奏中に芝生でくつろぐ姿も現地で話題に - Yahoo!ニュース</h3><div class='summary'>ブラジル1部クラブの選手11人が保護犬と入場！ 国歌演奏中に芝生でくつろぐ姿も現地で話題に Yahoo!ニュース</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMif0FVX3lxTE5mUlRVVjdrNDRFMnM0WlE5a3djeVBLQmxaZkhiZEozeWkzRnQ5UGVWYnkzb2Myc1lucDRqcjJmQWVqVmV2YXhpQkk5S0dPVklRTDRJUW4tMk15TTJWSEpzamEwSlZsbndpN21fQUxUa2FQZFZLZGNmdUVKNG5BSUE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-4f9eec39e527'
-  data-themes='犬種・子犬|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 犬 お出かけ'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 お出かけ</span><span>2026-11-24 17:00</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4f9eec39e527')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>山田涼介の長髪ポニテ＆ロングコート姿の家族旅行ショットに反響！「プラベでも王子様」「いつもと違った雰囲気」愛犬を“犬吸い”する仲睦まじい様子に「れおちゃんうらやましい」の声 - THE FIRST TIMES</h3><div class='summary'>山田涼介の長髪ポニテ＆ロングコート姿の家族旅行ショットに反響！「プラベでも王子様」「いつもと違った雰囲気」愛犬を“犬吸い”する仲睦まじい様子に「れおちゃんうらやましい」の声 THE FIRST TIMES</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-strong'>🎓 しつけ・行動</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiWEFVX3lxTFB0Wl9LdzlWNG9MTmFCNmVveEVPeXRpRUw4eEoyRXhCbmtQOHRfTGNuZm5ia2hIdDJ1RzdILWl1MjhURjh5azZ2TE9DSzhXMXNBMjZBYTBGLXI?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-3d6e68d695df'
@@ -4034,115 +4225,8 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>More Than 750 Dogs and Cats Expected at Rose Bowl Adoption Weekend as Inaugural Petsgiving Begins More than 750 dogs and cats from Southern California shelters and rescue organizations are expected at Pasadena’s Rose Bowl Stadium on Saturday and Sunday, Nov. 21–22, for a large-scale adoption event coinciding with the inaugural observance of Petsgiving. ---&gt; https://www.pasadenanow.com/weekendr/more-than-750-dogs-and-cats-expected-at-rose-bowl-adoption-weekend-as-inaugural-petsgiving-begins/ - Facebook</h3><div class='summary'>More Than 750 Dogs and Cats Expected at Rose Bowl Adoption Weekend as Inaugural Petsgiving Begins More than 750 dogs and cats from Southern California shelters and rescue organizations are expected at Pasadena’s Rose Bowl Stadium on Saturday and Sunday, Nov. 21–22, for a large-scale adoption event c</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://news.google.com/rss/articles/CBMi2gFBVV95cUxPbG1WZnljbTJwSW1sU1FodTBPa21hSXd6OFd5cTd1bVJGN1NZd3JoY09hM296czFVM25OSHdsdHZLRkRsVnlhck5tS1ZyN1JmeHdFYUJtLVVXVi1qbDdDeUt1TDZndG9PdzEtUVVwc1NmdTVMbjRhVjhEVUdFMm55ajNxdy1ES3dNM1ZkbE1sQTJBVHRQU2hDVFE1dkM3c0V3TFZqWFJOcEw2Vk9yaGpWakZxdTV3V2F0Z1ZjaXR2dTNZQlpCUUp1cWRrRmNrRXpobkJBckNWdHF4dw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-9b60fa950748'
-  data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
-  data-lang='ja'
-  data-score='4'
-  data-source='Google News JP - 譲渡会・保護'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-11-21 17:00</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-9b60fa950748')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>小倉競輪場で「わんにゃんフェスティバル」開催 保護犬譲渡会＆チャリティーバザーほか【北九州市小倉北区】 - 北九州ノコト</h3><div class='summary'>小倉競輪場で「わんにゃんフェスティバル」開催 保護犬譲渡会＆チャリティーバザーほか【北九州市小倉北区】 北九州ノコト</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiQEFVX3lxTE5GRWV3MTZEUTJ4RVR0blQ4UGVzVVFuWmhHbVo0LVVkcHRQM0w4Y2VUNzFQMWJkcVRxN2gtbkJlZTc?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-5a6b7b0f67e6'
-  data-themes='しつけ・行動|犬種・子犬|譲渡会・保護活動|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 譲渡会・保護'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 譲渡会・保護</span><span>2026-11-21 17:00</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-5a6b7b0f67e6')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>「玄関の住人」だった超大型の保護犬、1年後には飼い主のひざの上に！ 何もかもに怯えていた子がニコニコの甘えん坊に - Yahoo!ニュース</h3><div class='summary'>「玄関の住人」だった超大型の保護犬、1年後には飼い主のひざの上に！ 何もかもに怯えていた子がニコニコの甘えん坊に Yahoo!ニュース</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎓 しつけ・行動</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMif0FVX3lxTE80RGw2MFQ4T3RxM1N0VmdVU3dEbHc5dGItSzljajljUjc4a0dDRTFZcEkzakxtTHQ0OFRQMHUwZXY0SWIzYjgtX2NDNGdVSnM0MEk5LUI5djdkamJtRnQzWWNJRVVzd2wwNDZzOG1fRkJHeTNxakxYWXROcWN5Q3M?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-35591cca554d'
-  data-themes='しつけ・行動|犬種・子犬|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 犬 子犬'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-11-21 17:00</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-35591cca554d')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>コンビニの袋から救出された犬から飼い主を失った子犬が継いだ「優しさの連鎖」 - 現代ビジネス</h3><div class='summary'>コンビニの袋から救出された犬から飼い主を失った子犬が継いだ「優しさの連鎖」 現代ビジネス</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎓 しつけ・行動</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiT0FVX3lxTE5XMENzcklzaER4dUZaNFlRV3RtLV9zNFNhMUNEWkpSXzZLYzYxazdtclg0bXBFbGJXT1FnOWgtVG5uTWgxc0dRZVZGOE8zSTg?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-2cdbecbe647c'
-  data-themes='犬種・子犬|譲渡会・保護活動|保護・暮らし'
-  data-lang='ja'
-  data-score='3'
-  data-source='Google News JP - 犬 子犬'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-11-21 17:00</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-2cdbecbe647c')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>コンビニ袋から救出した子犬が始まり…動物支援・坂上家で30年続く「保護犬猫どうしがいたわり合う」驚きの理由（FRaU） - Yahoo!ニュース</h3><div class='summary'>コンビニ袋から救出した子犬が始まり…動物支援・坂上家で30年続く「保護犬猫どうしがいたわり合う」驚きの理由（FRaU） Yahoo!ニュース</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>🤝 譲渡会・保護活動</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-weak'>🏠 犬種・保護/暮らし</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMif0FVX3lxTE54ZTctRU9SV2k5Q3llYWNLWkZwV2s2Zmo0emktSnpZX0dfU1BpMW5sUTZqMXlaOTRub01zVDR2alVXdmhtdEZwai1WNV9LcGVLTXVjeTVBNUxVYURjM19WZE5xekNnZjNhd1c5ZVE4eEhFUnRDcmFzNFF0TU1OTDg?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-50bb2ed0f87c'
-  data-themes='犬種・子犬|保護・暮らし'
-  data-lang='en'
-  data-score='3'
-  data-source='Google News EN - Dog Outing Travel'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Google News EN - Dog Outing Travel</span><span>2026-11-21 17:00</span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-50bb2ed0f87c')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Where can you leave your dog or cat while on vacation in Brussels? Here are our favorite pet hotels - Bruxelles Secrète</h3><div class='summary'>Where can you leave your dog or cat while on vacation in Brussels? Here are our favorite pet hotels Bruxelles Secrète</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Where can you leave your dog or cat while on vacation in Brussels? Here are our favorite pet hotels - Bruxelles Secrète</h3><div class='summary'>Where can you leave your dog or cat while on vacation in Brussels? Here are our favorite pet hotels Bruxelles Secrète</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🏠 保護・暮らし</span><span class='tag tag-jpy-strong'>🎓 しつけ・行動</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMibkFVX3lxTE5FczFnaVl6VTA3RTZhSm5UdVVMRmlYdlBnZE12ZFZfTWk5a3gxa2hNVy01YzJ2OXRPRkRObm15Wkh1elhyQVFCaVRKcHprLWk2SFJUUHQxUVByWTZvcGp4cE5Ic0k1Nk1JM0otX0tR?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-b4d091e8eb9a'
-  data-themes='犬種・子犬'
-  data-lang='ja'
-  data-score='2'
-  data-source='Google News JP - 犬 子犬'
-  data-sentiment='neutral'
-  data-importance='neutral'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News JP - 犬 子犬</span><span>2026-11-21 17:00</span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-b4d091e8eb9a')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>なんで私が警察犬？ 香川初のボーダーコリー、力試しでまさかの優勝 [香川県] - 朝日新聞</h3><div class='summary'>なんで私が警察犬？ 香川初のボーダーコリー、力試しでまさかの優勝 [香川県] 朝日新聞</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🐾 犬種・子犬</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1jdjBJeVBfRnpRc1o3b1dscTVUVWtSTElvZjhwTmxfSHNuRk9zc0NJVDVhNmJCa1VEWUEwVUZUTHc0NU1NM25aVnZ6WjhyX1pjNnhvQlhfMWN5eURMTEtVT19QZmwxU0U?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article></div>
-</div><footer>Dog Information Suite — Generated at 2026-12-05 14:56</footer></body></html>
+</div><footer>Dog Information Suite — Generated at 2026-12-05 21:15</footer></body></html>
 <script>
 var pageLang = 'en';
 function setPageLang(lang) {
