@@ -261,7 +261,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
   font-size: 15px;
   line-height: 1.7;
   min-height: 100vh;
@@ -285,7 +285,7 @@ body {
 .mark .core { fill: var(--text); }
 .mark .sat { fill: var(--amber); }
 .wordmark { margin: 0; font-family: Oswald, "Segoe UI", sans-serif; font-size: 46px; font-weight: 500; letter-spacing: .3em; line-height: 1; margin-right: -.32em; }
-.tagline { margin: 10px 0 0; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+.tagline { margin: 10px 0 0; color: #a9b3c7; font-size: 14px; letter-spacing: 0; }
 
 .stats { display: flex; gap: 10px; flex-wrap: wrap; }
 .stat { background: rgba(15,20,32,.7); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; min-width: 96px; }
@@ -324,8 +324,8 @@ body {
 .card-code { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-family: Oswald, "Segoe UI", sans-serif; font-size: 16px; font-weight: 400; letter-spacing: .06em; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%; background: var(--accent-soft); transition: background .18s, color .18s; }
 .card:hover .card-code, .card:focus-visible .card-code { background: var(--accent); color: var(--bg); }
 .card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; }
-.card-title { font-size: 15.5px; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
-.card-sub { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 2px; }
+.card-title { font-size: 15.5px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.card-sub { color: #a9b3c7; font-size: 13px; line-height: 1.5; margin-top: 2px; }
 .card-arrow { color: var(--dim); font-size: 16px; transition: transform .18s, color .18s; }
 .card:hover .card-arrow, .card:focus-visible .card-arrow { color: var(--accent); transform: translateX(3px); }
 .card.is-missing { opacity: .45; pointer-events: none; }
@@ -406,9 +406,6 @@ def build_html(groups: List[Dict[str, Any]], update_time: str) -> str:
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>{CSS}</style>
 </head>
 <body>
