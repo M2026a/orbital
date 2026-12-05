@@ -1,0 +1,11 @@
+{
+  "app_name": "Sports +",
+  "max_items_per_source": 20,
+  "history_days": 14,
+  "translate_top_n": 0,
+  "translate_workers": 4,
+  "translate_retries": 2,
+  "new_badge_hours": 6,
+  "db_name": "sports_plus.db",
+  "subtitle": "スポーツ情報"
+}

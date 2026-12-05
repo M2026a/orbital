@@ -1,0 +1,64 @@
+{
+  "themes": {
+    "野球": {
+      "label_en": "Baseball",
+      "color": "#4ea1ff",
+      "icon": "⚾"
+    },
+    "サッカー": {
+      "label_en": "Soccer",
+      "color": "#15c39a",
+      "icon": "⚽"
+    },
+    "バスケット": {
+      "label_en": "Basketball",
+      "color": "#ff9f43",
+      "icon": "🏀"
+    },
+    "テニス": {
+      "label_en": "Tennis",
+      "color": "#8e7dff",
+      "icon": "🎾"
+    },
+    "モータースポーツ": {
+      "label_en": "Motorsports",
+      "color": "#ff6b6b",
+      "icon": "🏁"
+    },
+    "格闘技": {
+      "label_en": "Combat",
+      "color": "#ffd166",
+      "icon": "🥊"
+    },
+    "試合・結果": {
+      "label_en": "Matches / Results",
+      "color": "#7c4dff",
+      "icon": "🏟️"
+    },
+    "移籍・契約": {
+      "label_en": "Transfers / Contracts",
+      "color": "#ff5c5c",
+      "icon": "🔁"
+    },
+    "選手・チーム": {
+      "label_en": "Players / Teams",
+      "color": "#00a8ff",
+      "icon": "⭐"
+    },
+    "故障・欠場": {
+      "label_en": "Injuries / Absences",
+      "color": "#20bf6b",
+      "icon": "🚑"
+    },
+    "大会・リーグ": {
+      "label_en": "Tournaments / Leagues",
+      "color": "#f7b731",
+      "icon": "🏆"
+    },
+    "ビジネス・放映権": {
+      "label_en": "Business / Media Rights",
+      "color": "#a55eea",
+      "icon": "📺"
+    }
+  }
+}

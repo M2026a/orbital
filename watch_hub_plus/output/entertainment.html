@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Watch Hub +</title>
+<style>
+:root{--bg:#08111e;--panel:#101a2a;--panel2:#0c1523;--line:#1f2b40;--text:#eef4ff;--muted:#93a4bf;--accent:#4ea1ff;--accent2:#15314f}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:linear-gradient(180deg,#08111e 0%,#0c1627 100%);color:var(--text);font-family:Inter,'Hiragino Sans','Yu Gothic UI',sans-serif}
+a{color:inherit;text-decoration:none}body{padding-top:0}
+.wrap,.main{width:min(1480px,94vw);margin:0 auto}
+header{position:sticky;top:0;z-index:50;background:rgba(9,17,29,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:18px 0 12px}
+.title h1{margin:0;font-size:28px;line-height:1.2}.sub{margin-top:6px;color:var(--muted);font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 12px}.nav a{padding:10px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;font-weight:700}.nav a.active{background:var(--accent2);border-color:var(--accent);color:#eef6ff}.filters-panel{margin-bottom:18px}
+.page-lang-btn,.card-lang-btn,.read-btn,.flt-btn,.open-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.page-lang-btn.active,.card-lang-btn.active,.flt-btn.active{background:var(--accent2);border-color:var(--accent)}
+.right-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.main > .panel:first-child{position:static}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:0}
+.filter-label{font-size:12px;color:var(--muted);font-weight:700}
+.search{min-width:240px;background:#0b1320;border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:10px}
+.main-grid,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid.list{grid-template-columns:1fr}
+.card,.mini-item,.category-panel{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.card.score-5{border-left:4px solid #ffd700}
+.card.score-4{border-left:4px solid #4ea1ff}
+.card.is-read{opacity:.62}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;min-width:0;flex-wrap:wrap}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted);min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.lang-badge,.tag{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.lang-badge.ja{background:#14375d;border-color:#4ea1ff}
+.lang-badge.en{background:#24301f;border-color:#15c39a}
+.tag-new{background:#17391e;border-color:#15c39a;color:#93ffd8}.tag-hot{background:#14375d;border-color:#4ea1ff}.tag-caution{background:#3f1b1d;border-color:#ff7b7b}.tag-neutral{background:#1d2635;border-color:#4b5b78}
+.tags{display:flex;gap:6px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;word-break:break-word}.summary{font-size:13px;line-height:1.7;color:#d6e0f0;overflow-wrap:anywhere;word-break:break-word;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.hidden{display:none!important}
+.card h3{margin:0;font-size:17px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}.open-btn{margin-top:auto;display:inline-flex;justify-content:center;background:var(--accent2);border-color:var(--accent);max-width:100%;white-space:normal;text-align:center}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 12px;min-width:0;flex-wrap:wrap}.section-head h2{margin:0;font-size:20px;overflow-wrap:anywhere;word-break:break-word}.count-badge{color:var(--muted);font-size:12px;overflow-wrap:anywhere;word-break:break-word}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:0}
+.category-grid.single{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}.mini-list{display:grid;gap:8px}.mini-item{padding:10px;border-radius:12px;background:#0c1422;border:1px solid #1d2a40}.mini-item a{font-size:13px;line-height:1.5}.mini-meta{font-size:11px;color:var(--muted);margin-top:4px}
+footer{width:min(1480px,94vw);margin:20px auto 36px;color:var(--muted);font-size:12px}
+@media(max-width:980px){.category-grid.single{grid-template-columns:1fr}}
+@media(max-width:760px){body{padding-top:0}.top{flex-direction:column}.title h1{font-size:24px}.right-controls{justify-content:flex-start}.search{min-width:0;width:100%}.nav{padding-bottom:8px}.nav a{font-size:13px;padding:9px 12px}.grid,.main-grid,.category-grid{grid-template-columns:1fr}.card,.category-panel,.mini-item{width:100%;max-width:100%}.card-top,.card-meta,.tags,.section-head{width:100%}.card h3{font-size:16px;line-height:1.4}.summary{font-size:13px;line-height:1.65}.open-btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class='wrap'>
+  <div class='top'>
+    <div class='title'>
+      <h1>🎭 Watch Hub + <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 映画・配信・アニメ・ゲーム・芸能</span></h1>
+      <div class='sub'>更新日時：2026-12-05 14:59</div>
+    </div>
+    <div class='right-controls'>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+    </div>
+  </div>
+  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="movie.html" class="">🎬 映画</a><a href="streaming.html" class="">📺 配信</a><a href="anime.html" class="">🎌 アニメ</a><a href="game.html" class="">🎮 ゲーム</a><a href="entertainment.html" class="active">⭐ 芸能</a><a href="trend.html" class="">📈 トレンド</a><a href="analysis.html" class="">📊 分析</a></nav>
+</div>
+</header>
+<div class='main'>
+
+<div class='panel'>
+  <div class='filters'>
+    <span class='filter-label'>地域:</span>
+    <button class='flt-btn flt-region ' data-region='all'>🌍 全部</button>
+    <button class='flt-btn flt-region active' data-region='JP'>🇯🇵 国内</button>
+    <button class='flt-btn flt-region ' data-region='Global'>🌐 海外</button>
+    <span class='filter-label'>スコア:</span>
+    <button class='flt-btn flt-score active' data-score='all'>全部</button>
+    <button class='flt-btn flt-score' data-score='4'>★4以上</button>
+    <button class='flt-btn flt-score' data-score='3'>★3以上</button>
+    
+    <input id='searchBox' class='search' placeholder='タイトル・本文を検索...'>
+  </div>
+</div>
+
+<section class='panel'>
+  <div class='section-head'><h2>⭐ 芸能 今日の注目 3件</h2><span class='count-badge'>人物・出演・コメント系</span></div>
+  <div class='category-grid single'><div class='mini-item' data-region='JP' data-platform='other'><a href='https://jp.ign.com/gaming-device/84712/marshallwillen-ii17amazon' target='_blank' rel='noopener noreferrer'>Marshallのワイヤレスポータブル防水スピーカー「Willen II」が17%オフでセール中【Amazon ブラックフライデー】</a><div class='mini-meta'>🇯🇵 国内 / ★5 / 2026-12-03 13:56</div></div><div class='mini-item' data-region='JP' data-platform='other'><a href='https://jp.ign.com/gaming-device/84700/appleapple-watch-se-315amazon' target='_blank' rel='noopener noreferrer'>Appleのスマートウォッチ「Apple Watch SE 3」が厳選目玉商品として最大15%オフでセール中【Amazon ブラックフライデー】</a><div class='mini-meta'>🇯🇵 国内 / ★5 / 2026-12-04 19:25</div></div><div class='mini-item' data-region='JP' data-platform='other'><a href='https://jp.ign.com/gaming-device/84711/ath-twx9mk223amazon' target='_blank' rel='noopener noreferrer'>オーディオテクニカのワイヤレスイヤホン「ATH-TWX9MK2」が23%オフでセール中【Amazon ブラックフライデー】</a><div class='mini-meta'>🇯🇵 国内 / ★5 / 2026-12-04 19:33</div></div></div>
+</section>
+<section>
+  <div class='section-head'><h2>📰 最新記事</h2><span class='count-badge'>11件</span></div>
+  <div class='grid'>
+<article class='card item-card score-5' data-cardid='d708d79fb273e87be1d3ec92f6f5b461' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 13:56</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'d708d79fb273e87be1d3ec92f6f5b461')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Marshallのワイヤレスポータブル防水スピーカー「Willen II」が17%オフでセール中【Amazon ブラックフライデー】</h3><div class='summary'>IP67防塵・防水仕様と付属のゴム製ストラップで設置自在 Marshallのワイヤレスポータブル防水スピーカー「Willen II」がAmazonによる年に1度の大型セール「Amazon ブラックフライデー」で17%オフのセール中だ。以下の2種がセール対象となっている。 ブラック＆ブラス クリーム 本製品は、小型ながらパワフルなマーシャル・シグネチャーサウンドを奏でるポータブルスピーカー。前モデルから改良されたドライバーを搭載しており、低音や全体的な音響性能が向上。どの周波数や音量でもバランスの取れたサウンドを実現する。 &lt;img alt=&quot;&quot; class=&quot;image screenshot&quot; …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/gaming-device/84712/marshallwillen-ii17amazon' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='db07842d6c3741d17ff758cdba5f5346' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-04 19:25</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'db07842d6c3741d17ff758cdba5f5346')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Appleのスマートウォッチ「Apple Watch SE 3」が厳選目玉商品として最大15%オフでセール中【Amazon ブラックフライデー】</h3><div class='summary'>スリープ解除なしで時間確認ができる常時表示ディスプレイ Appleのスマートウォッチ「Apple Watch SE 3（GPSモデル）」がAmazonによる年に1度の大型セール「ブラックフライデー」の厳選目玉商品として最大15%オフで販売中だ。ラインアップは以下のとおり。 バンドサイズS/M 本体のケースサイズ40mm サンド 15%オフ ネイビーブルー 15%オフ 本体のケースサイズ44mm サンド 14%オフ ネイビーブルー 14%オフ バンドサイズM/L、本体のケースサイズ44mm サンド 14%オフ &lt;a …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/gaming-device/84700/appleapple-watch-se-315amazon' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='ae87db1e5c6be0a605d222aed94ebbf8' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-04 19:33</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'ae87db1e5c6be0a605d222aed94ebbf8')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>オーディオテクニカのワイヤレスイヤホン「ATH-TWX9MK2」が23%オフでセール中【Amazon ブラックフライデー】</h3><div class='summary'>新開発Pure Motion Driver搭載で低域から高域まで高精細に再生 オーディオテクニカのワイヤレスイヤホン「ATH-TWX9MK2」がAmazonによる年に1度の大型セール「ブラックフライデー」で23%オフのセール中だ。ラインアップは、以下の2種。 ブラック ホワイト 本製品は、フラッグシップモデル向けに新規開発された高感度ドライバー「Pure Motion Driver」を搭載したワイヤレスイヤホン。高剛性素材と高弾性素材を組み合わせた複合振動板や外磁型磁気回路、ボイスコイルの空中配線構造を採用することで、キレのある低域から伸びやかな高域まで高精細に描き出す。 &lt;img alt=&quot;&quot; class=&quot;image screenshot&quot; data-model=&quot;image&quot; data-pk=&quot;283178&quot; data-position=&quot;1&quot; …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/gaming-device/84711/ath-twx9mk223amazon' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='cec975df47fd0d3d7e8a9deeb81b51a7' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-04 23:23</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'cec975df47fd0d3d7e8a9deeb81b51a7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「風燕伝：Where Winds Meet」，2027年に「Detroit: Become Human」「キングダムカム・デリバランス II」「The Blood of Dawnwalker」とのコラボを実施</h3><div class='summary'>NetEaseGamesとEverstoneStudioは本日（2026年12月4日），「風燕伝：WhereWindsMeet」の2027年ロードマップを公開した。俳優のミシェル・ヨー氏や「Detroit:BecomeHuman」などとのコラボに加え，12月25日から配信される「江南」で登場する新武器「盤龍棍」，第3のゲームモードも明らかになった。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/651/G065198/20261204074/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='eebd4a0332efc82578b70814f879c8cd' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-10-02 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'eebd4a0332efc82578b70814f879c8cd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>二宮和也主演『８番出口』、新作ドラマ「キャリー」、イム・シワン出演「罪深いあなた」ほか見放題独占配信 10月のPrimeVideo - cinemacafe.net</h3><div class='summary'>二宮和也主演『８番出口』、新作ドラマ「キャリー」、イム・シワン出演「罪深いあなた」ほか見放題独占配信 10月のPrimeVideo cinemacafe.net</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpMkhzeTVwY2txQ01INGluVHAybE14eVNWSU5VbGE4RVpWVXZhQVlRX2FhREM2c01ETkJRVEhGTDVqQkZteUdZcmp6c3FTWmwyekhiLXNRenZYXzVZTTFQak1lTldlVm44?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='df374000b251e2a9d4416ffd921304ef' data-region='JP' data-score='3' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 00:10</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'df374000b251e2a9d4416ffd921304ef')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『THE ONE PIECE』2027年2月4日(木)よりNetflixにて世界配信決定！本予告＆第二弾キーアート解禁！さらにゾロ、ナミ、ウソップ、サンジら声優発表！ - ONE PIECE.com</h3><div class='summary'>『THE ONE PIECE』2027年2月4日(木)よりNetflixにて世界配信決定！本予告＆第二弾キーアート解禁！さらにゾロ、ナミ、ウソップ、サンジら声優発表！ ONE PIECE.com</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag'>Netflix</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiVkFVX3lxTE43OVo0dEZJWmkyOV9VOHhIQ0NPdk9ualloRC00bUJCTHlfUUZEMkVuTVpfMzc0RDhteERfRkVXNHZxazBjRWE5T3R6ZVA3aUp6dGh6WmhR?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='4be33f516fcf5f171af5d6119c6ad97c' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-04 14:57</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'4be33f516fcf5f171af5d6119c6ad97c')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Nao Toyama Celebrates 10 Years: Naobou -The Best- Will be Released on March 11, 2027</h3><div class='summary'>Voice actress and singer Nao Toyama has announced that her first-ever greatest hits album Naobou -THE BEST- will be released on her birthday Thursday,...</div></div><div class='lang-pane lang-ja hidden'><h3>Nao Toyama Celebrates 10 Years: Naobou -The Best- Will be Released on March 11, 2027</h3><div class='summary'>Voice actress and singer Nao Toyama has announced that her first-ever greatest hits album Naobou -THE BEST- will be released on her birthday Thursday,...</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/press-release/2026-12-04/nao-toyama-celebrates-10-years-naobou-the-best-will-be-released-on-march-11-2027/.244463' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='b8a2e90792499622e16ab7b2fa7727d5' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-04 17:07</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'b8a2e90792499622e16ab7b2fa7727d5')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Fudou Fudono&#x27;s Sagami-san wa Nisemono Manga Gets Live-Action Series</h3><div class='summary'>Series starring Kōshū Hirano, Ayana Taniguchi debuts on January 4</div></div><div class='lang-pane lang-ja hidden'><h3>Fudou Fudono&#x27;s Sagami-san wa Nisemono Manga Gets Live-Action Series</h3><div class='summary'>Series starring Kōshū Hirano, Ayana Taniguchi debuts on January 4</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/news/2026-12-04/fudou-fudono-sagami-san-wa-nisemono-manga-gets-live-action-series/.244454' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='d6ad5de8b36b9ebc900f58135d47a7f7' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-05 01:15</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'d6ad5de8b36b9ebc900f58135d47a7f7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Ai Okaue&#x27;s Roar: A Star in the Abyss Manga Resumes After Almost 2 Years</h3><div class='summary'>Manga went on hiatus in 2025 for Okaue to focus on son&#x27;s college exams, her injured hand&#x27;s rehabilitation</div></div><div class='lang-pane lang-ja hidden'><h3>Ai Okaue&#x27;s Roar: A Star in the Abyss Manga Resumes After Almost 2 Years</h3><div class='summary'>Manga went on hiatus in 2025 for Okaue to focus on son&#x27;s college exams, her injured hand&#x27;s rehabilitation</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/news/2026-12-04/ai-okaue-roar-a-star-in-the-abyss-manga-resumes-after-almost-2-years/.244358' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='f14b8fdf1eb26fd374934df123fd6bcd' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-05 07:15</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'f14b8fdf1eb26fd374934df123fd6bcd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Webtoon-Based Live-Action Series Nameless Lantern to Debut in 2027</h3><div class='summary'>Actor Jong-hyeop Chae will star in series as king&#x27;s second son who is known for his handsome appearance, abilities in both literary &amp; martial arts</div></div><div class='lang-pane lang-ja hidden'><h3>Webtoon-Based Live-Action Series Nameless Lantern to Debut in 2027</h3><div class='summary'>Actor Jong-hyeop Chae will star in series as king&#x27;s second son who is known for his handsome appearance, abilities in both literary &amp; martial arts</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/news/2026-12-04/webtoon-based-live-action-series-nameless-lantern-to-debut-in-2027/.244467' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='6c4fa37196bfe7b82d682a3d6e6bd206' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-05 13:59</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'6c4fa37196bfe7b82d682a3d6e6bd206')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Star Detective Precure&#x27;s Cure Mystique Joins Street Fighter 6 Posing</h3><div class='summary'>Cure Answer had her turn. Now it&#x27;s time for her partner</div></div><div class='lang-pane lang-ja hidden'><h3>Star Detective Precure&#x27;s Cure Mystique Joins Street Fighter 6 Posing</h3><div class='summary'>Cure Answer had her turn. Now it&#x27;s time for her partner</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/interest/2026-12-04/star-detective-precure-cure-mystique-joins-street-fighter-6-posing/.244475' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article></div>
+</section>
+</div><footer>Watch Hub + — Generated at 2026-12-05 14:59</footer>
+<script>
+function setPageLang(lang) {
+  localStorage.setItem('page_lang_pref', lang);
+  document.querySelectorAll('.page-lang-btn').forEach(function(btn){ btn.classList.remove('active'); });
+  var enBtn = document.getElementById('btnPageEN');
+  var jaBtn = document.getElementById('btnPageJA');
+  document.querySelectorAll('.item-card').forEach(function(card){
+    var enPane = card.querySelector('.lang-en');
+    var jaPane = card.querySelector('.lang-ja');
+    if(!enPane || !jaPane) return;
+    if(lang === 'ja') {
+      enPane.classList.add('hidden');
+      jaPane.classList.remove('hidden');
+      if(jaBtn) jaBtn.classList.add('active');
+      if(enBtn) enBtn.classList.remove('active');
+    } else {
+      enPane.classList.remove('hidden');
+      jaPane.classList.add('hidden');
+      if(enBtn) enBtn.classList.add('active');
+      if(jaBtn) jaBtn.classList.remove('active');
+    }
+  });
+}
+function switchCardLang(btn, lang) {
+  var card = btn.closest('.item-card');
+  if (!card) return;
+  card.querySelectorAll('.card-lang-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var enPane = card.querySelector('.lang-en');
+  var jaPane = card.querySelector('.lang-ja');
+  if (lang === 'ja') { if(enPane) enPane.classList.add('hidden'); if(jaPane) jaPane.classList.remove('hidden'); }
+  else { if(enPane) enPane.classList.remove('hidden'); if(jaPane) jaPane.classList.add('hidden'); }
+}
+function markRead(btn, id) {
+  localStorage.setItem('watch_hub_plus_read_' + id, '1');
+  var card = btn.closest('.item-card');
+  if (card) card.classList.add('is-read');
+}
+(function(){
+  document.querySelectorAll('.item-card').forEach(function(card){
+    var id = card.dataset.cardid;
+    if(localStorage.getItem('watch_hub_plus_read_' + id) === '1') card.classList.add('is-read');
+  });
+  var current = localStorage.getItem('page_lang_pref') || 'en';
+  setPageLang(current);
+})();
+
+(function(){
+  var fRegion = 'JP';
+  var fScore = 'all';
+  var fPlatform = 'all';
+  var search = '';
+  function applyFilters(){
+    document.querySelectorAll('.item-card').forEach(function(card){
+      var show = true;
+      if(fRegion !== 'all' && (card.dataset.region || '') !== fRegion) show = false;
+      if(fScore !== 'all' && parseInt(card.dataset.score || '1', 10) < parseInt(fScore, 10)) show = false;
+      if(fPlatform !== 'all' && (card.dataset.platform || '') !== fPlatform) show = false;
+      if(search && !(card.textContent || '').toLowerCase().includes(search.toLowerCase())) show = false;
+      card.style.display = show ? '' : 'none';
+    });
+    document.querySelectorAll('.mini-item[data-region]').forEach(function(item){
+      var show = true;
+      if(fRegion !== 'all' && (item.dataset.region || '') !== fRegion) show = false;
+      if(fPlatform !== 'all' && (item.dataset.platform || '') !== fPlatform) show = false;
+      item.style.display = show ? '' : 'none';
+    });
+  }
+  document.querySelectorAll('.flt-region').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-region').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fRegion = btn.dataset.region;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.flt-score').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-score').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fScore = btn.dataset.score;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.flt-platform').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-platform').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fPlatform = btn.dataset.platform;
+      applyFilters();
+    });
+  });
+  var sb = document.getElementById('searchBox');
+  if(sb){ sb.addEventListener('input', function(){ search = this.value; applyFilters(); }); }
+  applyFilters();
+})();
+
+</script>
+</body></html>

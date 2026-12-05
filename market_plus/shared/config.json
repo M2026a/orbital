@@ -1,0 +1,10 @@
+{
+  "app_name": "Market +",
+  "history_days": 14,
+  "translate_workers": 4,
+  "translate_retries": 2,
+  "new_badge_hours": 6,
+  "subtitle": "投資・金融市場",
+  "db_name": "market_plus.db",
+  "app_icon": "📊"
+}

@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Watch Hub +</title>
+<style>
+:root{--bg:#08111e;--panel:#101a2a;--panel2:#0c1523;--line:#1f2b40;--text:#eef4ff;--muted:#93a4bf;--accent:#4ea1ff;--accent2:#15314f}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:linear-gradient(180deg,#08111e 0%,#0c1627 100%);color:var(--text);font-family:Inter,'Hiragino Sans','Yu Gothic UI',sans-serif}
+a{color:inherit;text-decoration:none}body{padding-top:0}
+.wrap,.main{width:min(1480px,94vw);margin:0 auto}
+header{position:sticky;top:0;z-index:50;background:rgba(9,17,29,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:18px 0 12px}
+.title h1{margin:0;font-size:28px;line-height:1.2}.sub{margin-top:6px;color:var(--muted);font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 12px}.nav a{padding:10px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;font-weight:700}.nav a.active{background:var(--accent2);border-color:var(--accent);color:#eef6ff}.filters-panel{margin-bottom:18px}
+.page-lang-btn,.card-lang-btn,.read-btn,.flt-btn,.open-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.page-lang-btn.active,.card-lang-btn.active,.flt-btn.active{background:var(--accent2);border-color:var(--accent)}
+.right-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.main > .panel:first-child{position:static}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:0}
+.filter-label{font-size:12px;color:var(--muted);font-weight:700}
+.search{min-width:240px;background:#0b1320;border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:10px}
+.main-grid,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid.list{grid-template-columns:1fr}
+.card,.mini-item,.category-panel{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.card.score-5{border-left:4px solid #ffd700}
+.card.score-4{border-left:4px solid #4ea1ff}
+.card.is-read{opacity:.62}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;min-width:0;flex-wrap:wrap}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted);min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.lang-badge,.tag{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.lang-badge.ja{background:#14375d;border-color:#4ea1ff}
+.lang-badge.en{background:#24301f;border-color:#15c39a}
+.tag-new{background:#17391e;border-color:#15c39a;color:#93ffd8}.tag-hot{background:#14375d;border-color:#4ea1ff}.tag-caution{background:#3f1b1d;border-color:#ff7b7b}.tag-neutral{background:#1d2635;border-color:#4b5b78}
+.tags{display:flex;gap:6px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;word-break:break-word}.summary{font-size:13px;line-height:1.7;color:#d6e0f0;overflow-wrap:anywhere;word-break:break-word;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.hidden{display:none!important}
+.card h3{margin:0;font-size:17px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}.open-btn{margin-top:auto;display:inline-flex;justify-content:center;background:var(--accent2);border-color:var(--accent);max-width:100%;white-space:normal;text-align:center}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 12px;min-width:0;flex-wrap:wrap}.section-head h2{margin:0;font-size:20px;overflow-wrap:anywhere;word-break:break-word}.count-badge{color:var(--muted);font-size:12px;overflow-wrap:anywhere;word-break:break-word}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:0}
+.category-grid.single{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}.mini-list{display:grid;gap:8px}.mini-item{padding:10px;border-radius:12px;background:#0c1422;border:1px solid #1d2a40}.mini-item a{font-size:13px;line-height:1.5}.mini-meta{font-size:11px;color:var(--muted);margin-top:4px}
+footer{width:min(1480px,94vw);margin:20px auto 36px;color:var(--muted);font-size:12px}
+@media(max-width:980px){.category-grid.single{grid-template-columns:1fr}}
+@media(max-width:760px){body{padding-top:0}.top{flex-direction:column}.title h1{font-size:24px}.right-controls{justify-content:flex-start}.search{min-width:0;width:100%}.nav{padding-bottom:8px}.nav a{font-size:13px;padding:9px 12px}.grid,.main-grid,.category-grid{grid-template-columns:1fr}.card,.category-panel,.mini-item{width:100%;max-width:100%}.card-top,.card-meta,.tags,.section-head{width:100%}.card h3{font-size:16px;line-height:1.4}.summary{font-size:13px;line-height:1.65}.open-btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class='wrap'>
+  <div class='top'>
+    <div class='title'>
+      <h1>🎭 Watch Hub + <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 映画・配信・アニメ・ゲーム・芸能</span></h1>
+      <div class='sub'>更新日時：2026-12-05 14:59</div>
+    </div>
+    <div class='right-controls'>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+    </div>
+  </div>
+  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="movie.html" class="">🎬 映画</a><a href="streaming.html" class="active">📺 配信</a><a href="anime.html" class="">🎌 アニメ</a><a href="game.html" class="">🎮 ゲーム</a><a href="entertainment.html" class="">⭐ 芸能</a><a href="trend.html" class="">📈 トレンド</a><a href="analysis.html" class="">📊 分析</a></nav>
+</div>
+</header>
+<div class='main'>
+
+<div class='panel'>
+  <div class='filters'>
+    <span class='filter-label'>地域:</span>
+    <button class='flt-btn flt-region ' data-region='all'>🌍 全部</button>
+    <button class='flt-btn flt-region active' data-region='JP'>🇯🇵 国内</button>
+    <button class='flt-btn flt-region ' data-region='Global'>🌐 海外</button>
+    <span class='filter-label'>スコア:</span>
+    <button class='flt-btn flt-score active' data-score='all'>全部</button>
+    <button class='flt-btn flt-score' data-score='4'>★4以上</button>
+    <button class='flt-btn flt-score' data-score='3'>★3以上</button>
+    
+    <span class='filter-label'>配信元:</span>
+    <button class='flt-btn flt-platform active' data-platform='all'>全部</button>
+    <button class='flt-btn flt-platform' data-platform='netflix'>Netflix</button>
+    <button class='flt-btn flt-platform' data-platform='prime'>Prime</button>
+    <button class='flt-btn flt-platform' data-platform='disney'>Disney+</button>
+    
+    <input id='searchBox' class='search' placeholder='タイトル・本文を検索...'>
+  </div>
+</div>
+
+<section class='panel'>
+  <div class='section-head'><h2>📺 配信プラットフォーム別 注目3件</h2><span class='count-badge'>Netflix / Prime / Disney+</span></div>
+  <div class='category-grid'><section class='category-panel'><div class='section-head'><h2>📺 Netflix 注目3件</h2><span class='count-badge'>配信タブ内フィルタ対応</span></div><div class='mini-list'><div class='mini-item' data-region='JP' data-platform='netflix'><a href='https://news.google.com/rss/articles/CBMiSEFVX3lxTE5DY29HTmtfeXhqcUJvV2NXVkVqMjNfdDFoLVJtUkowU2ZfME56c29uUXpfVlQxM3k2NjJJNVFPY2lxVDZlLXlrYw?oc=5' target='_blank' rel='noopener noreferrer'>チョコレートプラネット、ジャルジャルら実力派コント師7組の新作コントがNetflixで独占配信! - Fany Magazine</a><div class='mini-meta'>🇯🇵 国内 / ★4 / 2026-12-02 12:00</div></div><div class='mini-item' data-region='JP' data-platform='netflix'><a href='https://news.google.com/rss/articles/CBMibEFVX3lxTFBSbGZvN1M2VUdOZXIyU0dONkVmRUpWakZkVVVrVmhyUENtV3RlU00zNml4YVRSOHVIMENtdUJUb0JlVzhNTjNVWnNOS1BVYm5PcklQckVOSjkwYUItSGg4TUswcXpIR2NHRG84cg?oc=5' target='_blank' rel='noopener noreferrer'>Netflix 2026年12月公開の最新作！ 『エミリー、パリへ行く: シーズン6』が配信開始 - Vogue Japan</a><div class='mini-meta'>🇯🇵 国内 / ★4 / 2026-12-02 18:30</div></div><div class='mini-item' data-region='JP' data-platform='netflix'><a href='https://news.google.com/rss/articles/CBMickFVX3lxTE84ZC0zU2JVOWxDY0I1cFRYS2JrREtuT0I5M1BlRHNxRWJka1Jvc0t0elltLXJ4TFFDdlY3TWxYd2VHOFNzMTBfMmM2ay1waXhRUDcxWlhBVTRlRnd2OTZySmRPay1LdVM0RFJ0R1JCcW9rZw?oc=5' target='_blank' rel='noopener noreferrer'>「思わず叫んだ」「見れるなんて！」…深田恭子＆金城武『神様、もう少しだけ』Netflix配信開始【あらすじ・キャスト】 - 山陽新聞</a><div class='mini-meta'>🇯🇵 国内 / ★4 / 2026-12-03 00:48</div></div></div></section><section class='category-panel'><div class='section-head'><h2>📺 Prime 注目3件</h2><span class='count-badge'>配信タブ内フィルタ対応</span></div><div class='mini-list'><div class='mini-item' data-region='JP' data-platform='prime'><a href='https://news.google.com/rss/articles/CBMiVkFVX3lxTE1UV0ROSFd6aC1wZ1RIWVlRYTNQVWZBQTJ6eDUzR2FsQXEzX2paT00wdHZ3dWxUenhWdzltUlBBMmhXNm0yVlgwUkZfdWlJTXd4YzJ1Rkpn?oc=5' target='_blank' rel='noopener noreferrer'>【PrimeVideo】2026年7月の新着作品:高橋一生×斎藤工×水上恒司『犯罪者』、新作『攻殻機動隊』など話題作続々 - オリコンニュース</a><div class='mini-meta'>🇯🇵 国内 / ★4 / 2026-06-26 16:00</div></div><div class='mini-item' data-region='JP' data-platform='prime'><a href='https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpMkhzeTVwY2txQ01INGluVHAybE14eVNWSU5VbGE4RVpWVXZhQVlRX2FhREM2c01ETkJRVEhGTDVqQkZteUdZcmp6c3FTWmwyekhiLXNRenZYXzVZTTFQak1lTldlVm44?oc=5' target='_blank' rel='noopener noreferrer'>二宮和也主演『８番出口』、新作ドラマ「キャリー」、イム・シワン出演「罪深いあなた」ほか見放題独占配信 10月のPrimeVideo - cinemacafe.net</a><div class='mini-meta'>🇯🇵 国内 / ★4 / 2026-10-02 16:00</div></div><div class='mini-item' data-region='JP' data-platform='prime'><a href='https://news.google.com/rss/articles/CBMiSEFVX3lxTE1OUDB2Q3ZqRThoTzRReDl5bDAxZGdFanI4THltNVFrNk1xTmV4MV9EVi1sWkJyc1hBX0M1NHNKR2RWLVAtV2lnaw?oc=5' target='_blank' rel='noopener noreferrer'>Amazon Prime Videoで配信予定の新作韓国ドラマ【2026年最新】 - 海外ドラマNAVI</a><div class='mini-meta'>🇯🇵 国内 / ★4 / 2026-11-30 10:28</div></div></div></section><section class='category-panel'><div class='section-head'><h2>📺 Disney+ 注目3件</h2><span class='count-badge'>配信タブ内フィルタ対応</span></div><div class='mini-list'><div class='mini-item' data-region='JP' data-platform='disney'><a href='https://news.google.com/rss/articles/CBMifEFVX3lxTFBNMzZfSFpXMTFNYm5uRjloY25IRS1VUWtOWlFlU3FZSWtTd3VTMkxqMDNCTS00RUwzSlBGX0ZGVXA3OTJjTFprck5mWXNXVEFfWnhoVWtWQlpCYVJWckNIS2pTajM2UkFnUWZsa1dnX2dNQXA4dzBnZ0ZCMXE?oc=5' target='_blank' rel='noopener noreferrer'>今年は日本からも豪華アーティストが登場！『2026 Asia Artist Awards Live』の見どころを紹介 - Disney Plus</a><div class='mini-meta'>🇯🇵 国内 / ★4 / 2026-11-26 17:00</div></div><div class='mini-item' data-region='JP' data-platform='disney'><a href='https://news.google.com/rss/articles/CBMi-wFBVV95cUxQQU9JUjktMGRoXzFCTFhfdmdRd09obVR2anlZV29YdzVjc3hEV1VBUzJPcXBlVmRManZRVGM4RzZnUXNQc1pWUGlVQmlWUlBUc19sNExjbnlrUHdvUU9OZElobmJ6al9uX0FiV0VJaUI5bmxnNnNFem5udC1MWUt1aFAwdmh1ZlVpd1hSLTlNbTZBRkhSWS0xYzBjMHJVYnMzMURyT0I2YmxTR1gzYjZKN19rcF95RlhNbzMzNE9xZ2c3ZWI3Yld3dlllLXRrbHQ4TlZKLUF2ZElDRVc3TURfMWVZb0gyb09RSVVScGhmZTV1NHJKM3ZHWXdPaw?oc=5' target='_blank' rel='noopener noreferrer'>2026年12月の配信新作：Netflix、Disney+、Prime Videoで観たい映画・シリーズ - Sortir à Paris</a><div class='mini-meta'>🇯🇵 国内 / ★4 / 2026-12-04 12:27</div></div><div class='mini-item' data-region='JP' data-platform='disney'><a href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE5HWDNMVndaN252Y3F5U2ktUHJqSklSRjVUZi1vaFpXX3l6NDdJRXVmeHVRUjhYOEI2VEJtUzk5V3lPcGFkdkFiVWdxSWo?oc=5' target='_blank' rel='noopener noreferrer'>【ディズニープラス】「Disney+」2026年8月の注目の配信作が発表！ - スクリーンオンライン</a><div class='mini-meta'>🇯🇵 国内 / ★3 / 2026-07-27 16:00</div></div></div></section></div>
+</section>
+<section>
+  <div class='section-head'><h2>📰 最新記事</h2><span class='count-badge'>40件</span></div>
+  <div class='grid'>
+<article class='card item-card score-4' data-cardid='3721b88fe7b7ec7fd1180c43f6f23712' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-06-26 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'3721b88fe7b7ec7fd1180c43f6f23712')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【PrimeVideo】2026年7月の新着作品:高橋一生×斎藤工×水上恒司『犯罪者』、新作『攻殻機動隊』など話題作続々 - オリコンニュース</h3><div class='summary'>【PrimeVideo】2026年7月の新着作品:高橋一生×斎藤工×水上恒司『犯罪者』、新作『攻殻機動隊』など話題作続々 オリコンニュース</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiVkFVX3lxTE1UV0ROSFd6aC1wZ1RIWVlRYTNQVWZBQTJ6eDUzR2FsQXEzX2paT00wdHZ3dWxUenhWdzltUlBBMmhXNm0yVlgwUkZfdWlJTXd4YzJ1Rkpn?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='eebd4a0332efc82578b70814f879c8cd' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-10-02 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'eebd4a0332efc82578b70814f879c8cd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>二宮和也主演『８番出口』、新作ドラマ「キャリー」、イム・シワン出演「罪深いあなた」ほか見放題独占配信 10月のPrimeVideo - cinemacafe.net</h3><div class='summary'>二宮和也主演『８番出口』、新作ドラマ「キャリー」、イム・シワン出演「罪深いあなた」ほか見放題独占配信 10月のPrimeVideo cinemacafe.net</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpMkhzeTVwY2txQ01INGluVHAybE14eVNWSU5VbGE4RVpWVXZhQVlRX2FhREM2c01ETkJRVEhGTDVqQkZteUdZcmp6c3FTWmwyekhiLXNRenZYXzVZTTFQak1lTldlVm44?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='6543fbb7bc7eb43f03830036b696dfd6' data-region='JP' data-score='4' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-26 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'6543fbb7bc7eb43f03830036b696dfd6')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>今年は日本からも豪華アーティストが登場！『2026 Asia Artist Awards Live』の見どころを紹介 - Disney Plus</h3><div class='summary'>今年は日本からも豪華アーティストが登場！『2026 Asia Artist Awards Live』の見どころを紹介 Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMifEFVX3lxTFBNMzZfSFpXMTFNYm5uRjloY25IRS1VUWtOWlFlU3FZSWtTd3VTMkxqMDNCTS00RUwzSlBGX0ZGVXA3OTJjTFprck5mWXNXVEFfWnhoVWtWQlpCYVJWckNIS2pTajM2UkFnUWZsa1dnX2dNQXA4dzBnZ0ZCMXE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='471434a01fd16e36ee0800d8223b9116' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-11-30 10:28</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'471434a01fd16e36ee0800d8223b9116')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Amazon Prime Videoで配信予定の新作韓国ドラマ【2026年最新】 - 海外ドラマNAVI</h3><div class='summary'>Amazon Prime Videoで配信予定の新作韓国ドラマ【2026年最新】 海外ドラマNAVI</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSEFVX3lxTE1OUDB2Q3ZqRThoTzRReDl5bDAxZGdFanI4THltNVFrNk1xTmV4MV9EVi1sWkJyc1hBX0M1NHNKR2RWLVAtV2lnaw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='7c90120fe9043bd187f2f01ceb158ae3' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-12-01 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'7c90120fe9043bd187f2f01ceb158ae3')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【2026年12月】Amazonプライムビデオおすすめ映画45選！ - オリコン顧客満足度ランキング</h3><div class='summary'>【2026年12月】Amazonプライムビデオおすすめ映画45選！ オリコン顧客満足度ランキング</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiggFBVV95cUxNZlZEVHhjdjliVTlNbHgtc2NEY0lCUXNMRGhqeGEzbFhlaEIyTG8tWk85Q1RGalhxZW5KY1ZxcE5ZS1Z4WkIzaHFNMEtrOE56bTg3YWxUVk5xR1NRcUJvRlg0UEFNZTRTSjdEal9ETWZ5Uk5oX2RmWlA2cUd4cmN0dVRR?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='df1a3b51f83739883d71c596f99d1acd' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-02 12:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'df1a3b51f83739883d71c596f99d1acd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>チョコレートプラネット、ジャルジャルら実力派コント師7組の新作コントがNetflixで独占配信! - Fany Magazine</h3><div class='summary'>チョコレートプラネット、ジャルジャルら実力派コント師7組の新作コントがNetflixで独占配信! Fany Magazine</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSEFVX3lxTE5DY29HTmtfeXhqcUJvV2NXVkVqMjNfdDFoLVJtUkowU2ZfME56c29uUXpfVlQxM3k2NjJJNVFPY2lxVDZlLXlrYw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='82d99702a5c025b9b01b650b32cecd60' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-02 18:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'82d99702a5c025b9b01b650b32cecd60')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Netflix 2026年12月公開の最新作！ 『エミリー、パリへ行く: シーズン6』が配信開始 - Vogue Japan</h3><div class='summary'>Netflix 2026年12月公開の最新作！ 『エミリー、パリへ行く: シーズン6』が配信開始 Vogue Japan</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMibEFVX3lxTFBSbGZvN1M2VUdOZXIyU0dONkVmRUpWakZkVVVrVmhyUENtV3RlU00zNml4YVRSOHVIMENtdUJUb0JlVzhNTjNVWnNOS1BVYm5PcklQckVOSjkwYUItSGg4TUswcXpIR2NHRG84cg?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='eeca3363f219d3dacb3d06c0ce858d9d' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 00:48</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'eeca3363f219d3dacb3d06c0ce858d9d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「思わず叫んだ」「見れるなんて！」…深田恭子＆金城武『神様、もう少しだけ』Netflix配信開始【あらすじ・キャスト】 - 山陽新聞</h3><div class='summary'>「思わず叫んだ」「見れるなんて！」…深田恭子＆金城武『神様、もう少しだけ』Netflix配信開始【あらすじ・キャスト】 山陽新聞</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMickFVX3lxTE84ZC0zU2JVOWxDY0I1cFRYS2JrREtuT0I5M1BlRHNxRWJka1Jvc0t0elltLXJ4TFFDdlY3TWxYd2VHOFNzMTBfMmM2ay1waXhRUDcxWlhBVTRlRnd2OTZySmRPay1LdVM0RFJ0R1JCcW9rZw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='bac0708074f0c35b56680c9233c86fdb' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 18:55</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'bac0708074f0c35b56680c9233c86fdb')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Netflix（ネットフリックス）「ハニートラップ」はいつ配信開始？Netflix以外で見る方法は？ - DAZN</h3><div class='summary'>Netflix（ネットフリックス）「ハニートラップ」はいつ配信開始？Netflix以外で見る方法は？ DAZN</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMitwFBVV95cUxOcldYOUJ5dzFVOS02OHpCVG03bW92OTRXY19FRkJ1YXItX1VqWGNqY05QQU8tZGdGX0NIVmN6Y0tSTVN0RlBIZEJ4cDhFUlVnZUk3emQtd3lyNnZ5czJrZmEyRFpQd2MtU092d3dFVXFOMWpNMjZpRHN0LWdkWkhhZjQ1WlNsQ29SOS0zd1hsc3piZXktM1lHU2kySnI0bzBwaV95RUZTV1pLcVBPQjBMUzVnRno5UGc?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='a9fa1c8e9cf8ad8abe0abda1c3c67980' data-region='JP' data-score='4' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-12-04 12:27</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'a9fa1c8e9cf8ad8abe0abda1c3c67980')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>2026年12月の配信新作：Netflix、Disney+、Prime Videoで観たい映画・シリーズ - Sortir à Paris</h3><div class='summary'>2026年12月の配信新作：Netflix、Disney+、Prime Videoで観たい映画・シリーズ Sortir à Paris</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMi-wFBVV95cUxQQU9JUjktMGRoXzFCTFhfdmdRd09obVR2anlZV29YdzVjc3hEV1VBUzJPcXBlVmRManZRVGM4RzZnUXNQc1pWUGlVQmlWUlBUc19sNExjbnlrUHdvUU9OZElobmJ6al9uX0FiV0VJaUI5bmxnNnNFem5udC1MWUt1aFAwdmh1ZlVpd1hSLTlNbTZBRkhSWS0xYzBjMHJVYnMzMURyT0I2YmxTR1gzYjZKN19rcF95RlhNbzMzNE9xZ2c3ZWI3Yld3dlllLXRrbHQ4TlZKLUF2ZElDRVc3TURfMWVZb0gyb09RSVVScGhmZTV1NHJKM3ZHWXdPaw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='af33ff578b8427786ed9a2cb0f2164d1' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-05 12:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'af33ff578b8427786ed9a2cb0f2164d1')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>ミセス大森元貴、timelesz菊池風磨がW主演「#真相をお話しします」Netflixで配信 - ナタリー</h3><div class='summary'>ミセス大森元貴、timelesz菊池風磨がW主演「#真相をお話しします」Netflixで配信 ナタリー</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiS0FVX3lxTE9BaVlkbUJlTXBvSHlSdVl2S0tRZzZ3Zk90Ri00YkRyU3dJT0hYblFCMkdJcHZKUU9sNG5ERXc5NFAzcWUwNV9JZjZyYw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='f350784fb7c5ef764034c46f1909ab44' data-region='JP' data-score='3' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-07-27 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'f350784fb7c5ef764034c46f1909ab44')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ディズニープラス】「Disney+」2026年8月の注目の配信作が発表！ - スクリーンオンライン</h3><div class='summary'>【ディズニープラス】「Disney+」2026年8月の注目の配信作が発表！ スクリーンオンライン</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE5HWDNMVndaN252Y3F5U2ktUHJqSklSRjVUZi1vaFpXX3l6NDdJRXVmeHVRUjhYOEI2VEJtUzk5V3lPcGFkdkFiVWdxSWo?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='43f0a23a9e73cdbaf3a5c9cdb52b8c7f' data-region='JP' data-score='3' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-09-25 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'43f0a23a9e73cdbaf3a5c9cdb52b8c7f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ディズニープラス】「Disney+」2026年10月の注目の配信作が発表！ - スクリーンオンライン</h3><div class='summary'>【ディズニープラス】「Disney+」2026年10月の注目の配信作が発表！ スクリーンオンライン</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE44NkJFQjB2YTNyZi1FSzh1eVJUMF81OGpkYXczYW15a3J3cnhwRkw0bVZyWmlXTEdpb1NjVEFOcDRtVW45R3A1RnAxSDg?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='a35e4c33f1031428953be6b799596c8a' data-region='JP' data-score='3' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-13 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'a35e4c33f1031428953be6b799596c8a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ディズニープラス】「Disney+」2026年11月の注目の配信作が発表！ - スクリーンオンライン</h3><div class='summary'>【ディズニープラス】「Disney+」2026年11月の注目の配信作が発表！ スクリーンオンライン</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE5FSVdOdHdDTExBdlVta1ItYTE1YXF0SnVFb3N6RUQtak9aakM3U2ZzS2VydHZ5dG9zblVuUVllcG80QURBVTFTb3FFdEM?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='bd42bdf67e85f4c4c4bbe27af13c6a33' data-region='JP' data-score='3' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-11-20 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'bd42bdf67e85f4c4c4bbe27af13c6a33')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ネトフリ】「Netflix」2026年12月の配信ラインナップが公開！ - スクリーンオンライン</h3><div class='summary'>【ネトフリ】「Netflix」2026年12月の配信ラインナップが公開！ スクリーンオンライン</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE4zMHI2YTY3NGZkcWNpd0p4ODAtY3J3NzJ2MlhBVnZ1NzlfZWNKTEVSd1lKeXJMZWhVMUVGWmZEbGJBQVNyZm90Q2RKVzM?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='c5e7ab435f8a904bf8da592b4c58f0c0' data-region='JP' data-score='3' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-26 22:44</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'c5e7ab435f8a904bf8da592b4c58f0c0')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ディズニープラス】「Disney+」2026年12月の注目の配信作が発表！ - スクリーンオンライン</h3><div class='summary'>【ディズニープラス】「Disney+」2026年12月の注目の配信作が発表！ スクリーンオンライン</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE1WTkZ4aU03R2Rsc0RjTkVTN01ncGpNWmREMjAzOWlabl9Ia3ZlUFJkdjlDWnNKekRhZHhfNVA3S253bEcyek1MX3g3VXI?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='7979eeeb651c96871b278acf426894ce' data-region='JP' data-score='3' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 14:46</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'7979eeeb651c96871b278acf426894ce')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Netflix「THE ONE PIECE」’27年2月4日配信決定。本予告＆第2弾キーアート公開 - AV Watch</h3><div class='summary'>Netflix「THE ONE PIECE」’27年2月4日配信決定。本予告＆第2弾キーアート公開 AV Watch</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiY0FVX3lxTFA2SlRYeVBWX1VoSlUySGpSdUdCZ2RBSmlCYWh3S2dJX1N3b19IOWZidUsyU240cVZhUWlkclI3bFhoc25kVVFOZ2FQdWs5UHhRMExhMEw3NVk1ODFDZTFHeUxSYw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='ab7be562d4c19f3f17e36eec7f686e06' data-region='JP' data-score='3' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 17:19</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'ab7be562d4c19f3f17e36eec7f686e06')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Netflix（ネットフリックス）2026年12月のおすすめ配信作品｜映画やドラマ・話題のシリーズ作品など - DAZN</h3><div class='summary'>Netflix（ネットフリックス）2026年12月のおすすめ配信作品｜映画やドラマ・話題のシリーズ作品など DAZN</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMitgFBVV95cUxORUh2MENQMWJoY1RNeVN0WWpjV0JRTGg0T3VtMXpuVmtPbTlLM1ItZnFRQzhfOUNXNDhOTVZrbHliWE9pdGhQSnZtQllBZS1WdXBlc3RvQjh6NVJGdHRTX2Q2T05XaXpta1VOMXBqRnBRVWs4Y0FmcUVGTlRZWGRGUlFEcnF1N2EzM2l3LUp2ZmMtbDJDS05xeXFNR21EeUVRVzNINWZVd3hpTDFNTE9QNnJqYjZzUQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='578ed7bc059e6d90cffed5bc68cefe2f' data-region='JP' data-score='3' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 17:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'578ed7bc059e6d90cffed5bc68cefe2f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Netflix、永野芽郁主演「僕の狂ったフェミ彼女」今日配信。新キャストに齋藤飛鳥 - AV Watch</h3><div class='summary'>Netflix、永野芽郁主演「僕の狂ったフェミ彼女」今日配信。新キャストに齋藤飛鳥 AV Watch</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiY0FVX3lxTE1xUTFVMEdsVUJZYUU2VzlVNjhTc3RIbUxsOWQ0dDY1NjFocEdQZW1VdTNlcDJabzktS0xxZ1lobUtiQTViOWZGY2pLb2R0UUZ6X1k4ZEVwZGYyU0VIQXRXU21yRQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='ea1c26b57ddcc1ff2d6c5ebbee81087a' data-region='JP' data-score='3' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-05 03:20</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'ea1c26b57ddcc1ff2d6c5ebbee81087a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【きょうから】キム・ウビン、高校野球部の監督に 韓国ドラマ『ギフト』、Netflixで配信スタート - オリコンニュース</h3><div class='summary'>【きょうから】キム・ウビン、高校野球部の監督に 韓国ドラマ『ギフト』、Netflixで配信スタート オリコンニュース</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiVkFVX3lxTE5LTnhsTmRyamtidmpsRkRHTzFXM1dkR3RBYzZ4WHNieDFKQkZMaHExdFNBT0c0dm5ZbXhMcTlncEk1S1NPMHprY21iVnNacW5DTUhsUERR?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='33e3161cb0f916492caed664c646c6d9' data-region='JP' data-score='3' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-05 04:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'33e3161cb0f916492caed664c646c6d9')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>キム・ウビン主演韓国ドラマ『ギフト』作品情報｜配信情報・キャスト・あらすじ - オリコンニュース</h3><div class='summary'>キム・ウビン主演韓国ドラマ『ギフト』作品情報｜配信情報・キャスト・あらすじ オリコンニュース</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE9WY3lqRnp5QmdMRlNUcFZJRG9MRnNMTll6djdBd3ZhWTJ6ekdHSGNId1VLamlNNVloZ21kem1Vc3Vscm1pVkM0WHBuLVY?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='3e578c3f5bbcc91846cc16ffe15a6946' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-03-16 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'3e578c3f5bbcc91846cc16ffe15a6946')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>2026年配信予定のおすすめ韓国ドラマ｜【公式】Disney+（ディズニープラス）ナビ - Disney Plus</h3><div class='summary'>2026年配信予定のおすすめ韓国ドラマ｜【公式】Disney+（ディズニープラス）ナビ Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMigwFBVV95cUxNNXFiZzVVVmNfTWFVa0xpMC1Kb0RBQjZ4bUpnY19RejBZTVFvMjFkQ1FoRDZwcHBidFRxSVR3WkdKUmxVZld3dGRoZ1hwSVVPeGdvUXBGSV94SG5OcTJZWG1PckNTR0JuZ29vVWVYUTg4RVBsSG5zbzVkdVNoUm9FRTRaYw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='94d20a5cd6ed3c32d9b3617e1342eb75' data-region='JP' data-score='2' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-07-31 10:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'94d20a5cd6ed3c32d9b3617e1342eb75')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>AmazonのPrime Video（プライム・ビデオ）2026年8月に楽しめる新着配信コンテンツ - About Amazon Japan</h3><div class='summary'>AmazonのPrime Video（プライム・ビデオ）2026年8月に楽しめる新着配信コンテンツ About Amazon Japan</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMikgFBVV95cUxOOU9SX2FNdjVWNnRCN1M4dWVsdXRUMWJ5VUJyM2F2VUxGMFVtTDNXYVF0dDBmbzNFejFHYVRnWTB3RTVaOWJZTk5mTmFUelVodnViZmFXQVFqOVYzZWRkSmVMT2ItUlhwZ1F4UWU3eHlFcHJkazYtUFd0MV91ZTl0enJnTk93R2hOcjdzQ1R3ZFlWdw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='a37f938d206e127b8d65dffd2ea23072' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-09-09 20:01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'a37f938d206e127b8d65dffd2ea23072')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『Documentary of Endless SHOCK -最終公演の舞台裏-』ディズニープラスで独占配信 ｜Disney+ (ディズニープラス) - Disney Plus</h3><div class='summary'>『Documentary of Endless SHOCK -最終公演の舞台裏-』ディズニープラスで独占配信 ｜Disney+ (ディズニープラス) Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiZEFVX3lxTE9iOWE2SnZ3bTA0TnlqeXVJV0taZ0RaMVRleG9wXzFTZ0g1VWkzSzAtQjJUdDB0OHVvaE1hNzJqZm0xTFhyN3FNN2dEU29GR04zbjBvOGFjZmRxZEZBaS1FWmpFYmo?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='05fc3315d3302fbfe863ab645d60296d' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-09-17 01:44</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'05fc3315d3302fbfe863ab645d60296d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>メリーベリーラブを配信で見る | Disney+(ディズニープラス) - Disney Plus</h3><div class='summary'>メリーベリーラブを配信で見る | Disney+(ディズニープラス) Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiiwFBVV95cUxNdklMXzl3WXFBSGk3TkhkTW5VdTJ5Q0NnSmZDYUxLanJwOUFQY0hFLVRfY3JiaVh4VGloUExXODBEXy13d09aLThXS3l4TXU0VnFzTjgzVHltcHQyVmN1WS03Sk1NeDd5ZE04ZTJlM3Zxdk5FQUkxdkxVNmhUc05neTRHem9MenNVem53?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='a9b83f2bc428246677039ca62d11738b' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-09-25 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'a9b83f2bc428246677039ca62d11738b')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>2026年9月のおすすめ動画ラインナップ｜【公式】Disney+（ディズニープラス）ナビ - Disney Plus</h3><div class='summary'>2026年9月のおすすめ動画ラインナップ｜【公式】Disney+（ディズニープラス）ナビ Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiiwFBVV95cUxOaV9naS1sRFo5cWYxQTJyUWNQUldtRHJTTWJTMGl0MUhFOUxGZnN5LWRYdU9vaURvLUd3T1JONDZOeW1BbUZ4aGx6dDY3NHVrSEw2eHBmME03ekw5bUt2RUVfMUpDMkhVVE5LOURPQU00WG14dUwtai16dEwxekVLWjc4TUVFdFBDNDhJ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='1afa1d8d1b9875ad44c39cc72072ad90' data-region='JP' data-score='2' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-09-30 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'1afa1d8d1b9875ad44c39cc72072ad90')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>AmazonのPrime Video（プライム・ビデオ）2026年10月に楽しめる新着配信コンテンツ - About Amazon Japan</h3><div class='summary'>AmazonのPrime Video（プライム・ビデオ）2026年10月に楽しめる新着配信コンテンツ About Amazon Japan</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMikwFBVV95cUxQeFJsM3h2Um92Y1loX19rb3BKS3RlaGJSdWxxX0pxLUNNb25ISDVoanpVNUFlUDVlSWp6QXRlR3F0SXZ5NkRnOFNlQUxibGpNX2RmM3N2Y1Y3TVRxdlMxdE16cE9LWVNjYkNhblFYWDNWbnBmUUVJZTQwZXVGNThKYU53cE54Y2dqNURTWUV2YW9yaUU?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='5b00392323255e790a1ed374762a551c' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-09-30 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'5b00392323255e790a1ed374762a551c')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>ディズニープラスで観られる作品ラインナップとおすすめの楽しみ方を紹介 - Disney Plus</h3><div class='summary'>ディズニープラスで観られる作品ラインナップとおすすめの楽しみ方を紹介 Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMif0FVX3lxTE9jVDh0d1kxOWNWZGExQ1A1dTB3NzB2UUdzbzhRUTh0WHJJeTYyUlhqS0NkZFdVM29EM0o1M083YmpXZmZUR3FKQXZRaDhpZ3EyTUxocTZqX3ZtdG5fT3hVTENVWnF3a083VXhNQnpuNnpCYjQ4X0xXTDVtSVJrV2s?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='2dc8404796596f40af6ac4fe3d1da4f3' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-10-28 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'2dc8404796596f40af6ac4fe3d1da4f3')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>2026年10月のおすすめ動画ラインナップ｜【公式】Disney+（ディズニープラス）ナビ - Disney Plus</h3><div class='summary'>2026年10月のおすすめ動画ラインナップ｜【公式】Disney+（ディズニープラス）ナビ Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWlJjUUhSMGR0QXN0QUpMZEF6NmlkWno5VlJnUWVVbmNMcm5FT09uRVYwcE91MkpNeHRSQk0waVlGV2ppeE1kSlVqbUdYLThOMWhiNTlBN0pLUWdrTVR5RU0zRDlyS0wxOWdPWnl1dE1CYlV3ZWlmQkJQRGQzVElsZnY1bmlaTVVS?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='68b5743cc6a450c78cf3831314a03785' data-region='JP' data-score='2' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-10-30 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'68b5743cc6a450c78cf3831314a03785')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>AmazonのPrime Video（プライム・ビデオ）2026年11月に楽しめる新着配信コンテンツ - About Amazon Japan</h3><div class='summary'>AmazonのPrime Video（プライム・ビデオ）2026年11月に楽しめる新着配信コンテンツ About Amazon Japan</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMilAFBVV95cUxNSl9JYzJCN3d2S2l4LXlvcjFyYnJISWNBVG4wbVhuNTN2YWhjYjYyek5mYzlSdEhmUEVrZC1yNDl0QnVIREcxYmY4OEE1T25rak9hVGFqMGx6UE9ZSHdpN0VvTFRBbXhpVWNoa09fZVJIS19kblFlbTlTYzQ3UnlRVTRjcnZ1REZ3d3BBdXFHZlpKbGtm?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='61ff1c254637c0924bea7a4607df2dc2' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-16 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'61ff1c254637c0924bea7a4607df2dc2')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『再婚承認を要求します』のあらすじ・キャストを紹介。愛と裏切りの壮大なロマンス超大作 - Disney Plus</h3><div class='summary'>『再婚承認を要求します』のあらすじ・キャストを紹介。愛と裏切りの壮大なロマンス超大作 Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMie0FVX3lxTE1INF9KWnc4TnRzbUhNSTJ4M3h5dVg0RVFKZ1BoV19oNUlpd1lWVE83by1BMjctUm9SRFY1Z1Y4eHhIRlYzN2pud0FPWGxvUU0xREhNRmJiMTVFUlhPYXZPZ2JYTHdjUEJieTdTMXcyY0lUOVNoSEtIVmtqTQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='3b3431e1b78da314017ac5ca16db5173' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-25 02:15</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'3b3431e1b78da314017ac5ca16db5173')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>THE ONE SHOTを配信で見る | Disney+(ディズニープラス) - Disney Plus</h3><div class='summary'>THE ONE SHOTを配信で見る | Disney+(ディズニープラス) Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdHM3ZV9ScEwwXzhtbEZWR1VJMmUtbENGdElIRXpGblU0Ujc2Qk1JRVNTaGZIUl9ManV6elhEZjFhU3FDUFJNaF9jdW5TcVZadzZkWGVEUzFodjNzQjhTdUpMczhTbE5LY3I2a0g4QzhfckdCQ19fY1o0TFo3dGx2c0VLc3VYZDlYUlRj?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='2ebb4a5fc51b060fc3cc50e4c21b2942' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-29 17:11</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'2ebb4a5fc51b060fc3cc50e4c21b2942')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>クリスマスの魔法：ディズニー・ワールドと運命の恋を配信で見る | Disney+(ディズニープラス) - Disney Plus</h3><div class='summary'>クリスマスの魔法：ディズニー・ワールドと運命の恋を配信で見る | Disney+(ディズニープラス) Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVkU3a3V2T0djRHhfNzNlbFNiQUYxQ3dHdXQ5MGRLdF85T21CZGQ1X2RDVk9CT3FaSjZNT2U5bWMxdVJlZ01XY3YtbF8wd0dUWTk1MDdwQ2lFTGsxTTRmcnRuOTQ3ZkNlN2oweVh2QUFiTktWdFp5YUNYX0h3SVVxUDhuYTZtM3R2WWI4?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='49fef26a1bc66916d35b2d0e588c4cc7' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-30 13:18</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'49fef26a1bc66916d35b2d0e588c4cc7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ディズニープラス】2026年12月配信作品：『マーダーズ・イン・ビルディング』や『ツイステ』新章など（オリコン） - Yahoo!ニュース</h3><div class='summary'>【ディズニープラス】2026年12月配信作品：『マーダーズ・イン・ビルディング』や『ツイステ』新章など（オリコン） Yahoo!ニュース</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMif0FVX3lxTE9YNnRVNEdpb3dyb19mQUVfeUxtcFE1d2hmVkpBTVhJSTFvQU5Ha0d0Vkc4bUUyUDZmQXk5RkxFWE1TZFFsWEVBSUF4Z0ZkYkNzRHVocG1GNloyR0x5SXZGTEpSVEF2eFdKbExWYnFKSkZPUWZHakhDaWFkUEppd2s?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='5bb08fdd1892a2774d7e2ff49c4e5f0f' data-region='JP' data-score='2' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-02 16:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'5bb08fdd1892a2774d7e2ff49c4e5f0f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>チョコプラやジャルジャルら吉本7組のコントをNetflix配信。12月7日から独占 - AV Watch</h3><div class='summary'>チョコプラやジャルジャルら吉本7組のコントをNetflix配信。12月7日から独占 AV Watch</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiY0FVX3lxTE8wNzJtVEhaMzJ4NTZxRDU4d1I2WUJDalN0ZXhvT1VMQ3V0ZGZ5dENFM0JKZXI5dU9sc3BFWkhzeTd4LTdDSXVDUTR5OVY5Vm9XQVB3SkppXzNsNFNMOGR1RFJqdw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='34395c4a8331e54c3da948fefa41ddcc' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-12-02 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'34395c4a8331e54c3da948fefa41ddcc')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>今月のおすすめ動画ラインナップ｜Disney+（ディズニープラス）ナビ 公式サイト - Disney Plus</h3><div class='summary'>今月のおすすめ動画ラインナップ｜Disney+（ディズニープラス）ナビ 公式サイト Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMid0FVX3lxTFA3UXpCbk5BQS1rRzNWcWxBMEVZMTM5dUh0SEZlYnVQMjFoUjNTS0hLcmFqc3cwTHhjU0JUR2lBcHB3YUk4d2JxM2JuejRJOV9hNE5IRlVtY1Y2YWUwMUpnQjRxdVZlUzNCRjNzeG0wNWl1N015bUNJ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='86a9ea25bc6f6ea639495113fe4234f5' data-region='JP' data-score='2' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-12-02 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'86a9ea25bc6f6ea639495113fe4234f5')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Disney+：2026年12月に見るべき作品は？ - Sortir à Paris</h3><div class='summary'>Disney+：2026年12月に見るべき作品は？ Sortir à Paris</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiwwFBVV95cUxQWDdzMHdXbTBvTW9rUjF2NGVGT3VBdlJTdGNBREtHQ1pFSGJYTEI5UzVxdEZRZGdCRnBKQVBRRUJ0VlNrN05lLWpmQzNXSDRLR25RbW03ak94dUlDR3V4TnZENmRpOTFoUG1hcHR6YWZYU1pOakw3V3JWbFJkRTFuYmZVYjJQWFdXYUFQbjRTZV9pODVnNW1vM1dTdlg4Q2lHX0piQTRfb2d2UXBVQ3d1RWVZTmRmcWFyc3VWblFYUjY1V1E?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='cc73944eabd8fa357459e21eac81ec2f' data-region='JP' data-score='2' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-02 19:07</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'cc73944eabd8fa357459e21eac81ec2f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【Netflix】ハニートラップはいつから配信？全何話で最終回はいつ？ - Goal.com</h3><div class='summary'>【Netflix】ハニートラップはいつから配信？全何話で最終回はいつ？ Goal.com</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMi0AFBVV95cUxPWXFkeXZUTk5YWFRDMGI4OGxUY1ZQYURJV2xTRVRHd0lmYVY2QmE3cXdkeWNteG5WNDkwQ2JzRDFCRkRKVXU1NzlGaks1SF8wemhMRnRTVkEtSkFDNXBDZ2MwcWstVVdCS2FyUzBCOVNxUlJOM2N1dUhmUE5xbTNUWGdyUTYyUmpjc25MbzFKXy1iMnpYWkRYYUowaW5JN3M3Q1kxUmw4QzdSUUltOTRITEc5OWtOWEdycVRCdzVhb1pxU0JGZFl2UXowX3JqZE9w?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='e23882c5172c458b73e6259f8cea6435' data-region='JP' data-score='2' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'e23882c5172c458b73e6259f8cea6435')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【2026年最新】絶対にハマる！Netflixでおすすめの人気韓国ドラマ77選 - BAILA（バイラ）</h3><div class='summary'>【2026年最新】絶対にハマる！Netflixでおすすめの人気韓国ドラマ77選 BAILA（バイラ）</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiY0FVX3lxTE9ndTVJNHdTa1EyVVFMY1BhcWVOdlJsVjR5c19tYWJLMEZNdVlTUU05MExqbWdqazhVcmpJWTNoXzE3UU9JeU10Nk1wcU1xV3ozLVZ4ckRLSXEwQS1TeEx5WUl3UQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='b5413499727a874d74e09cc0cd7aff2f' data-region='JP' data-score='2' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 22:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'b5413499727a874d74e09cc0cd7aff2f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Netflix『ハニートラップ』メンバー一覧・プロフィール・配信情報まとめ - オリコンニュース</h3><div class='summary'>Netflix『ハニートラップ』メンバー一覧・プロフィール・配信情報まとめ オリコンニュース</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★2</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiT0FVX3lxTE04SkpEc092ZVRmdkZDaWtOUVZUZk1naDk4TTZrUWc0MHVUbDd5SE1aTGh5a0xTRWF5NmtFMFZicGwtN2VwVWUydDlwajZDN2c?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article></div>
+</section>
+</div><footer>Watch Hub + — Generated at 2026-12-05 14:59</footer>
+<script>
+function setPageLang(lang) {
+  localStorage.setItem('page_lang_pref', lang);
+  document.querySelectorAll('.page-lang-btn').forEach(function(btn){ btn.classList.remove('active'); });
+  var enBtn = document.getElementById('btnPageEN');
+  var jaBtn = document.getElementById('btnPageJA');
+  document.querySelectorAll('.item-card').forEach(function(card){
+    var enPane = card.querySelector('.lang-en');
+    var jaPane = card.querySelector('.lang-ja');
+    if(!enPane || !jaPane) return;
+    if(lang === 'ja') {
+      enPane.classList.add('hidden');
+      jaPane.classList.remove('hidden');
+      if(jaBtn) jaBtn.classList.add('active');
+      if(enBtn) enBtn.classList.remove('active');
+    } else {
+      enPane.classList.remove('hidden');
+      jaPane.classList.add('hidden');
+      if(enBtn) enBtn.classList.add('active');
+      if(jaBtn) jaBtn.classList.remove('active');
+    }
+  });
+}
+function switchCardLang(btn, lang) {
+  var card = btn.closest('.item-card');
+  if (!card) return;
+  card.querySelectorAll('.card-lang-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var enPane = card.querySelector('.lang-en');
+  var jaPane = card.querySelector('.lang-ja');
+  if (lang === 'ja') { if(enPane) enPane.classList.add('hidden'); if(jaPane) jaPane.classList.remove('hidden'); }
+  else { if(enPane) enPane.classList.remove('hidden'); if(jaPane) jaPane.classList.add('hidden'); }
+}
+function markRead(btn, id) {
+  localStorage.setItem('watch_hub_plus_read_' + id, '1');
+  var card = btn.closest('.item-card');
+  if (card) card.classList.add('is-read');
+}
+(function(){
+  document.querySelectorAll('.item-card').forEach(function(card){
+    var id = card.dataset.cardid;
+    if(localStorage.getItem('watch_hub_plus_read_' + id) === '1') card.classList.add('is-read');
+  });
+  var current = localStorage.getItem('page_lang_pref') || 'en';
+  setPageLang(current);
+})();
+
+(function(){
+  var fRegion = 'JP';
+  var fScore = 'all';
+  var fPlatform = 'all';
+  var search = '';
+  function applyFilters(){
+    document.querySelectorAll('.item-card').forEach(function(card){
+      var show = true;
+      if(fRegion !== 'all' && (card.dataset.region || '') !== fRegion) show = false;
+      if(fScore !== 'all' && parseInt(card.dataset.score || '1', 10) < parseInt(fScore, 10)) show = false;
+      if(fPlatform !== 'all' && (card.dataset.platform || '') !== fPlatform) show = false;
+      if(search && !(card.textContent || '').toLowerCase().includes(search.toLowerCase())) show = false;
+      card.style.display = show ? '' : 'none';
+    });
+    document.querySelectorAll('.mini-item[data-region]').forEach(function(item){
+      var show = true;
+      if(fRegion !== 'all' && (item.dataset.region || '') !== fRegion) show = false;
+      if(fPlatform !== 'all' && (item.dataset.platform || '') !== fPlatform) show = false;
+      item.style.display = show ? '' : 'none';
+    });
+  }
+  document.querySelectorAll('.flt-region').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-region').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fRegion = btn.dataset.region;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.flt-score').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-score').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fScore = btn.dataset.score;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.flt-platform').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-platform').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fPlatform = btn.dataset.platform;
+      applyFilters();
+    });
+  });
+  var sb = document.getElementById('searchBox');
+  if(sb){ sb.addEventListener('input', function(){ search = this.value; applyFilters(); }); }
+  applyFilters();
+})();
+
+</script>
+</body></html>

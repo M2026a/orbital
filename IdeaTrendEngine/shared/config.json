@@ -1,0 +1,14 @@
+{
+  "app_name": "IdeaTrendEngine",
+  "subtitle": "アイデア探索",
+  "history_days": 14,
+
+  "im": {
+    "app_name": "改善ネタエンジン",
+    "db_name": "idea_im_suite.db"
+  },
+  "it": {
+    "app_name": "ITトレンド構造ダッシュボード",
+    "db_name": "idea_it_suite.db"
+  }
+}

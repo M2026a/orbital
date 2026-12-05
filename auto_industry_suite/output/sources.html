@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Auto Industry Suite - sources.html</title>
+<style>
+:root{
+  --bg:#0d1016;--panel:#151a23;--panel2:#1b2230;--line:#2a3446;
+  --text:#ebf0f8;--muted:#9ba9bc;--accent:#4ea1ff;--accent2:#1e2f49;
+  --ok:#1f6f53;--warn:#8a5a17;--bad:#7c3038;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',Meiryo,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:rgba(13,16,22,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1480px;margin:0 auto;padding:14px 20px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.title h1{margin:0;font-size:22px;font-weight:800}
+.title .sub{margin-top:4px;color:var(--muted);font-size:12px}
+.right-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.page-lang-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:9px 14px;font-size:13px;cursor:pointer;transition:all .15s}
+.page-lang-btn.active{background:var(--accent2);border-color:var(--accent);color:#eaf4ff}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nav a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid rgba(255,255,255,.10);color:var(--text);background:rgba(255,255,255,.03);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;transition:all .18s ease}
+.nav a:hover{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06)}
+.nav a.active{background:linear-gradient(135deg,#4ea1ff,#5a86ff);border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(78,161,255,.3)}
+.main{max-width:1480px;margin:18px auto;padding:0 20px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat .num{font-size:26px;font-weight:800;margin-bottom:4px}
+.stat .label{color:var(--muted);font-size:12px}
+.stat .icon{font-size:22px;margin-bottom:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.flt-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 13px;font-size:13px;cursor:pointer;transition:all .15s}
+.flt-btn:hover{border-color:var(--accent)}
+.flt-btn.active{background:var(--accent2);border-color:var(--accent);color:#eaf4ff}
+.search{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 12px;font-size:13px;min-width:220px}
+.search::placeholder{color:var(--muted)}
+.filter-label{color:var(--muted);font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.grid.list{grid-template-columns:1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .18s,opacity .18s}
+.card:hover{border-color:var(--accent)}
+.card.is-read{opacity:.45}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px;align-items:center}
+.card-lang-toggle{display:flex;gap:5px;flex-shrink:0;align-items:center}
+.card-lang-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.card-lang-btn.active{background:var(--accent2);border-color:var(--accent);color:#eaf4ff}
+.read-btn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;transition:all .15s}
+.read-btn:hover{border-color:#666}
+.card h3{margin:0;font-size:15px;line-height:1.5;font-weight:700}
+.summary{color:#ced7e6;font-size:13px;line-height:1.6}
+.lang-pane.hidden{display:none!important}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid transparent}
+.tag-official{background:#173126;border-color:#2f7254;color:#c6f1dc}
+.tag-score5,.tag-score4{background:#1e1a3a;border-color:#a78bfa;color:#e0d9ff}
+.tag-score3{background:#1e2f49;border-color:#4ea1ff;color:#cae2ff}
+.tag-score2{background:#2d2014;border-color:#8a6a31;color:#ffe0a2}
+.tag-score1{background:#1e1e1e;border-color:#444;color:#aaa}
+.tag-theme{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid transparent;font-weight:600}
+.tag-new{background:#1a2e1a;border-color:#2ecc71;color:#2ecc71;font-weight:800;animation:pulse 1.5s infinite}
+.tag-bullish{background:#1a2e1a;border-color:#2ecc71;color:#2ecc71}
+.tag-bearish{background:#2e1a1a;border-color:#e74c3c;color:#e74c3c}
+.tag-neutral{background:#1e1e2e;border-color:#636e72;color:#9ba9bc}
+.tag-usd-strong{background:#1a2040;border-color:#4ea1ff;color:#a8d4ff}
+.tag-usd-weak{background:#2e1a1a;border-color:#e74c3c;color:#ffb3b3}
+.tag-jpy-strong{background:#1a2e1a;border-color:#2ecc71;color:#a8ffcc}
+.tag-jpy-weak{background:#2e2a1a;border-color:#f39c12;color:#ffe0a2}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.lang-badge{font-size:11px;padding:2px 6px;border-radius:4px;background:#2a3446;color:var(--muted)}
+.lang-badge.ja{background:#173126;color:#c6f1dc}
+.lang-badge.en{background:#1e2f49;color:#cae2ff}
+.open-btn{display:inline-flex;justify-content:center;align-items:center;background:var(--accent2);border:1px solid var(--accent);color:#eaf4ff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;margin-top:4px;transition:all .15s}
+.open-btn:hover{background:#2a4a80}
+.theme-section{margin-bottom:28px}
+.theme-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.theme-header h2{margin:0;font-size:17px;font-weight:800}
+.theme-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid transparent}
+.cb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.cb-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.cb-card .cb-name{font-weight:800;font-size:15px;margin-bottom:8px}
+.cb-card .cb-count{font-size:22px;font-weight:800;color:var(--accent)}
+.cb-card .cb-recent{font-size:12px;color:var(--muted);margin-top:6px}
+footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:12px}
+@media(max-width:700px){
+  .wrap,.main,footer{padding-left:12px;padding-right:12px}
+  .grid{grid-template-columns:1fr}
+  .search{min-width:160px;width:100%}
+  .card-top{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+<div class='wrap'>
+  <div class='top'>
+    <div class='title'>
+      <h1>🚗 Auto Industry Suite <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 自動車業界ニュースを収集・分類し、市場動向を可視化</span></h1>
+      <div class='sub'>更新日時：2026-12-05 14:56</div>
+    </div>
+    <div class='right-controls'>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+    </div>
+  </div>
+  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="pickup.html" class="">⭐ 注目記事</a><a href="focus.html" class="">🔧 重要タグ</a><a href="themes.html" class="">🏷 テーマ別</a><a href="sources.html" class="active">🌐 注目ソース</a><a href="analysis.html" class="">📊 分析</a></nav>
+</div>
+</header>
+<div class='main'>
+  <div class='panel' style='margin-bottom:16px'>
+    <h2 style='margin:0 0 14px;font-size:16px'>🌐 注目ソースモニター</h2>
+    <div class='cb-grid'>
+<div class='cb-card'>
+  <div class='cb-name'>🇯🇵 Response</div>
+  <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>国内自動車ニュース総合</div>
+  <div class='cb-count'>10</div>
+  <div style='color:var(--muted);font-size:11px'>件の記事</div>
+  <div class='cb-recent'>最新: 2026-12-05 14:00</div>
+</div>
+<div class='cb-card'>
+  <div class='cb-name'>🇯🇵 Car Watch</div>
+  <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>国内の新車・市場・業界ニュース</div>
+  <div class='cb-count'>10</div>
+  <div style='color:var(--muted);font-size:11px'>件の記事</div>
+  <div class='cb-recent'>最新: </div>
+</div>
+<div class='cb-card'>
+  <div class='cb-name'>🏛 Toyota Global Newsroom</div>
+  <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>トヨタ公式ニュース</div>
+  <div class='cb-count'>10</div>
+  <div style='color:var(--muted);font-size:11px'>件の記事</div>
+  <div class='cb-recent'>最新: 2026-11-27 13:30</div>
+</div>
+<div class='cb-card'>
+  <div class='cb-name'>🏛 Honda Global Newsroom</div>
+  <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>ホンダ公式ニュース</div>
+  <div class='cb-count'>10</div>
+  <div style='color:var(--muted);font-size:11px'>件の記事</div>
+  <div class='cb-recent'>最新: </div>
+</div>
+<div class='cb-card'>
+  <div class='cb-name'>🏛 Nissan Newsroom</div>
+  <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>日産公式ニュース</div>
+  <div class='cb-count'>0</div>
+  <div style='color:var(--muted);font-size:11px'>件の記事</div>
+  <div class='cb-recent'>最新: 記事なし</div>
+</div>
+<div class='cb-card'>
+  <div class='cb-name'>🌐 Electrek</div>
+  <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>海外EV・電動化メディア</div>
+  <div class='cb-count'>10</div>
+  <div style='color:var(--muted);font-size:11px'>件の記事</div>
+  <div class='cb-recent'>最新: 2026-12-05 08:34</div>
+</div>
+<div class='cb-card'>
+  <div class='cb-name'>🌐 InsideEVs</div>
+  <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>海外EV専門メディア</div>
+  <div class='cb-count'>0</div>
+  <div style='color:var(--muted);font-size:11px'>件の記事</div>
+  <div class='cb-recent'>最新: 記事なし</div>
+</div>
+<div class='cb-card'>
+  <div class='cb-name'>📰 Reuters Automotive</div>
+  <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>海外自動車業界メディア</div>
+  <div class='cb-count'>0</div>
+  <div style='color:var(--muted);font-size:11px'>件の記事</div>
+  <div class='cb-recent'>最新: 記事なし</div>
+</div></div>
+  </div>
+  
+<div class='panel'>
+  <div class='filters'>
+    <span class='filter-label'>注目ソース:</span>
+    <button class='flt-btn flt-cb-bank active' data-bank='all'>🚗 全部</button>
+    <button class='flt-btn flt-cb-bank' data-bank='jp_media'>🇯🇵 国内メディア</button>
+    <button class='flt-btn flt-cb-bank' data-bank='official_oem'>🏛 公式OEM</button>
+    <button class='flt-btn flt-cb-bank' data-bank='ev_media'>⚡ 海外EV</button>
+    <button class='flt-btn flt-cb-bank' data-bank='industry_media'>📰 海外業界</button>
+  </div>
+  <div class='filters'>
+    <span class='filter-label'>地域:</span>
+    <button class='flt-btn flt-lang-cb active' data-lang='all'>🌍 全部</button>
+    <button class='flt-btn flt-lang-cb' data-lang='ja'>🇯🇵 国内</button>
+    <button class='flt-btn flt-lang-cb' data-lang='en'>🌐 海外</button>
+    <span class='filter-label'>重要タグ:</span>
+    <button class='flt-btn flt-fx-cb active' data-fx='all'>全部</button>
+    <button class='flt-btn flt-fx-cb' data-fx='ev_shift'>⚡ EV</button>
+    <button class='flt-btn flt-fx-cb' data-fx='supply_chain'>🏭 供給網</button>
+    <button class='flt-btn flt-fx-cb' data-fx='regulation'>⚖ 規制</button>
+    <button class='flt-btn flt-fx-cb' data-fx='earnings_market'>💹 業績・市場</button>
+    <button class='flt-btn flt-view-cb active' data-view='cards'>▦ カード</button>
+    <button class='flt-btn flt-view-cb' data-view='list'>≡ リスト</button>
+    <input id='searchBoxCB' class='search' placeholder='タイトル・本文を検索...'>
+  </div>
+</div>
+<script>
+(function(){
+  var fBank='all', fLang='all', fFx='all', fView='cards', search='';
+  function apply(){
+    var visible=0;
+    document.querySelectorAll('#cbGrid .item-card').forEach(function(card){
+      var show=true;
+      if(fBank!=='all' && (card.dataset.sourcegroup||'')!==fBank) show=false;
+      if(fLang!=='all' && (card.dataset.lang||'')!==fLang) show=false;
+      if(fFx!=='all' && (card.dataset.importance||'')!==fFx) show=false;
+      if(search && !(card.textContent||'').toLowerCase().includes(search.toLowerCase())) show=false;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    document.getElementById('cbGrid').classList.toggle('list', fView==='list');
+    var cnt=document.getElementById('cbCount');
+    if(cnt) cnt.textContent=visible;
+  }
+  document.querySelectorAll('.flt-cb-bank').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.flt-cb-bank').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active'); fBank=btn.dataset.bank; apply();
+    });
+  });
+  document.querySelectorAll('.flt-lang-cb').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.flt-lang-cb').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active'); fLang=btn.dataset.lang; apply();
+    });
+  });
+  document.querySelectorAll('.flt-fx-cb').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.flt-fx-cb').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active'); fFx=btn.dataset.fx; apply();
+    });
+  });
+  document.querySelectorAll('.flt-view-cb').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.flt-view-cb').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active'); fView=btn.dataset.view; apply();
+    });
+  });
+  var sb=document.getElementById('searchBoxCB');
+  if(sb) sb.addEventListener('input',function(){search=this.value; apply();});
+})();
+</script>
+  <div style='margin-bottom:12px;font-weight:700;font-size:15px'>注目ソース関連記事（<span id='cbCount'>50</span>件）</div>
+  <div class='grid' id='cbGrid'>
+<article class='card item-card'
+  data-cardid='item-4e3343d046a5'
+  data-themes='生産・供給網|販売・市場'
+  data-lang='en'
+  data-score='4'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='bullish'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-4e3343d046a5')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Production, Sales and Export Results for October 2026</h3><div class='summary'>Production, Sales and Export Results for October 2026</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Production, Sales and Export Results for October 2026</h3><div class='summary'>Production, Sales and Export Results for October 2026</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/c261127eng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-05fea4a152b0'
+  data-themes='新車・製品'
+  data-lang='en'
+  data-score='3'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-05fea4a152b0')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Honda Presents World Premiere of All-new Avancier SUV</h3><div class='summary'>Honda Presents World Premiere of All-new Avancier SUV</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Honda Presents World Premiere of All-new Avancier SUV</h3><div class='summary'>Honda Presents World Premiere of All-new Avancier SUV</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/4261120eng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-0d634665f13b'
+  data-themes='業績・財務'
+  data-lang='en'
+  data-score='3'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='bullish'
+  data-importance='earnings_market'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-0d634665f13b')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>The financial Results for the Fiscal Second Quarter ended September 30, 2026, and Forecasts for the Fiscal Year Ending March 31, 2027</h3><div class='summary'>The financial Results for the Fiscal Second Quarter ended September 30, 2026, and Forecasts for the Fiscal Year Ending March 31, 2027</div></div>
+<div class='lang-pane lang-ja hidden'><h3>The financial Results for the Fiscal Second Quarter ended September 30, 2026, and Forecasts for the Fiscal Year Ending March 31, 2027</h3><div class='summary'>The financial Results for the Fiscal Second Quarter ended September 30, 2026, and Forecasts for the Fiscal Year Ending March 31, 2027</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>💹 業績・財務</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/c261110aeng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-609f8ddba96f'
+  data-themes='EV・電動化|生産・供給網|提携・投資'
+  data-lang='en'
+  data-score='5'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='bullish'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-609f8ddba96f')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Honda Strengthens Commitment to Canadian Manufacturing with Investment to Expand Hybrid Production</h3><div class='summary'>Honda Strengthens Commitment to Canadian Manufacturing with Investment to Expand Hybrid Production</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Honda Strengthens Commitment to Canadian Manufacturing with Investment to Expand Hybrid Production</h3><div class='summary'>Honda Strengthens Commitment to Canadian Manufacturing with Investment to Expand Hybrid Production</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🤝 提携・投資</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/c261110ceng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-ab76bec45cf0'
+  data-themes='EV・電動化|生産・供給網|提携・投資'
+  data-lang='en'
+  data-score='5'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='bullish'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-ab76bec45cf0')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Honda to Boost U.S. Hybrid Production with New $3 Billion U.S. Auto Plant and Investments in Multiple Facilities</h3><div class='summary'>Honda to Boost U.S. Hybrid Production with New $3 Billion U.S. Auto Plant and Investments in Multiple Facilities</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Honda to Boost U.S. Hybrid Production with New $3 Billion U.S. Auto Plant and Investments in Multiple Facilities</h3><div class='summary'>Honda to Boost U.S. Hybrid Production with New $3 Billion U.S. Auto Plant and Investments in Multiple Facilities</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🤝 提携・投資</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/c261110beng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1ce4523de63f'
+  data-themes='生産・供給網|提携・投資'
+  data-lang='en'
+  data-score='5'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='bullish'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-1ce4523de63f')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Honda Celebrates 50 Years of Motorcycle Production in Brazil and Announces R$ 3.3 Billion Investment</h3><div class='summary'>Honda Celebrates 50 Years of Motorcycle Production in Brazil and Announces R$ 3.3 Billion Investment</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Honda Celebrates 50 Years of Motorcycle Production in Brazil and Announces R$ 3.3 Billion Investment</h3><div class='summary'>Honda Celebrates 50 Years of Motorcycle Production in Brazil and Announces R$ 3.3 Billion Investment</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🤝 提携・投資</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/2261106eng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-eba61c7c271f'
+  data-themes='EV・電動化'
+  data-lang='en'
+  data-score='3'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-eba61c7c271f')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>ï¼EICMA 2026ï¼ Honda Unveils Its First High-End Electric-Assist Mountain Bike, the Honda RN0 in World Premiere</h3><div class='summary'>ï¼EICMA 2026ï¼ Honda Unveils Its First High-End Electric-Assist Mountain Bike, the Honda RN0 in World Premiere</div></div>
+<div class='lang-pane lang-ja hidden'><h3>ï¼EICMA 2026ï¼ Honda Unveils Its First High-End Electric-Assist Mountain Bike, the Honda RN0 in World Premiere</h3><div class='summary'>ï¼EICMA 2026ï¼ Honda Unveils Its First High-End Electric-Assist Mountain Bike, the Honda RN0 in World Premiere</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/2261103eeng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-cf4d378db733'
+  data-themes='EV・電動化'
+  data-lang='en'
+  data-score='3'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-cf4d378db733')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>ï¼EICMA 2026ï¼ Honda Unveils Fully Redesigned CBR1000RR-R Fireblade Supersport Model in World Premiere</h3><div class='summary'>ï¼EICMA 2026ï¼ Honda Unveils Fully Redesigned CBR1000RR-R Fireblade Supersport Model in World Premiere</div></div>
+<div class='lang-pane lang-ja hidden'><h3>ï¼EICMA 2026ï¼ Honda Unveils Fully Redesigned CBR1000RR-R Fireblade Supersport Model in World Premiere</h3><div class='summary'>ï¼EICMA 2026ï¼ Honda Unveils Fully Redesigned CBR1000RR-R Fireblade Supersport Model in World Premiere</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/2261103deng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-2bfbc1dc0bc5'
+  data-themes='EV・電動化'
+  data-lang='en'
+  data-score='3'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-2bfbc1dc0bc5')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>ï¼EICMA 2026ï¼ Honda Presents World Premiere of CRF1150L Africa Twin Adventure Bike Series Models at EICMA 2026</h3><div class='summary'>ï¼EICMA 2026ï¼ Honda Presents World Premiere of CRF1150L Africa Twin Adventure Bike Series Models at EICMA 2026</div></div>
+<div class='lang-pane lang-ja hidden'><h3>ï¼EICMA 2026ï¼ Honda Presents World Premiere of CRF1150L Africa Twin Adventure Bike Series Models at EICMA 2026</h3><div class='summary'>ï¼EICMA 2026ï¼ Honda Presents World Premiere of CRF1150L Africa Twin Adventure Bike Series Models at EICMA 2026</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/2261103ceng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-fce71c536283'
+  data-themes='政策・規制'
+  data-lang='en'
+  data-score='3'
+  data-source='Honda Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='regulation'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Honda Global Newsroom</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-fce71c536283')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>ï¼EICMA 2026ï¼ Honda Introduces âHonda SENSING RIDEâ Advanced Safety and Rider-Assistive System for Motorcycles</h3><div class='summary'>ï¼EICMA 2026ï¼ Honda Introduces âHonda SENSING RIDEâ Advanced Safety and Rider-Assistive System for Motorcycles</div></div>
+<div class='lang-pane lang-ja hidden'><h3>ï¼EICMA 2026ï¼ Honda Introduces âHonda SENSING RIDEâ Advanced Safety and Rider-Assistive System for Motorcycles</h3><div class='summary'>ï¼EICMA 2026ï¼ Honda Introduces âHonda SENSING RIDEâ Advanced Safety and Rider-Assistive System for Motorcycles</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>⚖ 政策・規制</span><span class='tag tag-jpy-strong'>⚖ 政策・規制</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.honda/en/newsroom/news/2026/2261103beng.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-b2d3bc4b0cc0'
+  data-themes='EV・電動化|生産・供給網'
+  data-lang='en'
+  data-score='4'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='ev_shift'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 08:34</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-b2d3bc4b0cc0')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Samsung SDI ships its first US-made LFP batteries from its Stellantis plant</h3><div class='summary'>Samsung SDI has shipped its first battery energy storage systems (BESS) using lithium iron phosphate (LFP) cells made in Indiana. They’re coming out of the Kokomo factory that Samsung SDI and Stellantis originally planned to use to make EV batteries. more…</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Samsung SDI ships its first US-made LFP batteries from its Stellantis plant</h3><div class='summary'>Samsung SDI has shipped its first battery energy storage systems (BESS) using lithium iron phosphate (LFP) cells made in Indiana. They’re coming out of the Kokomo factory that Samsung SDI and Stellantis originally planned to use to make EV batteries. more…</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-usd-strong'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/samsung-sdi-ships-its-first-us-made-lfp-batteries-from-its-stellantis-plant/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-19285edf520c'
+  data-themes='EV・電動化'
+  data-lang='en'
+  data-score='2'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='ev_shift'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 07:34</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-19285edf520c')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Colorado’s largest solar farm is now online</h3><div class='summary'>Colorado’s largest solar farm is online. Xcel Energy announced on December 3 that Arroyo 2 Solar, a 335-megawatt (MW) project in Pueblo County, had started sending power to the grid. more…</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Colorado’s largest solar farm is now online</h3><div class='summary'>Colorado’s largest solar farm is online. Xcel Energy announced on December 3 that Arroyo 2 Solar, a 335-megawatt (MW) project in Pueblo County, had started sending power to the grid. more…</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-usd-strong'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/colorados-largest-solar-farm-is-now-online/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1ecab99ea555'
+  data-themes='EV・電動化|販売・市場|新車・製品'
+  data-lang='en'
+  data-score='4'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='ev_shift'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 06:58</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-1ecab99ea555')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Top 10 EV price drops since the tax credit ended: Hyundai IONIQ 5 leads with $7,350 in savings</h3><div class='summary'>The $7,500 US tax credit is gone, but some electric vehicles are thousands of dollars cheaper than they were a year ago. Hyundai’s IONIQ 5 leads the pack with a $7,350 drop, nearly matching the credit. Here are the 10 biggest EV price cuts. more…</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Top 10 EV price drops since the tax credit ended: Hyundai IONIQ 5 leads with $7,350 in savings</h3><div class='summary'>The $7,500 US tax credit is gone, but some electric vehicles are thousands of dollars cheaper than they were a year ago. Hyundai’s IONIQ 5 leads the pack with a $7,350 drop, nearly matching the credit. Here are the 10 biggest EV price cuts. more…</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-usd-strong'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/top-10-ev-price-drops-since-tax-credit-ended-hyundai-ioniq-5-leads-7350-in-savings/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-6d819ffdd7c0'
+  data-themes='EV・電動化|政策・規制|自動運転・SDV'
+  data-lang='en'
+  data-score='4'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='ev_shift'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 05:49</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-6d819ffdd7c0')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Podcast: Elon Musk makes Tesla lawyers nervous at shareholders’ meeting</h3><div class='summary'>In the Electrek Podcast , we discuss the most popular news in the world of sustainable transport and energy. In this week’s episode, we’ll discuss important new comments made by Elon Musk at Tesla’s shareholder meeting, Ford’s ADAS plans for Fathom, the second end to the Chevy Bolt EV, and more. mor</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Podcast: Elon Musk makes Tesla lawyers nervous at shareholders’ meeting</h3><div class='summary'>In the Electrek Podcast , we discuss the most popular news in the world of sustainable transport and energy. In this week’s episode, we’ll discuss important new comments made by Elon Musk at Tesla’s shareholder meeting, Ford’s ADAS plans for Fathom, the second end to the Chevy Bolt EV, and more. mor</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>⚖ 政策・規制</span><span class='tag tag-theme' style='background:#9b59b622;border-color:#9b59b6;color:#9b59b6'>🧠 自動運転・SDV</span><span class='tag tag-usd-strong'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/podcast-elon-musk-makes-tesla-lawyers-nervous-at-shareholders-meeting/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-bf87c8e9a9e2'
+  data-themes='EV・電動化|新車・製品'
+  data-lang='en'
+  data-score='4'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='ev_shift'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 04:00</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-bf87c8e9a9e2')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>MOD Christmas e-bike Sale drops Easy 3 cruiser to $2,159 low, EcoFlow PowerPulse EV charger new $549 low in flash sale, more</h3><div class='summary'>Closing out this week’s Green Deals is MOD Bike’s newly launch Christmas e-bike Sale with increased savings, like the Easy 3 Cruiser e-bike at its $2,159 low , and others from $1,799. We also spotted EcoFlow’s final Cyber Week flash sale lineup, which includes a rare discount on the PowerPulse 40A L</div></div>
+<div class='lang-pane lang-ja hidden'><h3>MOD Christmas e-bike Sale drops Easy 3 cruiser to $2,159 low, EcoFlow PowerPulse EV charger new $549 low in flash sale, more</h3><div class='summary'>Closing out this week’s Green Deals is MOD Bike’s newly launch Christmas e-bike Sale with increased savings, like the Easy 3 Cruiser e-bike at its $2,159 low , and others from $1,799. We also spotted EcoFlow’s final Cyber Week flash sale lineup, which includes a rare discount on the PowerPulse 40A L</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-usd-strong'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/mod-christmas-e-bike-sale-easy-3-cruiser-ecoflow-flash-sale-more/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-853dd078f5ed'
+  data-themes='EV・電動化'
+  data-lang='en'
+  data-score='4'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='ev_shift'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 03:28</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-853dd078f5ed')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>5 long-range EVs, one charge — Which goes the farthest? [Video]</h3><div class='summary'>The BMW i3 , Tesla Model 3, Mercedes-Benz C-Class, Volkswagen ID.7, or BYD Seal. Which EV can drive the farthest on a single charge? more…</div></div>
+<div class='lang-pane lang-ja hidden'><h3>5 long-range EVs, one charge — Which goes the farthest? [Video]</h3><div class='summary'>The BMW i3 , Tesla Model 3, Mercedes-Benz C-Class, Volkswagen ID.7, or BYD Seal. Which EV can drive the farthest on a single charge? more…</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-usd-strong'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/5-long-range-evs-one-charge-which-goes-farthest-video/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-7f850f9f1568'
+  data-themes='政策・規制|自動運転・SDV|新車・製品'
+  data-lang='en'
+  data-score='3'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='bearish'
+  data-importance='regulation'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 02:01</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-7f850f9f1568')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Elon Musk admits millions of Tesla HW3 cars shipped with a defective chip</h3><div class='summary'>Elon Musk admitted at Tesla’s annual shareholder meeting that the self-driving computer in roughly 4 million Tesla vehicles, Hardware 3 (HW3), has a hardware bug. He said a flaw in third-party IP on the chip cuts its effective memory bandwidth to about an eighth of AI4’s, when it was designed to be </div></div>
+<div class='lang-pane lang-ja hidden'><h3>Elon Musk admits millions of Tesla HW3 cars shipped with a defective chip</h3><div class='summary'>Elon Musk admitted at Tesla’s annual shareholder meeting that the self-driving computer in roughly 4 million Tesla vehicles, Hardware 3 (HW3), has a hardware bug. He said a flaw in third-party IP on the chip cuts its effective memory bandwidth to about an eighth of AI4’s, when it was designed to be</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>⚖ 政策・規制</span><span class='tag tag-theme' style='background:#9b59b622;border-color:#9b59b6;color:#9b59b6'>🧠 自動運転・SDV</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-jpy-strong'>⚖ 政策・規制</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/musk-admits-tesla-hw3-chip-defect-millions/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-5ea91970556d'
+  data-themes='EV・電動化'
+  data-lang='en'
+  data-score='4'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='ev_shift'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 01:36</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-5ea91970556d')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Ryvid is teasing a mysterious new low-cost electric motorcycle called the Remix</h3><div class='summary'>Electric motorcycle maker Ryvid appears to be getting ready to reveal its next model, and while the company isn’t saying much yet, the clues surrounding the mysterious new Ryvid Remix are starting to pile up. more…</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Ryvid is teasing a mysterious new low-cost electric motorcycle called the Remix</h3><div class='summary'>Electric motorcycle maker Ryvid appears to be getting ready to reveal its next model, and while the company isn’t saying much yet, the clues surrounding the mysterious new Ryvid Remix are starting to pile up. more…</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-usd-strong'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/ryvid-is-teasing-a-mysterious-new-low-cost-electric-motorcycle-called-the-remix/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-d113d13a6fd1'
+  data-themes='生産・供給網|政策・規制|販売・市場'
+  data-lang='en'
+  data-score='5'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='bullish'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 00:31</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-d113d13a6fd1')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>This luxury brand could be making a sudden US exit</h3><div class='summary'>Tariffs and slowing sales could push Audi out of the US market entirely. The luxury brand’s future in the US may hinge on a new $4 billion plant in Georgia. more…</div></div>
+<div class='lang-pane lang-ja hidden'><h3>This luxury brand could be making a sudden US exit</h3><div class='summary'>Tariffs and slowing sales could push Audi out of the US market entirely. The luxury brand’s future in the US may hinge on a new $4 billion plant in Georgia. more…</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>⚖ 政策・規制</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/luxury-brand-sudden-us-exit/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-2382fb85da75'
+  data-themes='政策・規制'
+  data-lang='en'
+  data-score='5'
+  data-source='Electrek'
+  data-sourcegroup='ev_media'
+  data-region='global'
+  data-sentiment='bearish'
+  data-importance='regulation'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Electrek</span><span>2026-12-05 00:13</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-2382fb85da75')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Zero recalls its cheapest new electric motorcycles over unexpected power surge</h3><div class='summary'>Zero Motorcycles has issued a recall for its new XB and XE electric off-road motorcycles over a cruise control issue that can cause the bikes to unexpectedly increase power, creating a potential crash risk. more…</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Zero recalls its cheapest new electric motorcycles over unexpected power surge</h3><div class='summary'>Zero Motorcycles has issued a recall for its new XB and XE electric off-road motorcycles over a cruise control issue that can cause the bikes to unexpectedly increase power, creating a potential crash risk. more…</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>⚖ 政策・規制</span><span class='tag tag-jpy-strong'>⚖ 政策・規制</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://electrek.co/2026/12/04/zero-recalls-its-cheapest-new-electric-motorcycles-over-unexpected-power-surge/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-80cc6ec26e88'
+  data-themes='生産・供給網|販売・市場'
+  data-lang='en'
+  data-score='4'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='bullish'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-11-27 13:30</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-80cc6ec26e88')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Sales, Production, and Export Results for October 2026</h3><div class='summary'>Toyota Motor Corporation announces its sales, production, and export results for October 2026, including those for subsidiaries Daihatsu Motor Co., Ltd.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Sales, Production, and Export Results for October 2026</h3><div class='summary'>Toyota Motor Corporation announces its sales, production, and export results for October 2026, including those for subsidiaries Daihatsu Motor Co., Ltd.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://global.toyota/en/company/profile/production-sales-figures/202610.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-be87ccd4624b'
+  data-themes='販売・市場|新車・製品'
+  data-lang='en'
+  data-score='4'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-11-25 13:30</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-be87ccd4624b')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Launch of the New Camry in Japan</h3><div class='summary'>TOYOTA will launch the new Camry on the Japanese market on 23 December.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Launch of the New Camry in Japan</h3><div class='summary'>TOYOTA will launch the new Camry on the Japanese market on 23 December.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://global.toyota/en/newsroom/toyota/44987481.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-d5b525a2b341'
+  data-themes='EV・電動化'
+  data-lang='en'
+  data-score='5'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='ev_shift'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-11-20 17:00</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-d5b525a2b341')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Kevin Estre completes TOYOTA RACING&#x27;s 2027 driver line-up</h3><div class='summary'>TOYOTA RACING has finalised its race driver line-up for the 2027 FIA World Endurance Championship (WEC) season with the addition of Kevin Estre.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Kevin Estre completes TOYOTA RACING&#x27;s 2027 driver line-up</h3><div class='summary'>TOYOTA RACING has finalised its race driver line-up for the 2027 FIA World Endurance Championship (WEC) season with the addition of Kevin Estre.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-usd-strong'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://global.toyota/en/newsroom/corporate/45024788.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-41330b8b3827'
+  data-themes='業績・財務'
+  data-lang='en'
+  data-score='3'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-11-05 17:00</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-41330b8b3827')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Live Now: TMC&#x27;s FY2027 2Q Financial Results Press Briefing</h3><div class='summary'>Toyota Motor Corporation (TMC) announced today its 2Q financial results for the fiscal year ended March 31, 2027. The press briefing can be watched via the following link.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Live Now: TMC&#x27;s FY2027 2Q Financial Results Press Briefing</h3><div class='summary'>Toyota Motor Corporation (TMC) announced today its 2Q financial results for the fiscal year ended March 31, 2027. The press briefing can be watched via the following link.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>💹 業績・財務</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.toyota/en/newsroom/corporate/44911706.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-63c93feff161'
+  data-themes='業績・財務'
+  data-lang='en'
+  data-score='3'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-11-05 13:55</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-63c93feff161')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>FY2027 2Q Financial Results Overview</h3><div class='summary'></div></div>
+<div class='lang-pane lang-ja hidden'><h3>FY2027 2Q Financial Results Overview</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>💹 業績・財務</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.toyota/en/ir/financial-results/index.html?2q' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-cd7d2cda3664'
+  data-themes='EV・電動化'
+  data-lang='en'
+  data-score='3'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-11-05 13:30</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-cd7d2cda3664')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>TMC Announces Changes to Organizational Structure and Executive and Senior Professional / Senior Management Employee Positions</h3><div class='summary'>Toyota Motor Corporation (TMC) today announced the following organizational and executive and senior professional/senior management employee changes, effective January 1, 2027.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>TMC Announces Changes to Organizational Structure and Executive and Senior Professional / Senior Management Employee Positions</h3><div class='summary'>Toyota Motor Corporation (TMC) today announced the following organizational and executive and senior professional/senior management employee changes, effective January 1, 2027.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.toyota/en/newsroom/corporate/44970123.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-d3b0a2d35439'
+  data-themes='自動運転・SDV|提携・投資'
+  data-lang='en'
+  data-score='3'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-10-30 16:00</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-d3b0a2d35439')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Toyota and Waymo Advance Autonomous Driving Collaboration for Safer Streets and Freedom of Movement for All</h3><div class='summary'>Toyota Motor Corporation (&quot;Toyota&quot;) and Waymo today announced the next phase of their autonomous driving collaboration, in pursuit of a world with safer streets and freedom of movement for all.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Toyota and Waymo Advance Autonomous Driving Collaboration for Safer Streets and Freedom of Movement for All</h3><div class='summary'>Toyota Motor Corporation (&quot;Toyota&quot;) and Waymo today announced the next phase of their autonomous driving collaboration, in pursuit of a world with safer streets and freedom of movement for all.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#9b59b622;border-color:#9b59b6;color:#9b59b6'>🧠 自動運転・SDV</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🤝 提携・投資</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.toyota/en/newsroom/corporate/44960881.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-45720bea5632'
+  data-themes='生産・供給網|販売・市場'
+  data-lang='en'
+  data-score='4'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='bullish'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-10-29 13:30</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-45720bea5632')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Sales, Production, and Export Results for the First Half (April-September) of FY2027</h3><div class='summary'>Toyota Motor Corporation announces its sales, production, and export results for September 2026 as well as the cumulative total from April to September 2026, including those for subsidiaries Daihatsu Motor Co., Ltd.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Sales, Production, and Export Results for the First Half (April-September) of FY2027</h3><div class='summary'>Toyota Motor Corporation announces its sales, production, and export results for September 2026 as well as the cumulative total from April to September 2026, including those for subsidiaries Daihatsu Motor Co., Ltd.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://global.toyota/en/company/profile/production-sales-figures/202609.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-8917fba92f68'
+  data-themes='提携・投資'
+  data-lang='en'
+  data-score='3'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-10-08 17:00</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-8917fba92f68')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>FAW, Toyota, and GAC Begin New JV Chapter by Signing Strategic Alliance Framework Agreement</h3><div class='summary'>China FAW Corporation Limited (FAW), Toyota Motor Corporation (Toyota), and Guangzhou Automobile Group Co., Ltd. (GAC) held a signing ceremony here today for a framework agreement on a new strategic alliance. FAW President Liu Yigong, Toyota President Kenta Kon, and GAC Chairman Feng Xingya represen</div></div>
+<div class='lang-pane lang-ja hidden'><h3>FAW, Toyota, and GAC Begin New JV Chapter by Signing Strategic Alliance Framework Agreement</h3><div class='summary'>China FAW Corporation Limited (FAW), Toyota Motor Corporation (Toyota), and Guangzhou Automobile Group Co., Ltd. (GAC) held a signing ceremony here today for a framework agreement on a new strategic alliance. FAW President Liu Yigong, Toyota President Kenta Kon, and GAC Chairman Feng Xingya represen</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>🤝 提携・投資</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://global.toyota/en/newsroom/corporate/44911427.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-f0ebdaf6f925'
+  data-themes='新車・製品'
+  data-lang='en'
+  data-score='4'
+  data-source='Toyota Global Newsroom'
+  data-sourcegroup='official_oem'
+  data-region='global'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Toyota Global Newsroom</span><span>2026-10-05 11:00</span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-f0ebdaf6f925')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Toyota Launches New Fuel Cell Route Bus &quot;Sora&quot;</h3><div class='summary'>Toyota Motor Corporation (Toyota) today launched the new fuel cell route bus (FC route bus) &quot;Sora,&quot; powered by hydrogen.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Toyota Launches New Fuel Cell Route Bus &quot;Sora&quot;</h3><div class='summary'>Toyota Motor Corporation (Toyota) today launched the new fuel cell route bus (FC route bus) &quot;Sora,&quot; powered by hydrogen.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://global.toyota/en/newsroom/toyota/44712219.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1c5df67f6373'
+  data-themes='EV・電動化'
+  data-lang='ja'
+  data-score='2'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='ev_shift'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 14:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1c5df67f6373')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>車検対応の4本出し！ ブリッツの「ニュルスペック・カスタムエディション」に『カローラクロス ハイブリッド GRスポーツ』用が登場</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>⚡ EV・電動化</span><span class='tag tag-usd-strong'>⚡ EV・電動化</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419842.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-a621b72a2642'
+  data-themes='新車・製品'
+  data-lang='ja'
+  data-score='2'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='bullish'
+  data-importance='earnings_market'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 13:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a621b72a2642')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>フェラーリ、新型ハイパーカーの名称を発表…『499 P2』2027年WEC参戦へ</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419841.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-7619f2284ab0'
+  data-themes='販売・市場'
+  data-lang='ja'
+  data-score='3'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='bearish'
+  data-importance='earnings_market'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 12:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-7619f2284ab0')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>ヤリスクロスの音が劇的に変わる！ デモカー試聴で惚れ込んだモレルの高級スピーカーを愛車に導入【Pro Shop インストール・レビュー】by マリノサウンド 後編</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419840.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-3c5c0855ed8f'
+  data-themes='新車・製品'
+  data-lang='ja'
+  data-score='2'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='earnings_market'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 12:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-3c5c0855ed8f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「丸目かわいい」トヨタ『ランクルFJ』改良にSNS注目！「後付け対応嬉しい」の声も</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419839.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-8287552f33fe'
+  data-themes='販売・市場'
+  data-lang='ja'
+  data-score='2'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='earnings_market'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 11:45</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8287552f33fe')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「グランツーリスモ×ネイバーフッド」限定コラボ、90年代生まれの両者が描く「東京」と空冷ポルシェ『911』</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419838.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-2b7fe15e09c7'
+  data-themes='販売・市場'
+  data-lang='ja'
+  data-score='2'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='earnings_market'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 11:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-2b7fe15e09c7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>滝川クリステル、トミカ：私の1台はスズキジムニー</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419837.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-394ab6d59a14'
+  data-themes='新車・製品'
+  data-lang='ja'
+  data-score='2'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='earnings_market'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 11:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-394ab6d59a14')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【プジョー 308 GT BlieHDi 新型試乗】走りはまさにプジョー、装備充実で“お値打ちなクルマ”だ…島崎七生人</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419836.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-8622e890b50d'
+  data-themes='新車・製品'
+  data-lang='ja'
+  data-score='2'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='earnings_market'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 10:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8622e890b50d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>新型キャンピングカー、軽自動車ベースで登場!!…土曜ニュースランキング</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419835.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-4dbd08e839aa'
+  data-themes='新車・製品'
+  data-lang='ja'
+  data-score='2'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='earnings_market'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 10:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4dbd08e839aa')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>ブリッツのMagSafe対応スマホホルダー、レクサス『GX550』『LBX』やスバル『フォレスター』専用モデルが登場</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419834.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-5ecb5c225336'
+  data-themes='販売・市場'
+  data-lang='ja'
+  data-score='2'
+  data-source='Response'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='earnings_market'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Response</span><span>2026-12-05 10:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-5ecb5c225336')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>独自開発エクスジェル採用クッション「ハグドライブ ハイエスト HP」に3アイテムが追加</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>📈 販売・市場</span><span class='tag tag-jpy-weak'>💹 業績・市場</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://response.jp/article/2026/12/05/419833.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-2e786b121cac'
+  data-themes='生産・供給網'
+  data-lang='ja'
+  data-score='2'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-2e786b121cac')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「グランツーリスモ7」クリエイター山内一典氏インタビュー、初代ジャケット撮影地「SUGO」収録の思い出を語る</h3><div class='summary'>「グランツーリスモ7」クリエイター山内一典氏インタビュー、初代ジャケット撮影地「SUGO」収録の思い出を語る</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2162238.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-3a6590de2418'
+  data-themes='新車・製品'
+  data-lang='ja'
+  data-score='3'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-3a6590de2418')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>トミーテック、ミニカーを走らせながら展示できるディスプレイケース 2027年8月発売</h3><div class='summary'>トミーテック、ミニカーを走らせながら展示できるディスプレイケース 2027年8月発売</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2162216.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-8bd9fd35d995'
+  data-themes='生産・供給網'
+  data-lang='ja'
+  data-score='2'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8bd9fd35d995')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>BYD、最高速503.17km/hの電動スーパーカー「ヤンワン U9 エクストリーム」実車を日本初公開</h3><div class='summary'>BYD、最高速503.17km/hの電動スーパーカー「ヤンワン U9 エクストリーム」実車を日本初公開</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2162237.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-a54e4abef515'
+  data-themes='生産・供給網'
+  data-lang='ja'
+  data-score='2'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a54e4abef515')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>アイム・ユニバース、練馬でV2H住宅「ウーディア」公開 ヒョンデ「インスター」を住宅の非常用電源に</h3><div class='summary'>アイム・ユニバース、練馬でV2H住宅「ウーディア」公開 ヒョンデ「インスター」を住宅の非常用電源に</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2162199.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-815fd93c8ff1'
+  data-themes='生産・供給網'
+  data-lang='ja'
+  data-score='2'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-815fd93c8ff1')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>トーヨータイヤの宇田潤一商品企画本部長がPROXESの新商品を解説 ニュル24時間参戦などのモータースポーツ技術や新設計思想を投入</h3><div class='summary'>トーヨータイヤの宇田潤一商品企画本部長がPROXESの新商品を解説 ニュル24時間参戦などのモータースポーツ技術や新設計思想を投入</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2162162.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-5f229f16bd64'
+  data-themes='生産・供給網'
+  data-lang='ja'
+  data-score='2'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-5f229f16bd64')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>大同生命が「おしごと体験はどうだい？in 岡山」開催、子供たちがタイヤ交換や点検整備などに挑戦</h3><div class='summary'>大同生命が「おしごと体験はどうだい？in 岡山」開催、子供たちがタイヤ交換や点検整備などに挑戦</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2160371.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-4521e92d5b48'
+  data-themes='政策・規制'
+  data-lang='ja'
+  data-score='5'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='bearish'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4521e92d5b48')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>三菱自動車、「eK」「DAYZ」計22万75台リコール オルタネーターの不具合でエンジン停止や部品脱落のおそれ</h3><div class='summary'>三菱自動車、「eK」「DAYZ」計22万75台リコール オルタネーターの不具合でエンジン停止や部品脱落のおそれ</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>⚖ 政策・規制</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2162071.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-37fa5b22aec9'
+  data-themes='生産・供給網'
+  data-lang='ja'
+  data-score='2'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-37fa5b22aec9')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>2026年11月の車名別新車ランキング、乗用車首位は「ヤリス」、軽自動車首位は「N-BOX」 「ジムニー」「ランドクルーザー」が前月に続きトップ10入り</h3><div class='summary'>2026年11月の車名別新車ランキング、乗用車首位は「ヤリス」、軽自動車首位は「N-BOX」 「ジムニー」「ランドクルーザー」が前月に続きトップ10入り</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2162043.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-740d8cc74510'
+  data-themes='生産・供給網|新車・製品'
+  data-lang='ja'
+  data-score='3'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='bullish'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-740d8cc74510')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>スバル、米国生産の3列シートSUV「アセント」に予定数3倍超の申し込み</h3><div class='summary'>スバル、米国生産の3列シートSUV「アセント」に予定数3倍超の申し込み</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>🚗 新車・製品</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2162033.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-3335c8d364c7'
+  data-themes='生産・供給網'
+  data-lang='ja'
+  data-score='2'
+  data-source='Car Watch'
+  data-sourcegroup='jp_media'
+  data-region='japan'
+  data-sentiment='neutral'
+  data-importance='supply_chain'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Car Watch</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-3335c8d364c7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>タカラトミー、滝川クリステルさんと「トミカ」新ロゴ初披露 滝川さんの「今年の1台」はジムニー</h3><div class='summary'>タカラトミー、滝川クリステルさんと「トミカ」新ロゴ初披露 滝川さんの「今年の1台」はジムニー</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b6b22;border-color:#ff6b6b;color:#ff6b6b'>🏭 生産・供給網</span><span class='tag tag-usd-weak'>🏭 生産・供給網</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://car.watch.impress.co.jp/docs/news/2162004.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article></div>
+</div><footer>Auto Industry Suite — Generated at 2026-12-05 14:56</footer></body></html>
+<script>
+var pageLang = 'en';
+function setPageLang(lang) {
+  pageLang = lang;
+  document.getElementById('btnPageEN').classList.toggle('active', lang === 'en');
+  document.getElementById('btnPageJA').classList.toggle('active', lang === 'ja');
+  document.querySelectorAll('.item-card').forEach(function(card) {
+    if ((card.dataset.lang || 'en') === 'ja') return;
+    var enPane = card.querySelector('.lang-en');
+    var jaPane = card.querySelector('.lang-ja');
+    var enBtn = card.querySelector('.card-lang-btn[data-l="en"]');
+    var jaBtn = card.querySelector('.card-lang-btn[data-l="ja"]');
+    if (!enPane || !jaPane) return;
+    if (lang === 'ja') {
+      enPane.classList.add('hidden'); jaPane.classList.remove('hidden');
+      if(enBtn) enBtn.classList.remove('active');
+      if(jaBtn) jaBtn.classList.add('active');
+    } else {
+      enPane.classList.remove('hidden'); jaPane.classList.add('hidden');
+      if(enBtn) enBtn.classList.add('active');
+      if(jaBtn) jaBtn.classList.remove('active');
+    }
+  });
+}
+function switchCardLang(btn, lang) {
+  var card = btn.closest('.item-card');
+  if (!card) return;
+  card.querySelectorAll('.card-lang-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var enPane = card.querySelector('.lang-en');
+  var jaPane = card.querySelector('.lang-ja');
+  if (!enPane || !jaPane) return;
+  if (lang === 'ja') { enPane.classList.add('hidden'); jaPane.classList.remove('hidden'); }
+  else { enPane.classList.remove('hidden'); jaPane.classList.add('hidden'); }
+}
+</script>
+
+<script>
+var READ_KEY = 'auto_industry_suite_read';
+function getReadSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]')); } catch(e) { return new Set(); }
+}
+function saveReadSet(s) { try { localStorage.setItem(READ_KEY, JSON.stringify([...s])); } catch(e) {} }
+function markRead(btn, cardId) {
+  var card = btn.closest('.item-card');
+  var rs = getReadSet();
+  if (rs.has(cardId)) { rs.delete(cardId); card.classList.remove('is-read'); btn.textContent = '既読'; }
+  else { rs.add(cardId); card.classList.add('is-read'); btn.textContent = '未読に戻す'; }
+  saveReadSet(rs);
+}
+(function applyRead() {
+  var rs = getReadSet();
+  document.querySelectorAll('.item-card[data-cardid]').forEach(function(card) {
+    if (rs.has(card.dataset.cardid)) {
+      card.classList.add('is-read');
+      var btn = card.querySelector('.read-btn');
+      if (btn) btn.textContent = '未読に戻す';
+    }
+  });
+})();
+</script>

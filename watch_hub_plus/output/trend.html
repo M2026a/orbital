@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Watch Hub +</title>
+<style>
+:root{--bg:#08111e;--panel:#101a2a;--panel2:#0c1523;--line:#1f2b40;--text:#eef4ff;--muted:#93a4bf;--accent:#4ea1ff;--accent2:#15314f}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:linear-gradient(180deg,#08111e 0%,#0c1627 100%);color:var(--text);font-family:Inter,'Hiragino Sans','Yu Gothic UI',sans-serif}
+a{color:inherit;text-decoration:none}body{padding-top:0}
+.wrap,.main{width:min(1480px,94vw);margin:0 auto}
+header{position:sticky;top:0;z-index:50;background:rgba(9,17,29,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:18px 0 12px}
+.title h1{margin:0;font-size:28px;line-height:1.2}.sub{margin-top:6px;color:var(--muted);font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 12px}.nav a{padding:10px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;font-weight:700}.nav a.active{background:var(--accent2);border-color:var(--accent);color:#eef6ff}.filters-panel{margin-bottom:18px}
+.page-lang-btn,.card-lang-btn,.read-btn,.flt-btn,.open-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.page-lang-btn.active,.card-lang-btn.active,.flt-btn.active{background:var(--accent2);border-color:var(--accent)}
+.right-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.main > .panel:first-child{position:static}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:0}
+.filter-label{font-size:12px;color:var(--muted);font-weight:700}
+.search{min-width:240px;background:#0b1320;border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:10px}
+.main-grid,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid.list{grid-template-columns:1fr}
+.card,.mini-item,.category-panel{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.card.score-5{border-left:4px solid #ffd700}
+.card.score-4{border-left:4px solid #4ea1ff}
+.card.is-read{opacity:.62}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;min-width:0;flex-wrap:wrap}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted);min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.lang-badge,.tag{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.lang-badge.ja{background:#14375d;border-color:#4ea1ff}
+.lang-badge.en{background:#24301f;border-color:#15c39a}
+.tag-new{background:#17391e;border-color:#15c39a;color:#93ffd8}.tag-hot{background:#14375d;border-color:#4ea1ff}.tag-caution{background:#3f1b1d;border-color:#ff7b7b}.tag-neutral{background:#1d2635;border-color:#4b5b78}
+.tags{display:flex;gap:6px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;word-break:break-word}.summary{font-size:13px;line-height:1.7;color:#d6e0f0;overflow-wrap:anywhere;word-break:break-word;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.hidden{display:none!important}
+.card h3{margin:0;font-size:17px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}.open-btn{margin-top:auto;display:inline-flex;justify-content:center;background:var(--accent2);border-color:var(--accent);max-width:100%;white-space:normal;text-align:center}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 12px;min-width:0;flex-wrap:wrap}.section-head h2{margin:0;font-size:20px;overflow-wrap:anywhere;word-break:break-word}.count-badge{color:var(--muted);font-size:12px;overflow-wrap:anywhere;word-break:break-word}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:0}
+.category-grid.single{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}.mini-list{display:grid;gap:8px}.mini-item{padding:10px;border-radius:12px;background:#0c1422;border:1px solid #1d2a40}.mini-item a{font-size:13px;line-height:1.5}.mini-meta{font-size:11px;color:var(--muted);margin-top:4px}
+footer{width:min(1480px,94vw);margin:20px auto 36px;color:var(--muted);font-size:12px}
+@media(max-width:980px){.category-grid.single{grid-template-columns:1fr}}
+@media(max-width:760px){body{padding-top:0}.top{flex-direction:column}.title h1{font-size:24px}.right-controls{justify-content:flex-start}.search{min-width:0;width:100%}.nav{padding-bottom:8px}.nav a{font-size:13px;padding:9px 12px}.grid,.main-grid,.category-grid{grid-template-columns:1fr}.card,.category-panel,.mini-item{width:100%;max-width:100%}.card-top,.card-meta,.tags,.section-head{width:100%}.card h3{font-size:16px;line-height:1.4}.summary{font-size:13px;line-height:1.65}.open-btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class='wrap'>
+  <div class='top'>
+    <div class='title'>
+      <h1>🎭 Watch Hub + <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 映画・配信・アニメ・ゲーム・芸能</span></h1>
+      <div class='sub'>更新日時：2026-12-05 14:59</div>
+    </div>
+    <div class='right-controls'>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+    </div>
+  </div>
+  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="movie.html" class="">🎬 映画</a><a href="streaming.html" class="">📺 配信</a><a href="anime.html" class="">🎌 アニメ</a><a href="game.html" class="">🎮 ゲーム</a><a href="entertainment.html" class="">⭐ 芸能</a><a href="trend.html" class="active">📈 トレンド</a><a href="analysis.html" class="">📊 分析</a></nav>
+</div>
+</header>
+<div class='main'>
+
+<div class='panel'>
+  <div class='filters'>
+    <span class='filter-label'>地域:</span>
+    <button class='flt-btn flt-region ' data-region='all'>🌍 全部</button>
+    <button class='flt-btn flt-region active' data-region='JP'>🇯🇵 国内</button>
+    <button class='flt-btn flt-region ' data-region='Global'>🌐 海外</button>
+    <span class='filter-label'>スコア:</span>
+    <button class='flt-btn flt-score active' data-score='all'>全部</button>
+    <button class='flt-btn flt-score' data-score='4'>★4以上</button>
+    <button class='flt-btn flt-score' data-score='3'>★3以上</button>
+    
+    <input id='searchBox' class='search' placeholder='タイトル・本文を検索...'>
+  </div>
+</div>
+
+<section class='panel'>
+  <div class='section-head'><h2>📈 トレンド 今日の注目 3件</h2><span class='count-badge'>ランキング・急上昇・話題</span></div>
+  <div class='category-grid single'><div class='mini-item' data-region='JP' data-platform='other'><a href='https://jp.ign.com/subnautica-2/84706/2' target='_blank' rel='noopener noreferrer'>『サブノーティカ2』最大規模のアップデート「タールトレック」プレビュー 新バイオームやとてつもなく巨大で恐ろしいイカが登場</a><div class='mini-meta'>🇯🇵 国内 / ★5 / 2026-12-02 18:51</div></div><div class='mini-item' data-region='JP' data-platform='other'><a href='https://jp.ign.com/bangumi/84704/vi-1222026' target='_blank' rel='noopener noreferrer'>『グランド・セフト・オートVI』を大満喫中！ダニエルの感想：今週遊んだゲーム 12/2/2026</a><div class='mini-meta'>🇯🇵 国内 / ★5 / 2026-12-02 20:00</div></div><div class='mini-item' data-region='JP' data-platform='other'><a href='https://jp.ign.com/rayman-legends-retold/84715/rayman-legends-retold-video-review' target='_blank' rel='noopener noreferrer'>Rayman Legends Retold Video Review</a><div class='mini-meta'>🇯🇵 国内 / ★5 / 2026-12-03 06:25</div></div></div>
+</section>
+<section>
+  <div class='section-head'><h2>📰 最新記事</h2><span class='count-badge'>64件</span></div>
+  <div class='grid'>
+<article class='card item-card score-5' data-cardid='4213d28513d75f908ff797301a4a3a5e' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-02 18:51</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'4213d28513d75f908ff797301a4a3a5e')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『サブノーティカ2』最大規模のアップデート「タールトレック」プレビュー 新バイオームやとてつもなく巨大で恐ろしいイカが登場</h3><div class='summary'>深淵のさらに奥深くへ プレビューの主なポイント タールをテーマにした新エリアの追加で、マップが大幅に拡張 ストーリー上の重大な新事実が明らかになり、プロテウスでの行動の意味が一変 開発元Unknown Worldsがこれまでに生み出した生物のなかでも、屈指の恐ろしさを誇る「コレクター・リヴァイアサン」の存在 『サブノーティカ2』は、これまでずっと大きな期待を背負ってきた――いや、大物であった前作を継ぐ重責と言うべきか。とりわけ、初代作に登場したリーパーリヴァイアサンのような、象徴的で背筋も凍るほど恐ろしい頂点捕食者たちの存在を考えれば、なおさらだ。しかし、早期アクセス版の2.0アップデート「タールトレック」では、海洋恐怖症の私が見る悪夢にふさわしい、新たな友人が登場したのではないかと思う。さらに、生物の追加とともに大規模なマップ拡張も行われ、本シリーズではこれまで見たことのないような新エリアもいくつか追加されている。 タールまみれの世界へ 最初に正直に打ち明けておくと、私はストーリー全体を一度に体験したかったため、『サブノーティカ2』は早期アクセスが終了し、正式リリースされるまでプレイするつもりすらなかった。しかし、あまりにも魅力的で、結局初期リリース版を6時間ほどプレイしてしまった。その大半は、あれこれ試して遊んだり、建築したりして過ごした。ネタバレを避けるため、ストーリーを追うことはほとんどしなかった。そのため、「タールトレック」用に用意されたセーブデータでいきなりプレイを始めるのは、本の最初の20ページを読んだあと、突然100ページ目まで飛ばして読むようなものだった。 それに加えて一般的なネタバレ防止の観点もあるため、今回のアップデートのストーリーについてはあまり多くを語らないでおく。しかし、今回は異星人による巨大構築物が登場するという点を無視するわけにはいかない。たとえば、初代作に登場したどの建造物よりも巨大な海中発電所がある。もっとも、オーロラ号の残骸の巨大さだけは例外かもしれない。私を深海へと導いてくれたのは、先にやってきた入植者たちが残したブラックボックスや音声メモという、シリーズおなじみの手がかりだった。 本チャプターに入って間もなく、かなり衝撃的で暗い展開が明かされる。それによって、そもそも舞台となっている惑星プロテウスで何をしているのかという前提が大きく変わってくる。具体的な内容には触れないが、その展開には思わず足を止め、物語がどこへ向かおうとしているのか、しばらく真剣に考え込んでしまった。初代作は、水に覆われた惑星から脱出することがすべてだった。『サブノーティカ2』は、それとはかなり異なる物語になりそうな予感がしている。 さらなる深みへ 小型潜水艇「タッドポール」用の新しい深度モジュールを作成し、安全潜航深度性能を従来の450メートルから800メートルへと引き上げた私は、新たな地域であるタール・デルタの探索に乗り出した。「サブノーティカ」を新しくプレイするたび、以前よりもずっと深く潜れるようになったことで、どれほど多くの新しい発見があるだろうかと想像を膨らませるこの瞬間は、いつもお気に入りのひとつだ。そして初代作と同じく、『サブノーティカ2』も、さらに数尋深く潜った先に待ち受ける驚異と危険で期待を裏切らない。 デルタエリアは6つのサブエリアで構成されており、海底に沿って流れる粘り気の強いタールの川が特徴だ。場所によっては、タールが滝のような地形を形成している。これまでの「サブノーティカ」シリーズで見てきたどのエリアとも異なる、独特の環境が広がっている。そしてもちろん、ここには数多くの新たな生物や資源も存在する。 不自然にもあえてふれてこなかった例の巨大イカ――コレクター・リヴァイアサンについて語らなければならない タールイールはタールの中に潜んでおり、潜水艇にタールを吐きかけて一時的に視界を奪ってくる生物だ。タッドポールの外にいると、直接食い殺されることもある。私も不運にも身をもって体験した。以前のバイオームに生息していた小型の捕食者の中には、軽くひと噛みして泳ぎ去るものもいたが、タールイールはわずか数回噛みつくだけで、プレイヤーをバイオプリンター送りにしてしまう。 あるエリアには、巨大な二枚貝のような生き物とみられるグレート・ジョーの干からびたような残骸が点在している。生きている個体はまだ見たことがない。しかし、化石化した標本には、次のティアの装備やテックモジュールの作成に必要な2種類の新資源のうち、ひとつが含まれている。また、その付近では産業用クラッシャーと呼ばれる装置の設計図も見つけたが、実際に作ってみることはなかったため、どのような装置なのかはわからない。 巨大なイカをどうするか さて、ここまで不自然にもあえてふれてこなかった例の巨大イカ――コレクター・リヴァイアサンについて語らなければならない。この巨大で発光するイカのような生物は、タール・デルタ全域を巡回しているだけでなく、安全だとすっかり思い込んでいた従来のバイオームの端にまで姿を現す。もちろん、その思い込みは完全に間違っていた。こいつはとにかく恐ろしい。目にした瞬間、本能的に逃げ出したくなるという点では、初代作のリーパーリヴァイアサンに匹敵する存在だ。 ありがたいことに、この地域に生息するほかの生物のなかには、コレクター・リヴァイアサンが近くにいると、姿が見える前から反応を示すものもいる。私にとっては、これがいつもスラスターを噴かして小さな洞窟や岩の隙間に逃げ込む合図になっていた。コレクター・リヴァイアサンはとてつもなく巨大なので、私が見つけたもっとも有効な逃げ方は、単純に相手が入ってこられない場所に身を隠すことだった。ただし、注意が必要だ。隠れ場所の中まで見通せる位置にいると、何らかの遠距離音波攻撃を仕掛けてきて、こちらに命中させることもある。 しかし、開けた海域でコレクター・リヴァイアサンに捕まるのも時間の問題だった。そいつは私のちっぽけで哀れなタッドポールをまるでもてあそぶかのように扱い、よく観察しようとでもいうように、墨のように黒い異質な目のすぐ近くまで私を引き寄せた――驚くほどの近さだった。そして、そのまま私を解放した。船体はかなりのダメージを受けていたため、そいつが仲良くなりたがっているのかどうかを確かめるために、その場にとどまる余裕はなかった。幸い、全速力で逃げ出しても、追いかけてくる様子はなかった。 タッドポールに乗っていない状態で遭遇したことはまだないし、これからも遭遇しないことを願う。高度な潜水艇にあれほどの損傷を与えられるのなら、無防備でやわらかい生身の体がどうなるかは想像に難くない。 &lt;iframe allowfullscreen=&quot;true&quot; …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/subnautica-2/84706/2' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='337ddea466371a2ee27e36848e80c73e' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-02 20:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'337ddea466371a2ee27e36848e80c73e')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『グランド・セフト・オートVI』を大満喫中！ダニエルの感想：今週遊んだゲーム 12/2/2026</h3><div class='summary'>先週に引き続き、今週も『グランド・セフト・オートVI』特集をお届け！</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/bangumi/84704/vi-1222026' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='731837da9ca03cd793ce5888f3bea72f' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 06:25</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'731837da9ca03cd793ce5888f3bea72f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Rayman Legends Retold Video Review</h3><div class='summary'>Rayman Legends Retold review by Sarah Thwaites on PlayStation 5 Pro, also available on Xbox Series X|S, PC, and Nintendo Switch 2.&quot;Rayman Legends Retold is a thrilling side-scrolling platformer that brilliantly adapts the already-amazing 2013 original. Its worlds, from a flora-filled frog swamp to a foodie fiesta, are rich in detail and packed with clever little touches that show just how much care went into the jump from 2D to 3D. The appropriately corny but beautifully animated cutscenes add ample levity to the story, even when the plot threads that have been added don’t quite land as well as the amusing levels tied to them. Plus, the infectious musical stages, intense timed levels, and dragon-riding sequences deliver much-needed variety, too. More than a nostalgic victory lap, Rayman Legends Retold is a reminder not just of how great the original was, but of how engaging, inventive, and tricky Rayman games can be when done right. Here’s hoping this means he gets an entirely fresh story even sooner.&quot;</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/rayman-legends-retold/84715/rayman-legends-retold-video-review' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='67e0b58b9ebffc706b9cfa1df3db84d9' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 13:17</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'67e0b58b9ebffc706b9cfa1df3db84d9')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『グランド・セフト・オートVI』では当初3人主人公のストーリーが検討されていた ファンがその痕跡を発見した可能性も浮上</h3><div class='summary'>世に出なかった3人目の存在 ロックスター・ゲームスが、『グランド・セフト・オートVI』（ レビュー ）で3人目の主人公を検討していたことを認めた。さらにこの正体不明のキャラクターに関する手がかりを、プレイヤーがすでに見つけている可能性もある。 ロックスターは複数の主人公を描くというアイデアを好む。同スタジオがこの手法への関心を本格的に示し始めたのがGTA4だ。本編と2つのDLCにわたって3人の主人公が登場し、それぞれ独立した物語をもちながらも、重要な場面で交差することで互いにつながっていた。GTA5ではこの手法をさらに発展させ、ひとつの大きな物語の中に3人のキャラクターを登場させた。プレイヤーはその3人を自由に切り替えながらゲームを進められる。そしてもちろん、「レッド・デッド・リデンプション」シリーズの2作品も、エピローグで主人公が交代する構成になっている。 人によって評価は分かれるだろうが、GTA6こそが複数主人公というコンセプトをもっともよく体現した作品だと考える人もいる。何しろ、今作の2人の主人公はカップルであり、マイケル、フランクリン、トレバーのGTA5における3人よりもはるかに深く結びついている。それぞれに独自のストーリーラインが用意されている一方、つねに一体となって行動し、プレイヤーは2人の関係性にも影響を与えられる。しかし実は、ロックスターはGTA6に3人目の主人公を登場させることも検討していたという。 Slant Magazineの取材に対し、ロックスター・ノースの共同スタジオ代表を務めるロブ・ネルソン氏は、同スタジオが3人目の主人公を構想していたことを明かした 。また、過去のGTAのように、プレイヤーが1人の人物だけを操作するストーリーも検討していたが、最終的にはカップルを主人公にすることが有力なアイデアだと判断したという。 「最初は、互いにつながりをもちながらも、それぞれ別の人生を送る3人の主人公を登場させようと考えていました」とネルソン氏は語る。「その後、『では、主人公を1人だけに戻したらどうだろう？』という案に発展し、さらに『カップルにしたらどうだろう？』という発想に至りました。そこで、これだというひらめきがあったのです。独自の切り口が見つかり、説得力のある設定にできる。そして次の課題は、「『グランド・セフト・オート』でラブストーリーを成立させられるか？ ということでした」 つまり、ジェイソンとルシアに謎の3人目が加わるという構想ではなかったようだ。まったく別のキャラクターたちであり、ネルソン氏の説明によれば、それぞれ独立した人生を送りながらも、何らかの形でつながっていたという。また、過去のバージョンのGTA6では、プレイヤーがバイスシティと南米の間で麻薬を密輸する展開も想定されていたと報じられている。そのため、3人の主人公によるストーリーは、こうした要素をより中心に据えたものになっていた可能性も十分にある。 GTA Forumsでは、 HeySlickThatsMeというユーザーが、3人目の主人公とされるキャラクターのテクスチャファイルを発見したと主張 している。投稿によれば、このキャラクターには若い頃と年を重ねた頃の2種類の顔が用意されていたという。これは、ゲームの物語が長い年月にわたって展開するか、あるいは回想シーンが含まれていた可能性を示唆している。さらに、このキャラクターは青いアロハシャツを着ていたとも述べている。この人物については、ほかにほとんど情報がなく、詳しいことはわからない。しかし、服装から過去作「バイスシティ」の主人公トミー・ベルセッティではないかと推測する人が出てくるのも無理はないだろう。 ただし、PS2時代のGTA作品は異なるユニバースに属している点には留意したい（とはいえ、ロックスターはこれまで作品間の設定やつながりに手を加えてきたため、そのあたりに絶対的な決まりがあるわけではない）。 HDユニバースに関する補足 GTAには、2D/3D/HDというユニバースが存在しており、『グランド・セフト・オートVI』は『グランド・セフト・オートV』や「GTAオンライン」などと同じ、HDユニバースに属する。 2011年のロックスターの説明 によれば、作中のブランド名やラジオパーソナリティなどの背景要素はユニバースをまたいで共有される場合がある一方、物語上のキャラクターは共有されないとされている。そのため、「レッド・デッド・リデンプション」シリーズ由来のブランドであるDukeがGTA6に登場したとしても、それだけで両作品の世界観が直接つながっていることを意味するわけではない。 …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/grand-theft-auto-vi/84717/vi3' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='d708d79fb273e87be1d3ec92f6f5b461' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 13:56</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'d708d79fb273e87be1d3ec92f6f5b461')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Marshallのワイヤレスポータブル防水スピーカー「Willen II」が17%オフでセール中【Amazon ブラックフライデー】</h3><div class='summary'>IP67防塵・防水仕様と付属のゴム製ストラップで設置自在 Marshallのワイヤレスポータブル防水スピーカー「Willen II」がAmazonによる年に1度の大型セール「Amazon ブラックフライデー」で17%オフのセール中だ。以下の2種がセール対象となっている。 ブラック＆ブラス クリーム 本製品は、小型ながらパワフルなマーシャル・シグネチャーサウンドを奏でるポータブルスピーカー。前モデルから改良されたドライバーを搭載しており、低音や全体的な音響性能が向上。どの周波数や音量でもバランスの取れたサウンドを実現する。 &lt;img alt=&quot;&quot; class=&quot;image screenshot&quot; …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/gaming-device/84712/marshallwillen-ii17amazon' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='0b49d571d0dae84ea91aae34931bc781' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 19:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'0b49d571d0dae84ea91aae34931bc781')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『バイオハザード レクイエム』の好調は、忙しい現代人でも遊びやすいコンパクトな作りが時代にマッチしたから？</h3><div class='summary'>コンプリート率が高い秘訣は2つに目のカレーのような楽しみ方かも 2026年2月27日に発売した『バイオハザード レクイエム』はシリーズ最速の売れ行きを見せており、 同年9月末時点で850万本を突破している。 プロデューサーを務める熊澤雅登氏はコンパクトでありながら濃密な作りがその理由のひとつになっていると考えているようだ。 「これはシリーズ全体について言えることなんですけど、ゲームは好きだけど時間が取れない方にも手に取っていただける作品になっていると思います」 12月3日に開催のPlayStation Partner Awards 2026 Japan Asiaの質疑応答にて、熊澤氏はそのように話した。 「『コンパクトでなおかつ濃密な体験』はこのシリーズで30年間変えていない部分ですね。現代のユーザーさんにとって手に取りやすいのは、そうした作り方が今の時代にすごくマッチしているからだと感じています」と熊澤氏。 本作は売れ行きが好調であるのに加え、クリア率やトロフィーのコンプリート率も非常に高い。ディレクターの中西晃史は、これも同じ理由に起因すると考えている模様。 「『バイオハザード』シリーズは『長さよりも濃さを重要視する』という方針があります。シングルプレイのリニアなゲームだからこそテンポや緩急がコントロールでき、いかにやめどきを失うように遊ばせるか、時間をかけて工夫して作っています。今回、クリア率が高いのその結果なのかもしれないですね。やり込んでくださったユーザーさんが多いのは、周回プレイを楽しんでいただいているからだと思います。『バイオハザード』シリーズは周回プレイで違った味が出るんですよね。2日目のカレー、3日目のカレーみたいな感じですね（笑）今回、初めて2周目をやって面白さがわかってきたと言ってもらえるようなことも多かったので、とてもうれしいです」 好調な売れ行きについて、熊澤氏はSNSやストリーミングによる拡散にも言及した。 「最近、SNSやストリーミングを通して多くの方に『バイオハザード』の楽しさをシェアしていただけているもあると感じています。我々も、ファンがどのように楽しんでくれるか、配信でどのように驚いてくれるのかを想像しながら開発を進めてきた甲斐がありました」 現在はDLCを開発中だが、質疑応答で新たな情報が明かされることはなかった。今後の発表に注目したい。『バイオハザード レクイエム』はPS5/Switch 2/Xbox Series X/PC向けに発売中。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/resident-evil-9/84725/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='61ef6aaad01317f9615d8d95f0a8e29b' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 19:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'61ef6aaad01317f9615d8d95f0a8e29b')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Pearl Abyssの主要開発チームが『ドケビ（DokeV）』に移行、『紅の砂漠』のアップデートはペースダウンか</h3><div class='summary'>今後も世界中のユーザーに素晴らしいゲームをどんどん送り出したい 「今、我々のメインの開発チームはかなりの割合で『ドケビ（DokeV）』に移っています」 そう語ったのは、今年発売した人気オープンワールドゲーム『紅の砂漠』の開発ディレクターを務めたチョ・ヨンヒョン氏。 本日、2026年12月3日に開催のPlayStation Partner Awards 2026 Japan Asiaにて、『紅の砂漠』がグランドアワードを受賞した。グランドアワードとは、2025年10月～2026年9月までの期間に突出した売り上げを達成した作品に贈られる賞だ。 アワードの受賞式に先立ち、チョ氏はメディアの質疑応答に参加し、本作のこれまでの俊足なパッチやアップデートについて聞かれた。 「『紅の砂漠』を作るときは単にゲームを作るではなく、7年に渡ってオープンワールドのシステムエンジンを作ってきました。これをしっかり構築していたため、リリース後に発生した問題に素早く対応することが可能になりました」とチョ氏。 しかし、今後も同様のスピーディーな対応は難しいのかもしれない。なぜなら『紅の砂漠』を開発してきた主要メンバーの多くが次のプロジェクト『ドケビ（DokeV）』に移行しているからだ。 「そのため、『紅の砂漠』のアップデートの速度は今までのようにはいかないのかもしれません。しかしながら、ある程度のプランを立ててはいるので、公開できる時期にまたお知らせします」とチョ氏。 『ドケビ（DokeV）』は現代韓国をモチーフにしたオープンワールドゲームで、モンスター収集型のアクションアドベンチャーだ。トレーラーで確認できる独特なアクティビティや移動手段が大きな話題となった。『ドケビ（DokeV）』の初報は2019年に遡るので、本作を長らく楽しみにしてきたユーザーにとっては朗報だろう。 「今後も世界中のユーザーに素晴らしいゲームをどんどん送り出したいと思っています。今は『ドケビ（DokeV）』を一生懸命に作っているわけですが、実はほかにも3つ、4つほど企画段階のプロジェクトもあります。今後も楽しみにしていただけると幸いです」 さらに『紅の砂漠』もシリーズ化したい気持ちはあるが、まずは『ドケビ（DokeV）』に注力していくとのこと。『紅の砂漠』はPS5/Xbox Series X/PC向けに発売中。『ドケビ（DokeV）』の続報にも期待したい。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/dokev/84723/pearl-abyssdokev' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='7bbaa4083f26c0f1d4d858ca55c50b41' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 19:04</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'7bbaa4083f26c0f1d4d858ca55c50b41')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『ARC Raiders』、今後もさまざまなコミュニケーション手段の実装に意欲</h3><div class='summary'>PvPvEにおける感情の揺れを支える手段のひとつ PlayStationプラットフォームにおける年間のヒットタイトルを称えるアワード「PlayStation Partner Awards 2026 Japan Asia」が開催された。イベントではグランドアワードの1本に『ARC Raiders』が選出され、開発者らが登壇。本作におけるコミュニケーション手段について語った。 本作はPvPvEタイプのシューターで、ほかのプレイヤーを発見した際に協力するか、敵対するかといった心情の揺れが生じる。開発としても重要視していた部分だそうで、戦うのか、はたまた物陰に隠れるのか、味方になるのか、あとから裏切るのかといったことでさまざまな感情を覚えることを魅力的だと考えていると強調した。 制作ディレクターを務めるEmbark Studiosのカイオ・ブラガ氏は、このような背景を踏まえ、非音声コミュニケーションの手段を本作に用意したと語る。実際、ピン機能やエモート機能はプレイヤー間のコミュニケーション手段として積極的に利用され、「撃たないで」を意味する「ドンシュー（Don&#x27;t Shoot）」はリリース当時大きな話題を呼んだ。ドンシューは、本作を象徴するフレーズとなり、 公式がキャンペーンに用いたほど である。 アジア圏では相対的にボイスチャットによるコミュニケーションが少ないとブラガ氏。地域差に関する理由はまだ分析ができていないそうだが、これからもさまざまな機能を実装して、音声以外のコミュニケーションのニーズに応えていきたいと語った。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/arc-raiders/84727/arc-raiders' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='7909ec54996369f5cd64ade41ec7cb20' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 23:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'7909ec54996369f5cd64ade41ec7cb20')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Cronos: Lazarus DLC Video Review</h3><div class='summary'>Cronos: Lazarus DLC reviewed by Tristan Ogilvie on PC. Also available on PlayStation 5 and Xbox Series X|S. &quot;Although you can shoot your way through it in a single sitting and it doesn’t really introduce much in the way of new enemies or meaningfully updated environments, Cronos: Lazarus is a briskly-paced prologue to the events of Cronos: The New Dawn that successfully dials up its Dead Space-inspired monster-mashing with some neat new abilities. The option to drop a decoy adds a welcome layer of strategy to surviving each mutant horde, while teleportation makes its alternate take on 1980s Poland all the more interesting to explore. If you’re after an enjoyably gory prequel story, Cronos: Lazarus keeps its aim steady enough to hit the spot.&quot;</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/cronos-lazarus/84730/cronos-lazarus-dlc-video-review' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='6eebba7556b4db25b18de23ce2a94ad6' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-04 04:09</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'6eebba7556b4db25b18de23ce2a94ad6')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>IGN独占：2人のアリスが登場し、キャロル作品を彷彿とさせるダンジョンが舞台 『Fate/EXTRA Record』3回戦先行試遊レポート</h3><div class='summary'>キャラの魅力と遊びやすさにあふれた丁寧なリメイク 2010年に発売されたRPG『Fate/EXTRA』のリメイク作『Fate/EXTRA Record』が、発売10周年となる2020年の制作発表から7年の月日を経て、2027年1月28日にいよいよ発売される。今回、IGNは本作の3回戦を独占先行プレイする機会を得て、現代のグラフィックで描かれる魅力的なマスターとサーヴァントたちの物語や、デッキ構築コマンドバトルとして再構成された爽快感にあふれるバトルなどを体験することができた。 舞台は、月に構築された電子虚構世界「SE.RA.PH」。ここで、すべてを叶える願望機「聖杯」を巡り行われる「月の聖杯戦争」に、プレイヤーは記憶喪失のマスターとして、パートナーとなるサーヴァントと共に挑んでいく。 ダンジョンを踏破し対戦相手の秘密を探る電子世界の「聖杯戦争」 独占先行プレイの対象となる3回戦は、トーナメント戦で繰り広げられる聖杯戦争において、すでにプレイヤーが2度、勝利したタイミングだ。一度の戦いに与えられる猶予は七日間。そのあいだに、プレイヤーは「アリーナ」の踏破、最終決戦に挑むためのふたつの鍵の獲得、対戦相手のサーヴァントの真名の究明といったミッションをこなしていく。アリーナは3Dのダンジョンとなっており、徘徊するエネミーと接触することで戦闘が始まるシンボルエンカウントのスタイルだ。 プレイヤーの前に現れた次の対戦相手は、瓜二つの容貌を備えた2人の少女・ありすとアリス。2人は主人公に「ごっこ遊び」を提案し、どこかから現れた巨大な怪物を率いてダンジョンの最奥で待っていると告げる。以前の対戦相手の手足を容赦なく引きちぎったという2人の少女は果たして何者なのか？ 彼女たちの傍に控える怪物が今回の戦いのサーヴァントなのか？ さまざまな謎を残したまま、主人公とサーヴァントはアリーナを探索し、ありすとアリスとの決戦のために必要なひとつめの鍵を探していく。 主人公が3回戦目で挑むアリーナは、プリンやキャンディなどのお菓子にあふれ、トランプの兵隊が徘徊するなど、電脳空間ながら『不思議の国のアリス』や『鏡の国のアリス』をモチーフにしたと思しきポップでスイートな意匠で統一されている。トランプの兵隊は主人公の進行を阻むために砲台から顔のついた月の形の砲弾を撃ちだしてくるため、主人公はダンジョンのどこかに隠された「勇者の盾」を見つけて砲弾を跳ね返す力を手に入れなければならない……といったように、3回戦のアリーナには徘徊するエネミーと戦う以外にもさまざまなギミックに満ちている。 アリーナの仕掛けを解きながらエネミーを倒していくつかのチェックポイントを解放し、何度か拠点へ戻ってアイテムの補充や休息などを行いつつ、与えられた期限のあいだに主人公とサーヴァントは対戦相手のサーヴァントの「真名」に繋がる情報を収集していく、というのが本作の基本的なサイクルとなっている。 シンプルながら爽快な、「セイバー」の一撃必殺デッキ …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/games/84721/ign2-fateextra-record3' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='dcf46760c1fec308a1bf08c6f22d3abf' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-04 10:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'dcf46760c1fec308a1bf08c6f22d3abf')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>ついに正式リリースされた『プチプラネット』！その独自の魅力と気になるところ</h3><div class='summary'>最大の魅力は豊富なソーシャル機能にありそう ついに配信となったHoYoverseによる新作スローライフゲーム『プチプラネット』。「どうぶつの森」ライクなリアル時間連動の生活シミュレーションゲームであり、擬人化された動物の住人たちとの交流や着せ替え、ハウジング要素などを持つ基本プレイ無料のタイトルとなっている。 これまで複数回にわたってオープンβテストが開催されており、ユーザーからのフィードバックを受けながらブラッシュアップが重ねられてきた。そんな中で、筆者もこのゲームのプレイレポートを書くのは3回目になる。 そのため、本稿は単にゲーム概要をさらうような記事ではなく、『プチプラネット』の“独自の魅力”と、“気になった部分”の双方に言及することにする。これから本作を遊ぼうと思っている人の参考になれば幸いだ。 「どうぶつの森」をベースに、独自にブラッシュアップさせた魅力 本作の遊びの大部分が『あつまれ どうぶつの森』を参照していることはプレイしていれば否が応でも伝わってくる。「クリエイトカード」と呼ばれるレシピを住人から貰って、家具や料理をクラフトする体験や、捕まえた虫や魚が博物館のように展示される「万象館」という施設。毎日ゲームを起動するたびに流れるお知らせの放送や、木々を揺らして落とす木の実。ゲーム全体のサイクルから細かなディテールまで、正直にいってプレイしていて既視感のある要素は絶えない。 一方で、「どうぶつの森」の要素を参考にしつつも、それらを独自にブラッシュアップさせている部分も多い。たとえば、自身の暮らす星のレイアウトを編集するとき、本作では「惑星建築」という機能を使って、俯瞰視点で自由に地形や家具の配置を編集することができる。 マウス操作やタッチ操作で簡単にレイアウトできるため、『あつまれ どうぶつの森』の島づくりに特にハマっていたというユーザーにとってはうれしい機能だ。島に配置できるオブジェクト自体も、上述したクリエイトカードでクラフトするものから、お店で買えるものまで、豊富な種類が用意されている。 日常の細かなコンテンツでも、「こういうの『あつまれ どうぶつの森』に欲しかった！」と思えるものが多い。仲良くなった住人を自分の家に招待して「食事会」を開けるのは、理由もなく住人が訪ねてくる「どうぶつの森」と違ってしっかりとロールプレイになっているし、家の中で住人とできるミニゲームも『あつまれ どうぶつの森』ではなぜか「ハイ＆ロー」しかなかったのに対して、本作ではしっかりとミニゲームらしいものが複数用意されていた。 &lt;img alt=&quot;&quot; class=&quot;image screenshot&quot; …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/petit-planet/84719/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='db07842d6c3741d17ff758cdba5f5346' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-04 19:25</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'db07842d6c3741d17ff758cdba5f5346')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Appleのスマートウォッチ「Apple Watch SE 3」が厳選目玉商品として最大15%オフでセール中【Amazon ブラックフライデー】</h3><div class='summary'>スリープ解除なしで時間確認ができる常時表示ディスプレイ Appleのスマートウォッチ「Apple Watch SE 3（GPSモデル）」がAmazonによる年に1度の大型セール「ブラックフライデー」の厳選目玉商品として最大15%オフで販売中だ。ラインアップは以下のとおり。 バンドサイズS/M 本体のケースサイズ40mm サンド 15%オフ ネイビーブルー 15%オフ 本体のケースサイズ44mm サンド 14%オフ ネイビーブルー 14%オフ バンドサイズM/L、本体のケースサイズ44mm サンド 14%オフ &lt;a …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/gaming-device/84700/appleapple-watch-se-315amazon' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='ae87db1e5c6be0a605d222aed94ebbf8' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-04 19:33</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'ae87db1e5c6be0a605d222aed94ebbf8')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>オーディオテクニカのワイヤレスイヤホン「ATH-TWX9MK2」が23%オフでセール中【Amazon ブラックフライデー】</h3><div class='summary'>新開発Pure Motion Driver搭載で低域から高域まで高精細に再生 オーディオテクニカのワイヤレスイヤホン「ATH-TWX9MK2」がAmazonによる年に1度の大型セール「ブラックフライデー」で23%オフのセール中だ。ラインアップは、以下の2種。 ブラック ホワイト 本製品は、フラッグシップモデル向けに新規開発された高感度ドライバー「Pure Motion Driver」を搭載したワイヤレスイヤホン。高剛性素材と高弾性素材を組み合わせた複合振動板や外磁型磁気回路、ボイスコイルの空中配線構造を採用することで、キレのある低域から伸びやかな高域まで高精細に描き出す。 &lt;img alt=&quot;&quot; class=&quot;image screenshot&quot; data-model=&quot;image&quot; data-pk=&quot;283178&quot; data-position=&quot;1&quot; …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/gaming-device/84711/ath-twx9mk223amazon' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='a497df1d877c3593d032c1253bf6c640' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-04 19:34</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'a497df1d877c3593d032c1253bf6c640')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「Cronos: Lazarus」レビュー</h3><div class='summary'>「The New Dawn」が訪れる前の闇を描く 2025年に発売された『Cronos: The New Dawn』は楽しめたものの、心から気に入ったわけではない私としては、内臓が飛び散った壁でのたうつ、胴体のねじれたトラップのように、DLCの配信を今か今かと待ちわびていたわけではない。しかし、それでも「Cronos: Lazarus」は私をすっかり夢中にさせ、一気に最後までプレイさせるだけの魅力を備えていた。4時間という控えめなプレイ時間もその理由のひとつだが、もっとも大きかったのは戦闘と移動の調整だ。ミュータントの群れをなぎ倒し、錆びついた廃墟を探索する体験が、本作のサバイバルホラーシューターとしてのゲーム性に、楽しい新鮮さをもたらしていた。 『Cronos: The New Dawn』の前日譚にあたる「Cronos: Lazarus」は、本編でもとりわけ風変わりでおもしろいキャラクターのひとり、ウォーデンに巧みに焦点を当て、本編のトラベラーに代わるプレイアブルキャラクターとして起用している。ウォーデンの目的は至って明快だ。科学者の仲間を蘇らせる試みを続けるため、ストーリーの鍵となるとある技術を求めて、崩れかけた施設を次々と巡るのである。しかし、彼の行く手には殺意に満ちたミュータントの大群がひしめく通路が立ちはだかり、「Cronos: Lazarus」はたちまち、生き残りを懸けた血みどろの試練へと変わる。短いキャンペーンのあいだ、その張り詰めた緊張感が途切れることはほとんどない。わずかに緊張が和らぐのは、時折立ち止まって近くにいる猫を撫でられるときか、あるいはトラウマになりそうな道のりについてウォーデンが皮肉めいた感想を漏らすときくらいだ。 デコイやテレポートが生み出す体験 戦闘の基本的な仕組みはほとんど変わっていない。動くものはすべて倒す必要があり、できることなら一度倒した敵をもう一度倒すのが理想だ。ほかの敵に吸収され、さらに手強い変異体へと変化するのを防ぐため、倒したばかりの死体を火炎放射器で焼き払わなければならないのである。しかし、戦闘に新鮮味を加えるべく、まったく新しいアビリティが2つ追加されており、どちらもおおむねうまく機能している。 ウォーデンは序盤から、「プレデター」風のアクティブカモフラージュで一時的に姿を消し、その場にホログラムデコイを残すことができる。これを使えば、展開したばかりの分身で敵を一方向におびき寄せてから背後に回り込んで攻撃したり、都合よく配置されたドラム缶に敵の注意を逸らしてから、血に飢えた敵の頭を吹き飛ばしたりできる。ホログラムデコイは展開後、短時間しか持続しないため、繰り返し利用して悪用することはできない。それでも、怒り狂ったオーファンの小隊にあらゆる方向から襲われるような窮地を切り抜けるうえで、大いに役立ってくれた。 「Cronos: Lazarus」はたちまち、生き残りを懸けた血みどろの試練へと変わる 「Cronos: Lazarus」の中盤では、2つ目のアップグレードを入手できる。これにより、ウォーデンは周囲の特定の場所を狙い、瞬時にテレポートできるようになる。「Dishonored」シリーズに登場するコルヴォのブリンクによく似たシステムだ。この能力を使えば、戦闘中にナイトクローラーのように敵の手が届かない場所へ瞬間移動し、態勢を立て直す時間を稼げるだけでなく、探索の自由度も大幅に高まる。段差が崩れていて以前は登れなかった階段も一瞬で上れるようになり、鉄格子のはまった窓をすり抜けて、貴重な弾薬や回復キットを探せる新たなエリアに入り込むこともできる。さらに、ちょっとしたステルス行動にも役立つ。発光する視界コーンの反対側へ瞬時に移動すれば、爆発するセントリードローンの目をかいくぐることも可能だ。 とはいえ、ウォーデンのテレポート能力が、意図せず自分を危険にさらすことも何度かあった。たとえば、戦闘エリアの反対側を狙ったつもりが、誤って背景のオブジェクトに向かってテレポートし、その中に閉じ込められてしまうことがあった。こうなると身動きが取れなくなり、特殊アビリティのクールダウンが終わって、再びブリンクで敵の手の届かない場所へ逃れられるようになるまで、必死に敵を撃退しなければならなかった。それでも総じて、ウォーデンのテレポート能力は歓迎すべきものだった。「Cronos: Lazarus」の環境の多くが本編からの使い回しのように感じられることを考えれば、少なくとも新たな移動手段が用意されているのはうれしい。 貫け、奴らを ウォーデンは興味深い新アビリティを2つ備えているものの、武器の選択肢は本編のトラベラーと比べてかなり限られている。実際、このDLCのキャンペーンを通して使用できる銃は、きっかり2丁だけだ。1丁は本編に登場したものとまったく同じショットガンのようで、もう1丁はグラディウスガンと呼ばれる新型のピストルだ。敵1体の頭蓋骨を粉砕したうえ、その背後にいるモンスターにまで弾丸が届くほどの威力を持つ。ウォーデンが使うこの肉を貫くピストルの威力によって、一部の弱いモンスターは格段に素早く倒せるようになる。しかし、だからといって生き残るのが容易になるわけではない。より頑丈な敵を倒すには、手に入る限りの弾倉をすべて撃ち尽くす必要があるからだ。 敵について言えば、「Cronos: Lazarus」に登場するのは、『Cronos: The New Dawn』とほぼ同じ顔ぶれの怪物たちだ。突進してきたり、気味の悪いイカのような腕で喉元を切り裂こうとしたりする基本的なザコ敵をはじめ、ねじれた胴体型の敵が並ぶ通路、蛍光色のできものに覆われ、酸の雲となって爆発する徘徊型の敵、銃弾を大量に浴びせなければ倒せない巨漢、さらには不揃いな手足を絡み合わせた唸り声を上げる塊となり、ぬめるような動きでスパイダーマンさながらに壁や天井をよじ登ってくる敵もいる。こうした異形の怪物たちは、どれも少々見覚えのある顔ぶれではあるものの、ウォーデンのアクションの幅が広がったことで、少なくとも戦闘にはいくらか動きが生まれている。また、左スティックを押し込むと素早く180度方向転換できるようになったのもうれしい変更点だ。特に、身動きの取りにくい狭い通路で前後両側から襲われたときには重宝した。 アクション色が強まる終盤最後の30分に差し掛かると、便利なサポートスキルも登場する。特定の敵にマークを付けると、待機している仲間に合図を送り、焼夷ライフル弾で撃ち抜いてもらえるというものだ。このスキルは非常に重宝する。というのも、「Cronos: Lazarus」はここから、これまでよりもはるかに大規模なモンスターの群れを次々と送り込んでくるからだ。やがて最終ボス戦へと発展し、生き残るにはウォーデンのデコイ設置、地形を飛び越える移動、そして援護射撃による敵の頭部狙撃を最大限に活用する必要があった。「Cronos」シリーズの荒廃した世界への短い再訪を締めくくる、実に爽快な展開だった。そして「Cronos: Lazarus」の結末は、『Cronos: The New Dawn』の物語の始まりへと、見事かつ満足感のある形でつながっている。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/cronos-lazarus/84728/cronos-lazarus' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='9139b78a6a9fff98eb77a0f5965f89ae' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-04 21:37</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'9139b78a6a9fff98eb77a0f5965f89ae')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「サカつく2026」の最新情報を発表する「サカつくTV#13」，12月14日20：00より生配信</h3><div class='summary'></div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/915/G091522/20261204069/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='252a44fd2b07d8be57512bcceb4726e6' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-04 22:35</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'252a44fd2b07d8be57512bcceb4726e6')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「そろそろ寿司を食べないと死ぬぜ！」第3作の正式タイトルは「ジ・アース」に決定。配信は2027年上旬に延期され，主題歌のデモ音源が公開</h3><div class='summary'>個人ゲーム開発者のただすめん氏は本日（2026年12月4日），「そろそろ寿司を食べないと死ぬぜ！」シリーズ第3作の正式タイトルを「そろそろ寿司を食べないと死ぬぜ！ジ・アース」と発表した。配信は2026年内から2027年上旬に延期となる。主題歌は前作に続きAintops／吉田省吾氏が担当し，デモ音源も公開された。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/064/G106420/20261204073/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='cec975df47fd0d3d7e8a9deeb81b51a7' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-04 23:23</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'cec975df47fd0d3d7e8a9deeb81b51a7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「風燕伝：Where Winds Meet」，2027年に「Detroit: Become Human」「キングダムカム・デリバランス II」「The Blood of Dawnwalker」とのコラボを実施</h3><div class='summary'>NetEaseGamesとEverstoneStudioは本日（2026年12月4日），「風燕伝：WhereWindsMeet」の2027年ロードマップを公開した。俳優のミシェル・ヨー氏や「Detroit:BecomeHuman」などとのコラボに加え，12月25日から配信される「江南」で登場する新武器「盤龍棍」，第3のゲームモードも明らかになった。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/651/G065198/20261204074/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='90d8fb57d608a6f287d59ba51aee922c' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 00:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'90d8fb57d608a6f287d59ba51aee922c')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「原神」Ver.7.3「彼女が愛する世界」が12月16日にリリース。テイワット終局の戦いが幕を開け，氷の女皇もプレイアブル化</h3><div class='summary'>HoYoverseは，オープンワールドRPG「原神」のVer.7.3「彼女が愛する世界」を12月16日にリリースすると発表した。「原神・テイワット編」のクライマックスを飾る魔神任務が開放されるほか，新たなプレイアブルキャラクターとして，氷の女皇こと★5「アナスターシャ」と，宮廷メイド長の★5「ダニカ」が実装される。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/486/G048621/20261204075/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='9a39d8de802743a7a0e57a830a66c226' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 00:22</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'9a39d8de802743a7a0e57a830a66c226')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「Halo」次回作は「Call of Duty」や「Titanfall」の開発経験者が集うMethodical Gamesが主導。Activision傘下の専任スタジオに</h3><div class='summary'>Activisionは2026年12月4日，傘下に加わったMethodicalGamesがFPS「Halo」シリーズ次回作の開発を主導すると発表した。「CallofDuty」や「Titanfall」の開発経験者が集う米国のスタジオで，今後は「Halo」に特化した制作チームとなる。HaloStudiosは既存作のサポートを引き続き担う。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/956/G095668/20261205001/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='f7a311a48c4428ee6ba1950d4e74a48e' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 10:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'f7a311a48c4428ee6ba1950d4e74a48e')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「三國志 戦棋版」はゲーム業界の新ジャンルになりたい。三国志ゲームの名物P・西山泰弘氏と共に，インタビューで真意に迫る【PR】</h3><div class='summary'>QookkaGamesの新作スマホゲーム「三國志戦棋版」のインタビューをお届けする。ユーザー先行試遊会の直後，パブリッシングプロデューサーの卓氏と，「三国志大戦」生みの親の西山泰弘氏に，本作の狙いを掘り下げてもらった。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/045/G104580/20261102029/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='2d3c5bf3a0b027f6396ae543b3477545' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 11:58</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'2d3c5bf3a0b027f6396ae543b3477545')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「G-EIGHT 2026」が台北で開幕。台湾インディーを軸に9の国と地域から260タイトル以上が集まった，過去最大の第5回［G-EIGHT］</h3><div class='summary'>台湾・台北市の花博公園爭艷館で，インディーゲームイベント「G-EIGHT2026」が2026年12月4日に開幕した。会期は6日までで，5回目となる今年は，9の国と地域から172団体が参加し，260以上のタイトルが並ぶ過去最大の規模になった。初日の会場の写真を中心に，イベントの全体像を紹介しよう。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/991/G999110/20261205004/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='b7eb02312a964960caf1e3e8ab092517' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 12:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'b7eb02312a964960caf1e3e8ab092517')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「リネージュ クラシック」，本日正式サービスを開始。戦闘や育成など，「リネージュ」のサービス開始当初の魅力を現代に再現</h3><div class='summary'>NCは本日（2026年12月5日），プレオープンを実施中のMMORPG「リネージュクラシック」について，メンテナンス終了後より正式サービスを開始すると発表した。本作は，2000年代初頭のPC向けMMORPG「リネージュ」をベースに，当時の世界観や戦闘などを現代に蘇らせるタイトルだ。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/579/G057943/20261204071/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='9fa81d9d4f8ae2d853895764d918cb87' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 12:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'9fa81d9d4f8ae2d853895764d918cb87')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「原神」日本初の常設カフェ「原神CAFE」の来店予約受付がスタート。公式サイトではグランドメニューやグッズの情報も</h3><div class='summary'>HoYoverseは2026年12月4日，2027年1月20日にオープン予定の「原神」をテーマとした日本初の常設カフェ「原神CAFE」の来店予約の事前抽選受付を開始した。これに合わせて公式サイトを正式オープンし，グランドメニューやオリジナルグッズを紹介する映像も公開している。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/486/G048621/20261205003/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='b8f3a006c856518e65360433a1ff43d2' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 12:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'b8f3a006c856518e65360433a1ff43d2')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>22歳以下の「スト6」最強プレイヤーを決める「TOPANGA CHAMPIONSHIP FUTURES U-22」，12月7日に本戦開幕</h3><div class='summary'>CELLORBは2026年12月4日，「ストリートファイター6」を用いた満22歳以下限定のリーグ制大会「TOPANGACHAMPIONSHIPFUTURESU-22」の本戦を12月7日より開催すると発表した。優勝者には賞金10万円と次回「TOPANGACHAMPIONSHIP」への出場権が与えられる。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/635/G063504/20261205002/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='1d750c32260e215dac21697f42c8b196' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 12:57</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'1d750c32260e215dac21697f42c8b196')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>クトゥルフ神話の怪異に最大4人で挑む。協力ゲーム「アーカムホラー ザ・カードゲーム」，公式デジタル版をSteamで2027年発売決定</h3><div class='summary'>SecretPlanとTreeFortGamesは本日（2026年12月5日），協力型カードゲーム「アーカムホラーザ・カードゲーム」の公式デジタル版を2027年に発売すると発表した。15人の探索者から1人を選び，1920年代の米国で怪事件を追う。ソロと最大4人のオンライン協力に対応する。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/064/G106421/20261205007/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='16b10b3087d3665d76da731b929d5192' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 13:14</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'16b10b3087d3665d76da731b929d5192')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>韓国のサブカルイベント，今年はゲームがアツい。多数の新作や大勢のコスプレイヤーで盛り上がる，急成長中の総合展示会［AGF2026］</h3><div class='summary'>12月4日から6日まで，韓国で「AnimexGameFestival2026」が開催されている。今年はNCやネクソンなど，韓国の大手をはじめ，さまざまなゲームメーカーが出展している。4Gamerも初取材を行うことになったので，まずは全体の雰囲気をお伝えしよう。コスプレイヤーが多い。露出もすごい。</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/991/G999110/20261205005/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='297fa7d199c0b9ccfa0649da5bca10da' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 13:34</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'297fa7d199c0b9ccfa0649da5bca10da')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>PC版「アストラエ・オラティオ」は片手だけでも簡単操作。新プレイアブル6人の戦闘も体験［AGF2026］</h3><div class='summary'>AGF2026で初公開されたPC版「アストラエ・オラティオ」の試遊レポート。片手でも完結するキーボード操作の手触りやAPまわりの調整，新キャラクター6人と新ボス「デスマスク」戦を紹介する。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/064/G106422/20261205006/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='3649c6865ee5966fcc53639a3c68298c' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 14:09</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'3649c6865ee5966fcc53639a3c68298c')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>弾を避けるのではなく，割って攻略する。急降下を駆使して戦う新感覚の弾幕アクション「Dream of Limbo」をチェック［G-EIGHT］</h3><div class='summary'>台湾のDreamYarnStudioが開発している「DreamofLimbo」は，宙に浮かぶ足場や敵の弾を急降下で壊しながらボスに挑む，PC向けの弾幕アクションだ。弾幕の破壊を軸とした独特のゲーム性を持つ本作について，台北で開催されているインディーゲームイベント「G-EIGHT2026」で，開発者のUni氏に話を聞いた。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/062/G106285/20261205009/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='dc3f0bd7903f7f133b1afbdf1618424f' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 14:21</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'dc3f0bd7903f7f133b1afbdf1618424f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>町の守り神を祭る廟が題材のRPG「City God Alice：城隍アリス」を試遊。図鑑で読んだ台湾の妖怪「七足壁蟹」が，窓の外に現れる［G-EIGHT］</h3><div class='summary'>台湾で開催中のゲームイベント「G-EIGHT2026」に，「CityGodAlice：城隍アリス」が出展されている。本作は，台湾の信仰と歴史を題材に，探索と謎解き，ターン制の戦闘，廟の経営を組み合わせたRPGだ。会場で試遊し，町の守り神を外国人の少女として描いた理由などを，プロデューサーの黄偉誠氏に聞いた。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/064/G106423/20261205010/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='470619e3a86ccc53776a6c4996f47c6c' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>4Gamer</span><span>2026-12-05 14:39</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'470619e3a86ccc53776a6c4996f47c6c')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「Minecraft」，新ゲームドロップ「ディープ・フリーズ」，12月8日に配信。寒冷地の地下に，氷晶が照らす「氷の洞窟」が出現</h3><div class='summary'>MojangStudiosは本日（2026年12月5日），「Minecraft」のJava版とBedrock版に向けて，新ゲームドロップ「ディープ・フリーズ」を12月8日に配信すると発表した。新バイオーム「氷の洞窟」には，乗り続けると割れる「脆い氷」が広がり，氷玉を投げる個体もいるゾンビの亜種「フロストバイト」が潜んでいる。</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.4gamer.net/games/126/G012627/20261205012/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='2fa37966cd3a088de5341872b5b038f8' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-03-31 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'2fa37966cd3a088de5341872b5b038f8')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【PrimeVideo】2026年4月の新着作品：『ザ・ボーイズ』完結や新作アニメなど充実ラインアップ - オリコンニュース</h3><div class='summary'>【PrimeVideo】2026年4月の新着作品：『ザ・ボーイズ』完結や新作アニメなど充実ラインアップ オリコンニュース</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiVkFVX3lxTE9aQzQxMUNXSkU3cEg3ZS1yN3BzZ1lJTzRyV3Uxb1l4M2ktbGttbC1FYkJwMEtBZkNvU2twaW1GTjRLNHd6VWo0ZHc1NjlRcFY3b3pVTUdn?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='3721b88fe7b7ec7fd1180c43f6f23712' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-06-26 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'3721b88fe7b7ec7fd1180c43f6f23712')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【PrimeVideo】2026年7月の新着作品:高橋一生×斎藤工×水上恒司『犯罪者』、新作『攻殻機動隊』など話題作続々 - オリコンニュース</h3><div class='summary'>【PrimeVideo】2026年7月の新着作品:高橋一生×斎藤工×水上恒司『犯罪者』、新作『攻殻機動隊』など話題作続々 オリコンニュース</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiVkFVX3lxTE1UV0ROSFd6aC1wZ1RIWVlRYTNQVWZBQTJ6eDUzR2FsQXEzX2paT00wdHZ3dWxUenhWdzltUlBBMmhXNm0yVlgwUkZfdWlJTXd4YzJ1Rkpn?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='0b35e92c66c84d0c73b703d01fbdd9fd' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-07-12 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'0b35e92c66c84d0c73b703d01fbdd9fd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>配信ランキング一番乗りの夏アニメは『落第賢者』！第２クール開始の人気作も【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 - BANGER!!!（バンガー!!!）映画評論・情報サイト</h3><div class='summary'>配信ランキング一番乗りの夏アニメは『落第賢者』！第２クール開始の人気作も【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 BANGER!!!（バンガー!!!）映画評論・情報サイト</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSkFVX3lxTFAtekt4Y0xoV3BxU0czSk9ZVjZpOWNyQUgyU3N1UHQ5ODVxdXFnM0tfZ0QtVkhyRFEzcTVGakFVWHpOTzJ3c2pXUjVB?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='93062638001b3d6d02bbf365baf69ec7' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-08-09 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'93062638001b3d6d02bbf365baf69ec7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>30年を経て待望のアニメ化！ファンの“熱量”が生んだ復活新作『鉄鍋のジャン！』が人気急上昇【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 | BANGER!!!（バンガー） 映画愛、爆発!!! あなたが観たい、おすすめ映画・ドラマが一発でみつかる - banger.jp</h3><div class='summary'>30年を経て待望のアニメ化！ファンの“熱量”が生んだ復活新作『鉄鍋のジャン！』が人気急上昇【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 | BANGER!!!（バンガー） 映画愛、爆発!!! あなたが観たい、おすすめ映画・ドラマが一発でみつかる banger.jp</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSkFVX3lxTFB4cE90aWd1QmY2LXo4el96cS1HY1VQTGYtWkNmUkcxTTVXb0gzOEYxcW5kT05iaFh5RkZDekdpQmlQa3M4eG5LU19B?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='eebd4a0332efc82578b70814f879c8cd' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-10-02 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'eebd4a0332efc82578b70814f879c8cd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>二宮和也主演『８番出口』、新作ドラマ「キャリー」、イム・シワン出演「罪深いあなた」ほか見放題独占配信 10月のPrimeVideo - cinemacafe.net</h3><div class='summary'>二宮和也主演『８番出口』、新作ドラマ「キャリー」、イム・シワン出演「罪深いあなた」ほか見放題独占配信 10月のPrimeVideo cinemacafe.net</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiaEFVX3lxTFBpMkhzeTVwY2txQ01INGluVHAybE14eVNWSU5VbGE4RVpWVXZhQVlRX2FhREM2c01ETkJRVEhGTDVqQkZteUdZcmp6c3FTWmwyekhiLXNRenZYXzVZTTFQak1lTldlVm44?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='6543fbb7bc7eb43f03830036b696dfd6' data-region='JP' data-score='4' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-26 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'6543fbb7bc7eb43f03830036b696dfd6')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>今年は日本からも豪華アーティストが登場！『2026 Asia Artist Awards Live』の見どころを紹介 - Disney Plus</h3><div class='summary'>今年は日本からも豪華アーティストが登場！『2026 Asia Artist Awards Live』の見どころを紹介 Disney Plus</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMifEFVX3lxTFBNMzZfSFpXMTFNYm5uRjloY25IRS1VUWtOWlFlU3FZSWtTd3VTMkxqMDNCTS00RUwzSlBGX0ZGVXA3OTJjTFprck5mWXNXVEFfWnhoVWtWQlpCYVJWckNIS2pTajM2UkFnUWZsa1dnX2dNQXA4dzBnZ0ZCMXE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='691267d90fc5f6544b5fa0329457e5ea' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-11-26 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'691267d90fc5f6544b5fa0329457e5ea')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>小林由美子＆矢島晶子が兄妹役に Netflixアニメ『フールナイト』配信開始 - オリコンニュース</h3><div class='summary'>小林由美子＆矢島晶子が兄妹役に Netflixアニメ『フールナイト』配信開始 オリコンニュース</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiT0FVX3lxTFByZ0xHckhiQnZPVnQ5SXExUjRrWjNXbFpURlJNQU1ONUlVWmlhY19MY2JtaWtCbm9rLWs4bTBoTm53NWZRYi1zalJ3LUJwdUE?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='471434a01fd16e36ee0800d8223b9116' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-11-30 10:28</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'471434a01fd16e36ee0800d8223b9116')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Amazon Prime Videoで配信予定の新作韓国ドラマ【2026年最新】 - 海外ドラマNAVI</h3><div class='summary'>Amazon Prime Videoで配信予定の新作韓国ドラマ【2026年最新】 海外ドラマNAVI</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSEFVX3lxTE1OUDB2Q3ZqRThoTzRReDl5bDAxZGdFanI4THltNVFrNk1xTmV4MV9EVi1sWkJyc1hBX0M1NHNKR2RWLVAtV2lnaw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='7c90120fe9043bd187f2f01ceb158ae3' data-region='JP' data-score='4' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-12-01 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'7c90120fe9043bd187f2f01ceb158ae3')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【2026年12月】Amazonプライムビデオおすすめ映画45選！ - オリコン顧客満足度ランキング</h3><div class='summary'>【2026年12月】Amazonプライムビデオおすすめ映画45選！ オリコン顧客満足度ランキング</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#00a8e122;border-color:#00a8e1;color:#00a8e1'>📦 Prime</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiggFBVV95cUxNZlZEVHhjdjliVTlNbHgtc2NEY0lCUXNMRGhqeGEzbFhlaEIyTG8tWk85Q1RGalhxZW5KY1ZxcE5ZS1Z4WkIzaHFNMEtrOE56bTg3YWxUVk5xR1NRcUJvRlg0UEFNZTRTSjdEal9ETWZ5Uk5oX2RmWlA2cUd4cmN0dVRR?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='26828fd4bb01350f70053d8d82cfa58b' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-02 03:33</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'26828fd4bb01350f70053d8d82cfa58b')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>小林由美子＆矢島晶子が兄妹役に Netflixアニメ『フールナイト』配信開始 - 山陽新聞</h3><div class='summary'>小林由美子＆矢島晶子が兄妹役に Netflixアニメ『フールナイト』配信開始 山陽新聞</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiZEFVX3lxTE1JcWZBV3djYnFMWGNPX3BIa3NISm9QRW5lUG5PeVdCQ3A5LUJCMzJZc0ZGdS13SDVTeWRmNzNiOXhQTFF0Qk1VVVQ0Y3pTWU4zY3hrMUI4OVRlTWNfRDVnV2NnU0M?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='df1a3b51f83739883d71c596f99d1acd' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-02 12:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'df1a3b51f83739883d71c596f99d1acd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>チョコレートプラネット、ジャルジャルら実力派コント師7組の新作コントがNetflixで独占配信! - Fany Magazine</h3><div class='summary'>チョコレートプラネット、ジャルジャルら実力派コント師7組の新作コントがNetflixで独占配信! Fany Magazine</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSEFVX3lxTE5DY29HTmtfeXhqcUJvV2NXVkVqMjNfdDFoLVJtUkowU2ZfME56c29uUXpfVlQxM3k2NjJJNVFPY2lxVDZlLXlrYw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='82d99702a5c025b9b01b650b32cecd60' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-02 18:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'82d99702a5c025b9b01b650b32cecd60')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Netflix 2026年12月公開の最新作！ 『エミリー、パリへ行く: シーズン6』が配信開始 - Vogue Japan</h3><div class='summary'>Netflix 2026年12月公開の最新作！ 『エミリー、パリへ行く: シーズン6』が配信開始 Vogue Japan</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMibEFVX3lxTFBSbGZvN1M2VUdOZXIyU0dONkVmRUpWakZkVVVrVmhyUENtV3RlU00zNml4YVRSOHVIMENtdUJUb0JlVzhNTjNVWnNOS1BVYm5PcklQckVOSjkwYUItSGg4TUswcXpIR2NHRG84cg?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='eeca3363f219d3dacb3d06c0ce858d9d' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 00:48</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'eeca3363f219d3dacb3d06c0ce858d9d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「思わず叫んだ」「見れるなんて！」…深田恭子＆金城武『神様、もう少しだけ』Netflix配信開始【あらすじ・キャスト】 - 山陽新聞</h3><div class='summary'>「思わず叫んだ」「見れるなんて！」…深田恭子＆金城武『神様、もう少しだけ』Netflix配信開始【あらすじ・キャスト】 山陽新聞</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMickFVX3lxTE84ZC0zU2JVOWxDY0I1cFRYS2JrREtuT0I5M1BlRHNxRWJka1Jvc0t0elltLXJ4TFFDdlY3TWxYd2VHOFNzMTBfMmM2ay1waXhRUDcxWlhBVTRlRnd2OTZySmRPay1LdVM0RFJ0R1JCcW9rZw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='bac0708074f0c35b56680c9233c86fdb' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 18:55</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'bac0708074f0c35b56680c9233c86fdb')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Netflix（ネットフリックス）「ハニートラップ」はいつ配信開始？Netflix以外で見る方法は？ - DAZN</h3><div class='summary'>Netflix（ネットフリックス）「ハニートラップ」はいつ配信開始？Netflix以外で見る方法は？ DAZN</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMitwFBVV95cUxOcldYOUJ5dzFVOS02OHpCVG03bW92OTRXY19FRkJ1YXItX1VqWGNqY05QQU8tZGdGX0NIVmN6Y0tSTVN0RlBIZEJ4cDhFUlVnZUk3emQtd3lyNnZ5czJrZmEyRFpQd2MtU092d3dFVXFOMWpNMjZpRHN0LWdkWkhhZjQ1WlNsQ29SOS0zd1hsc3piZXktM1lHU2kySnI0bzBwaV95RUZTV1pLcVBPQjBMUzVnRno5UGc?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='a9fa1c8e9cf8ad8abe0abda1c3c67980' data-region='JP' data-score='4' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-12-04 12:27</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'a9fa1c8e9cf8ad8abe0abda1c3c67980')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>2026年12月の配信新作：Netflix、Disney+、Prime Videoで観たい映画・シリーズ - Sortir à Paris</h3><div class='summary'>2026年12月の配信新作：Netflix、Disney+、Prime Videoで観たい映画・シリーズ Sortir à Paris</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMi-wFBVV95cUxQQU9JUjktMGRoXzFCTFhfdmdRd09obVR2anlZV29YdzVjc3hEV1VBUzJPcXBlVmRManZRVGM4RzZnUXNQc1pWUGlVQmlWUlBUc19sNExjbnlrUHdvUU9OZElobmJ6al9uX0FiV0VJaUI5bmxnNnNFem5udC1MWUt1aFAwdmh1ZlVpd1hSLTlNbTZBRkhSWS0xYzBjMHJVYnMzMURyT0I2YmxTR1gzYjZKN19rcF95RlhNbzMzNE9xZ2c3ZWI3Yld3dlllLXRrbHQ4TlZKLUF2ZElDRVc3TURfMWVZb0gyb09RSVVScGhmZTV1NHJKM3ZHWXdPaw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-4' data-cardid='af33ff578b8427786ed9a2cb0f2164d1' data-region='JP' data-score='4' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-05 12:30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'af33ff578b8427786ed9a2cb0f2164d1')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>ミセス大森元貴、timelesz菊池風磨がW主演「#真相をお話しします」Netflixで配信 - ナタリー</h3><div class='summary'>ミセス大森元貴、timelesz菊池風磨がW主演「#真相をお話しします」Netflixで配信 ナタリー</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★4</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiS0FVX3lxTE9BaVlkbUJlTXBvSHlSdVl2S0tRZzZ3Zk90Ri00YkRyU3dJT0hYblFCMkdJcHZKUU9sNG5ERXc5NFAzcWUwNV9JZjZyYw?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='66bc8c080c1f4dd8c891d99088c8ad33' data-region='JP' data-score='3' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-06-07 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'66bc8c080c1f4dd8c891d99088c8ad33')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【プライムビデオ 最新の人気アニメ】のんびり異世界＆極寒世界SFアニメに注目！【アマプラ おすすめ PrimeVideo】 - BANGER!!!（バンガー!!!）映画評論・情報サイト</h3><div class='summary'>【プライムビデオ 最新の人気アニメ】のんびり異世界＆極寒世界SFアニメに注目！【アマプラ おすすめ PrimeVideo】 BANGER!!!（バンガー!!!）映画評論・情報サイト</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSkFVX3lxTFBVbklYU2FITUEwYXNwc0ozQmpxQzFrdS1NU2p6dFR6SnprVlNkWXliRnRPTkNpaVh2RHZocjhKMmgzeTlOQ3Zvd0VR?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='1d50e2500de4bc7978532ee7feb23e33' data-region='JP' data-score='3' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-07-26 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'1d50e2500de4bc7978532ee7feb23e33')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「室町時代×ダンス」のハイクオリティアニメに注目！“異世界”隆盛の中で気を吐く歴史青春もの【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 | BANGER!!!（バンガー） 映画愛、爆発!!! あなたが観たい、おすすめ映画・ドラマが一発でみつかる - banger.jp</h3><div class='summary'>「室町時代×ダンス」のハイクオリティアニメに注目！“異世界”隆盛の中で気を吐く歴史青春もの【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 | BANGER!!!（バンガー） 映画愛、爆発!!! あなたが観たい、おすすめ映画・ドラマが一発でみつかる banger.jp</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSkFVX3lxTE5HVXg5ZFNuS2dEOW9oRUlNOXpfa09Ga3ZRTDc2NFJGV2tsTTFxRTRqTGw5V09KaHoxc0ZfVW9wS3ptWC1haDNJR1pR?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='f350784fb7c5ef764034c46f1909ab44' data-region='JP' data-score='3' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-07-27 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'f350784fb7c5ef764034c46f1909ab44')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ディズニープラス】「Disney+」2026年8月の注目の配信作が発表！ - スクリーンオンライン</h3><div class='summary'>【ディズニープラス】「Disney+」2026年8月の注目の配信作が発表！ スクリーンオンライン</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE5HWDNMVndaN252Y3F5U2ktUHJqSklSRjVUZi1vaFpXX3l6NDdJRXVmeHVRUjhYOEI2VEJtUzk5V3lPcGFkdkFiVWdxSWo?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='0c3a1d110b070ec4b9979bba40405535' data-region='JP' data-score='3' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-09-06 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'0c3a1d110b070ec4b9979bba40405535')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『まどか☆マギカ』や藤本タツキ短編集など“映画化で話題”の作品が配信でも人気急上昇【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 - BANGER!!!（バンガー!!!）映画評論・情報サイト</h3><div class='summary'>『まどか☆マギカ』や藤本タツキ短編集など“映画化で話題”の作品が配信でも人気急上昇【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 BANGER!!!（バンガー!!!）映画評論・情報サイト</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSkFVX3lxTE12NHBVU1lSM1BmNFNyVFBBSEtKbFIzV2JxajVaUWlWal9fZ0t3T0Nya0dfcGhqRDJSdUFHSFkwV0ZCUGViTU1udW1n?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='f7d896d45eafe984a98e0ebaff42cd4a' data-region='JP' data-score='3' data-platform='prime'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Prime Video新作</span><span>2026-09-20 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'f7d896d45eafe984a98e0ebaff42cd4a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>実写『ルックバック』国際映画祭で“３冠達成”の影響か？短編アニメ集が配信で人気急上昇【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 | BANGER!!!（バンガー） 映画愛、爆発!!! あなたが観たい、おすすめ映画・ドラマが一発でみつかる - banger.jp</h3><div class='summary'>実写『ルックバック』国際映画祭で“３冠達成”の影響か？短編アニメ集が配信で人気急上昇【プライムビデオ 最新の人気アニメ／アマプラ おすすめ PrimeVideo】 | BANGER!!!（バンガー） 映画愛、爆発!!! あなたが観たい、おすすめ映画・ドラマが一発でみつかる banger.jp</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag'>Prime</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiSkFVX3lxTE1uSVlmdE9YczNVMEp6OFZma2dOaS1UWlFCNVJEUWJWUVV2YXZ1NDFiYlZKOUtBbEhJV29lNFVUbXRsd052dC1HREF3?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='43f0a23a9e73cdbaf3a5c9cdb52b8c7f' data-region='JP' data-score='3' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-09-25 16:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'43f0a23a9e73cdbaf3a5c9cdb52b8c7f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ディズニープラス】「Disney+」2026年10月の注目の配信作が発表！ - スクリーンオンライン</h3><div class='summary'>【ディズニープラス】「Disney+」2026年10月の注目の配信作が発表！ スクリーンオンライン</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE44NkJFQjB2YTNyZi1FSzh1eVJUMF81OGpkYXczYW15a3J3cnhwRkw0bVZyWmlXTEdpb1NjVEFOcDRtVW45R3A1RnAxSDg?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='a35e4c33f1031428953be6b799596c8a' data-region='JP' data-score='3' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-13 17:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'a35e4c33f1031428953be6b799596c8a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ディズニープラス】「Disney+」2026年11月の注目の配信作が発表！ - スクリーンオンライン</h3><div class='summary'>【ディズニープラス】「Disney+」2026年11月の注目の配信作が発表！ スクリーンオンライン</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE5FSVdOdHdDTExBdlVta1ItYTE1YXF0SnVFb3N6RUQtak9aakM3U2ZzS2VydHZ5dG9zblVuUVllcG80QURBVTFTb3FFdEM?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='c5e7ab435f8a904bf8da592b4c58f0c0' data-region='JP' data-score='3' data-platform='disney'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Disney+新作</span><span>2026-11-26 22:44</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'c5e7ab435f8a904bf8da592b4c58f0c0')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【ディズニープラス】「Disney+」2026年12月の注目の配信作が発表！ - スクリーンオンライン</h3><div class='summary'>【ディズニープラス】「Disney+」2026年12月の注目の配信作が発表！ スクリーンオンライン</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#8cc7ff22;border-color:#8cc7ff;color:#8cc7ff'>✨ Disney+</span><span class='tag'>Disney+</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMiTEFVX3lxTE1WTkZ4aU03R2Rsc0RjTkVTN01ncGpNWmREMjAzOWlabl9Ia3ZlUFJkdjlDWnNKekRhZHhfNVA3S253bEcyek1MX3g3VXI?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card ' data-cardid='ab7be562d4c19f3f17e36eec7f686e06' data-region='JP' data-score='3' data-platform='netflix'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>Google News - Netflix新作</span><span>2026-12-03 17:19</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'ab7be562d4c19f3f17e36eec7f686e06')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Netflix（ネットフリックス）2026年12月のおすすめ配信作品｜映画やドラマ・話題のシリーズ作品など - DAZN</h3><div class='summary'>Netflix（ネットフリックス）2026年12月のおすすめ配信作品｜映画やドラマ・話題のシリーズ作品など DAZN</div></div>
+  <div class='tags'><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 配信</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag' style='background:#e5091422;border-color:#e50914;color:#e50914'>📺 Netflix</span><span class='tag'>Netflix</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★3</span></div>
+  <a class='open-btn' href='https://news.google.com/rss/articles/CBMitgFBVV95cUxORUh2MENQMWJoY1RNeVN0WWpjV0JRTGg0T3VtMXpuVmtPbTlLM1ItZnFRQzhfOUNXNDhOTVZrbHliWE9pdGhQSnZtQllBZS1WdXBlc3RvQjh6NVJGdHRTX2Q2T05XaXpta1VOMXBqRnBRVWs4Y0FmcUVGTlRZWGRGUlFEcnF1N2EzM2l3LUp2ZmMtbDJDS05xeXFNR21EeUVRVzNINWZVd3hpTDFNTE9QNnJqYjZzUQ?oc=5' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='4be33f516fcf5f171af5d6119c6ad97c' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-04 14:57</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'4be33f516fcf5f171af5d6119c6ad97c')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Nao Toyama Celebrates 10 Years: Naobou -The Best- Will be Released on March 11, 2027</h3><div class='summary'>Voice actress and singer Nao Toyama has announced that her first-ever greatest hits album Naobou -THE BEST- will be released on her birthday Thursday,...</div></div><div class='lang-pane lang-ja hidden'><h3>Nao Toyama Celebrates 10 Years: Naobou -The Best- Will be Released on March 11, 2027</h3><div class='summary'>Voice actress and singer Nao Toyama has announced that her first-ever greatest hits album Naobou -THE BEST- will be released on her birthday Thursday,...</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/press-release/2026-12-04/nao-toyama-celebrates-10-years-naobou-the-best-will-be-released-on-march-11-2027/.244463' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='b8a2e90792499622e16ab7b2fa7727d5' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-04 17:07</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'b8a2e90792499622e16ab7b2fa7727d5')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Fudou Fudono&#x27;s Sagami-san wa Nisemono Manga Gets Live-Action Series</h3><div class='summary'>Series starring Kōshū Hirano, Ayana Taniguchi debuts on January 4</div></div><div class='lang-pane lang-ja hidden'><h3>Fudou Fudono&#x27;s Sagami-san wa Nisemono Manga Gets Live-Action Series</h3><div class='summary'>Series starring Kōshū Hirano, Ayana Taniguchi debuts on January 4</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/news/2026-12-04/fudou-fudono-sagami-san-wa-nisemono-manga-gets-live-action-series/.244454' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='1af51ad20531613554f5ccaa50ce4cdf' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-04 19:54</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'1af51ad20531613554f5ccaa50ce4cdf')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>The Diary of a Middle-Aged Sage&#x27;s Carefree Life in Another World TV Anime Reveals January 4 Debut in Video</h3><div class='summary'>More cast, theme song artists also revealed</div></div><div class='lang-pane lang-ja hidden'><h3>The Diary of a Middle-Aged Sage&#x27;s Carefree Life in Another World TV Anime Reveals January 4 Debut in Video</h3><div class='summary'>More cast, theme song artists also revealed</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/news/2026-12-04/the-diary-of-a-middle-aged-sage-carefree-life-in-another-world-tv-anime-reveals-january-4-debut-in-/.244474' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='3af76c7458a59b00b4faa23b956bc446' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-04 23:00</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'3af76c7458a59b00b4faa23b956bc446')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Fate/EXTRA Record Demo Serves up High-stakes JRPG Battles and Intrigue on PlayStation and Nintendo Switch Consoles on Dec. 18</h3><div class='summary'>Marvelous Europe Also Announces Digital Pre-orders to Begin on Dec. 4London, UK — 4 December 2026 — Marvelous Europe today announced that a free...</div></div><div class='lang-pane lang-ja hidden'><h3>Fate/EXTRA Record Demo Serves up High-stakes JRPG Battles and Intrigue on PlayStation and Nintendo Switch Consoles on Dec. 18</h3><div class='summary'>Marvelous Europe Also Announces Digital Pre-orders to Begin on Dec. 4London, UK — 4 December 2026 — Marvelous Europe today announced that a free...</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/press-release/2026-12-04/fate-extra-record-demo-serves-up-high-stakes-jrpg-battles-and-intrigue-on-playstation-and-nintendo-/.244479' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='d6ad5de8b36b9ebc900f58135d47a7f7' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-05 01:15</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'d6ad5de8b36b9ebc900f58135d47a7f7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Ai Okaue&#x27;s Roar: A Star in the Abyss Manga Resumes After Almost 2 Years</h3><div class='summary'>Manga went on hiatus in 2025 for Okaue to focus on son&#x27;s college exams, her injured hand&#x27;s rehabilitation</div></div><div class='lang-pane lang-ja hidden'><h3>Ai Okaue&#x27;s Roar: A Star in the Abyss Manga Resumes After Almost 2 Years</h3><div class='summary'>Manga went on hiatus in 2025 for Okaue to focus on son&#x27;s college exams, her injured hand&#x27;s rehabilitation</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/news/2026-12-04/ai-okaue-roar-a-star-in-the-abyss-manga-resumes-after-almost-2-years/.244358' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='b4b0ba68556661b90da6947336146c28' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-05 03:15</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'b4b0ba68556661b90da6947336146c28')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>New Live-Action Hana-Kimi Series Casts Manahiro Ishikawa</h3><div class='summary'>Ishikawa plays Takeshi Kitahanada</div></div><div class='lang-pane lang-ja hidden'><h3>New Live-Action Hana-Kimi Series Casts Manahiro Ishikawa</h3><div class='summary'>Ishikawa plays Takeshi Kitahanada</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/news/2026-12-04/new-live-action-hana-kimi-series-casts-manahiro-ishikawa/.244347' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='525b8d4ffbe828557c1a8fb3503dfa0c' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-05 05:15</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'525b8d4ffbe828557c1a8fb3503dfa0c')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Omniscient Reader Wins Grand Prize at 2026 World Webtoon Awards</h3><div class='summary'>Other winners included: A Man&#x27;s Man , Formula for Romance , Savior of Divine Blood , Yumi&#x27;s Cells</div></div><div class='lang-pane lang-ja hidden'><h3>Omniscient Reader Wins Grand Prize at 2026 World Webtoon Awards</h3><div class='summary'>Other winners included: A Man&#x27;s Man , Formula for Romance , Savior of Divine Blood , Yumi&#x27;s Cells</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-hot'>🔥 Hot</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/news/2026-12-04/omniscient-reader-wins-grand-prize-at-2026-world-webtoon-awards/.244466' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='f14b8fdf1eb26fd374934df123fd6bcd' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-05 07:15</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'f14b8fdf1eb26fd374934df123fd6bcd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Webtoon-Based Live-Action Series Nameless Lantern to Debut in 2027</h3><div class='summary'>Actor Jong-hyeop Chae will star in series as king&#x27;s second son who is known for his handsome appearance, abilities in both literary &amp; martial arts</div></div><div class='lang-pane lang-ja hidden'><h3>Webtoon-Based Live-Action Series Nameless Lantern to Debut in 2027</h3><div class='summary'>Actor Jong-hyeop Chae will star in series as king&#x27;s second son who is known for his handsome appearance, abilities in both literary &amp; martial arts</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/news/2026-12-04/webtoon-based-live-action-series-nameless-lantern-to-debut-in-2027/.244467' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='6c4fa37196bfe7b82d682a3d6e6bd206' data-region='Global' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Anime News Network</span><span>2026-12-05 13:59</span></div>
+    <div class='card-lang-toggle'><button class='card-lang-btn active' onclick="switchCardLang(this,'en')">EN</button><button class='card-lang-btn' onclick="switchCardLang(this,'ja')">JA</button><button class='read-btn' onclick="markRead(this,'6c4fa37196bfe7b82d682a3d6e6bd206')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Star Detective Precure&#x27;s Cure Mystique Joins Street Fighter 6 Posing</h3><div class='summary'>Cure Answer had her turn. Now it&#x27;s time for her partner</div></div><div class='lang-pane lang-ja hidden'><h3>Star Detective Precure&#x27;s Cure Mystique Joins Street Fighter 6 Posing</h3><div class='summary'>Cure Answer had her turn. Now it&#x27;s time for her partner</div></div>
+  <div class='tags'><span class='tag' style='background:#8e7dff22;border-color:#8e7dff;color:#8e7dff'>🎌 アニメ</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://www.animenewsnetwork.com/interest/2026-12-04/star-detective-precure-cure-mystique-joins-street-fighter-6-posing/.244475' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article></div>
+</section>
+</div><footer>Watch Hub + — Generated at 2026-12-05 14:59</footer>
+<script>
+function setPageLang(lang) {
+  localStorage.setItem('page_lang_pref', lang);
+  document.querySelectorAll('.page-lang-btn').forEach(function(btn){ btn.classList.remove('active'); });
+  var enBtn = document.getElementById('btnPageEN');
+  var jaBtn = document.getElementById('btnPageJA');
+  document.querySelectorAll('.item-card').forEach(function(card){
+    var enPane = card.querySelector('.lang-en');
+    var jaPane = card.querySelector('.lang-ja');
+    if(!enPane || !jaPane) return;
+    if(lang === 'ja') {
+      enPane.classList.add('hidden');
+      jaPane.classList.remove('hidden');
+      if(jaBtn) jaBtn.classList.add('active');
+      if(enBtn) enBtn.classList.remove('active');
+    } else {
+      enPane.classList.remove('hidden');
+      jaPane.classList.add('hidden');
+      if(enBtn) enBtn.classList.add('active');
+      if(jaBtn) jaBtn.classList.remove('active');
+    }
+  });
+}
+function switchCardLang(btn, lang) {
+  var card = btn.closest('.item-card');
+  if (!card) return;
+  card.querySelectorAll('.card-lang-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var enPane = card.querySelector('.lang-en');
+  var jaPane = card.querySelector('.lang-ja');
+  if (lang === 'ja') { if(enPane) enPane.classList.add('hidden'); if(jaPane) jaPane.classList.remove('hidden'); }
+  else { if(enPane) enPane.classList.remove('hidden'); if(jaPane) jaPane.classList.add('hidden'); }
+}
+function markRead(btn, id) {
+  localStorage.setItem('watch_hub_plus_read_' + id, '1');
+  var card = btn.closest('.item-card');
+  if (card) card.classList.add('is-read');
+}
+(function(){
+  document.querySelectorAll('.item-card').forEach(function(card){
+    var id = card.dataset.cardid;
+    if(localStorage.getItem('watch_hub_plus_read_' + id) === '1') card.classList.add('is-read');
+  });
+  var current = localStorage.getItem('page_lang_pref') || 'en';
+  setPageLang(current);
+})();
+
+(function(){
+  var fRegion = 'JP';
+  var fScore = 'all';
+  var fPlatform = 'all';
+  var search = '';
+  function applyFilters(){
+    document.querySelectorAll('.item-card').forEach(function(card){
+      var show = true;
+      if(fRegion !== 'all' && (card.dataset.region || '') !== fRegion) show = false;
+      if(fScore !== 'all' && parseInt(card.dataset.score || '1', 10) < parseInt(fScore, 10)) show = false;
+      if(fPlatform !== 'all' && (card.dataset.platform || '') !== fPlatform) show = false;
+      if(search && !(card.textContent || '').toLowerCase().includes(search.toLowerCase())) show = false;
+      card.style.display = show ? '' : 'none';
+    });
+    document.querySelectorAll('.mini-item[data-region]').forEach(function(item){
+      var show = true;
+      if(fRegion !== 'all' && (item.dataset.region || '') !== fRegion) show = false;
+      if(fPlatform !== 'all' && (item.dataset.platform || '') !== fPlatform) show = false;
+      item.style.display = show ? '' : 'none';
+    });
+  }
+  document.querySelectorAll('.flt-region').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-region').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fRegion = btn.dataset.region;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.flt-score').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-score').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fScore = btn.dataset.score;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.flt-platform').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-platform').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fPlatform = btn.dataset.platform;
+      applyFilters();
+    });
+  });
+  var sb = document.getElementById('searchBox');
+  if(sb){ sb.addEventListener('input', function(){ search = this.value; applyFilters(); }); }
+  applyFilters();
+})();
+
+</script>
+</body></html>

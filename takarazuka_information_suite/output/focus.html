@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Takarazuka Information Suite - focus.html</title>
+<style>
+:root{
+  --bg:#0d1016;--panel:#151a23;--panel2:#1b2230;--line:#2a3446;
+  --text:#ebf0f8;--muted:#9ba9bc;--accent:#4ea1ff;--accent2:#1e2f49;
+  --ok:#1f6f53;--warn:#8a5a17;--bad:#7c3038;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',Meiryo,sans-serif}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;background:rgba(13,16,22,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1480px;margin:0 auto;padding:14px 20px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.title h1{margin:0;font-size:22px;font-weight:800}
+.title .sub{margin-top:4px;color:var(--muted);font-size:12px}
+.right-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.page-lang-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:9px 14px;font-size:13px;cursor:pointer;transition:all .15s}
+.page-lang-btn.active{background:var(--accent2);border-color:var(--accent);color:#eaf4ff}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nav a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid rgba(255,255,255,.10);color:var(--text);background:rgba(255,255,255,.03);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;transition:all .18s ease}
+.nav a:hover{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06)}
+.nav a.active{background:linear-gradient(135deg,#4ea1ff,#5a86ff);border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(78,161,255,.3)}
+.main{max-width:1480px;margin:18px auto;padding:0 20px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat .num{font-size:26px;font-weight:800;margin-bottom:4px}
+.stat .label{color:var(--muted);font-size:12px}
+.stat .icon{font-size:22px;margin-bottom:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.flt-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 13px;font-size:13px;cursor:pointer;transition:all .15s}
+.flt-btn:hover{border-color:var(--accent)}
+.flt-btn.active{background:var(--accent2);border-color:var(--accent);color:#eaf4ff}
+.search{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:7px 12px;font-size:13px;min-width:220px}
+.search::placeholder{color:var(--muted)}
+.filter-label{color:var(--muted);font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.grid.list{grid-template-columns:1fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .18s,opacity .18s}
+.card:hover{border-color:var(--accent)}
+.card.is-read{opacity:.45}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px;align-items:center}
+.card-lang-toggle{display:flex;gap:5px;flex-shrink:0;align-items:center}
+.card-lang-btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.card-lang-btn.active{background:var(--accent2);border-color:var(--accent);color:#eaf4ff}
+.read-btn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;transition:all .15s}
+.read-btn:hover{border-color:#666}
+.card h3{margin:0;font-size:15px;line-height:1.5;font-weight:700}
+.summary{color:#ced7e6;font-size:13px;line-height:1.6}
+.lang-pane.hidden{display:none!important}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid transparent}
+.tag-official{background:#173126;border-color:#2f7254;color:#c6f1dc}
+.tag-score5,.tag-score4{background:#1e1a3a;border-color:#a78bfa;color:#e0d9ff}
+.tag-score3{background:#1e2f49;border-color:#4ea1ff;color:#cae2ff}
+.tag-score2{background:#2d2014;border-color:#8a6a31;color:#ffe0a2}
+.tag-score1{background:#1e1e1e;border-color:#444;color:#aaa}
+.tag-theme{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid transparent;font-weight:600}
+.tag-new{background:#1a2e1a;border-color:#2ecc71;color:#2ecc71;font-weight:800;animation:pulse 1.5s infinite}
+.tag-bullish{background:#1a2e1a;border-color:#2ecc71;color:#2ecc71}
+.tag-bearish{background:#2e1a1a;border-color:#e74c3c;color:#e74c3c}
+.tag-neutral{background:#1e1e2e;border-color:#636e72;color:#9ba9bc}
+.tag-usd-strong{background:#1a2040;border-color:#4ea1ff;color:#a8d4ff}
+.tag-usd-weak{background:#2e1a1a;border-color:#e74c3c;color:#ffb3b3}
+.tag-jpy-strong{background:#1a2e1a;border-color:#2ecc71;color:#a8ffcc}
+.tag-jpy-weak{background:#2e2a1a;border-color:#f39c12;color:#ffe0a2}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.lang-badge{font-size:11px;padding:2px 6px;border-radius:4px;background:#2a3446;color:var(--muted)}
+.lang-badge.ja{background:#173126;color:#c6f1dc}
+.lang-badge.en{background:#1e2f49;color:#cae2ff}
+.open-btn{display:inline-flex;justify-content:center;align-items:center;background:var(--accent2);border:1px solid var(--accent);color:#eaf4ff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;margin-top:4px;transition:all .15s}
+.open-btn:hover{background:#2a4a80}
+.theme-section{margin-bottom:28px}
+.theme-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.theme-header h2{margin:0;font-size:17px;font-weight:800}
+.theme-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid transparent}
+.cb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.cb-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.cb-card .cb-name{font-weight:800;font-size:15px;margin-bottom:8px}
+.cb-card .cb-count{font-size:22px;font-weight:800;color:var(--accent)}
+.cb-card .cb-recent{font-size:12px;color:var(--muted);margin-top:6px}
+footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);font-size:12px}
+@media(max-width:700px){
+  .wrap,.main,footer{padding-left:12px;padding-right:12px}
+  .grid{grid-template-columns:1fr}
+  .search{min-width:160px;width:100%}
+  .card-top{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+<div class='wrap'>
+  <div class='top'>
+    <div class='title'>
+      <h1>🎭 Takarazuka Information Suite <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 宝塚歌劇の公式情報を収集</span></h1>
+      <div class='sub'>更新日時：2026-12-05 14:52</div>
+    </div>
+    <div class='right-controls'>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+    </div>
+  </div>
+  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="pickup.html" class="">⭐ 注目記事</a><a href="focus.html" class="active">🔖 重要タグ</a><a href="themes.html" class="">🏷 テーマ別</a><a href="group.html" class="">🎭 組別</a><a href="schedule.html" class="">🗓 公演スケジュール</a><a href="sources.html" class="">🧷 注目ソース</a><a href="analysis.html" class="">📊 分析</a></nav>
+</div>
+</header>
+
+<style>
+.fx-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px}
+.fx-summary-card{border-radius:16px;padding:18px;text-align:center;border:1px solid transparent}
+.fx-summary-card .fx-num{font-size:36px;font-weight:900;margin-bottom:6px}
+.fx-summary-card .fx-label{font-size:14px;font-weight:700}
+.fx-summary-card .fx-desc{font-size:11px;color:var(--muted);margin-top:4px}
+.fx-usd-strong{background:#0d1e35;border-color:#4ea1ff}
+.fx-usd-weak{background:#2e0d0d;border-color:#e74c3c}
+.fx-jpy-strong{background:#0d2e1a;border-color:#2ecc71}
+.fx-jpy-weak{background:#2e2400;border-color:#f39c12}
+.fx-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.fx-tab{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:all .18s}
+.fx-tab.active{border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.fx-panel{display:none}.fx-panel.active{display:block}
+</style>
+<div class='main'>
+  
+<div class='fx-summary-grid'>
+  <div class='fx-summary-card fx-usd-strong'>
+    <div class='fx-num' style='color:#4ea1ff'>30</div>
+    <div class='fx-label'>🩺 公演更新</div>
+    <div class='fx-desc'>Performance</div>
+  </div>
+  <div class='fx-summary-card fx-usd-weak'>
+    <div class='fx-num' style='color:#e74c3c'>25</div>
+    <div class='fx-label'>🍖 配信・商品</div>
+    <div class='fx-desc'>Media / Goods</div>
+  </div>
+  <div class='fx-summary-card fx-jpy-strong'>
+    <div class='fx-num' style='color:#2ecc71'>7</div>
+    <div class='fx-label'>🎓 スター動向</div>
+    <div class='fx-desc'>Star</div>
+  </div>
+  <div class='fx-summary-card fx-jpy-weak'>
+    <div class='fx-num' style='color:#f39c12'>15</div>
+    <div class='fx-label'>🎫 チケット・会員</div>
+    <div class='fx-desc'>Ticket / Member</div>
+  </div>
+  <div class='fx-summary-card' style='background:var(--panel2);border-color:var(--line)'>
+    <div class='fx-num' style='color:var(--muted)'>1</div>
+    <div class='fx-label'>➖ その他</div>
+    <div class='fx-desc'>General</div>
+  </div>
+</div>
+  <div class='panel'>
+    <div class='filters'>
+      <span class='filter-label'>地域:</span>
+      <button class='flt-btn flt-imp-lang active' data-lang='all'>🌍 全部</button>
+      <button class='flt-btn flt-imp-lang' data-lang='ja'>🇯🇵 国内</button>
+      <button class='flt-btn flt-imp-lang' data-lang='en'>🌐 海外</button>
+      <input id='searchBoxImportance' class='search' placeholder='タイトル・本文を検索...'>
+    </div>
+  </div>
+  <div class='fx-tabs'><button class='fx-tab active' data-key='performance_update' style='background:#0d1e35;border-color:#4ea1ff;color:#fff' onclick="switchFxTab('performance_update',this)">🎭 公演更新 (30)</button><button class='fx-tab ' data-key='media_goods' style='' onclick="switchFxTab('media_goods',this)">📺 配信・商品 (25)</button><button class='fx-tab ' data-key='star_update' style='' onclick="switchFxTab('star_update',this)">⭐ スター動向 (7)</button><button class='fx-tab ' data-key='ticket_member' style='' onclick="switchFxTab('ticket_member',this)">🎫 チケット・会員 (15)</button></div>
+  <div class='fx-panel active' id='fx-performance_update'><div class='grid'>
+<article class='card item-card'
+  data-cardid='item-a94ee7e1a7de'
+  data-themes='公演スケジュール'
+  data-troupes='花組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公演案内（大劇場・東京）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（大劇場・東京）</span><span>2027-06-26</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a94ee7e1a7de')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『わたしの幸せな結婚』 / 『MANHATTAN FOLLIES』</h3><div class='summary'>ミュージカル奇譚 / 『わたしの幸せな結婚』 / 原作:顎木あくみ「わたしの幸せな結婚」(富士見L文庫/KADOKAWA刊) / 脚本・演出/田渕 大輔 / TAKARAZUKA SPECTACULAR / 『MANHATTAN FOLLIES』 / -Seize The Day- / 作・演出/野口 幸作</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/watashinoshiawasenakekkon/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-718d4a08e34d'
+  data-themes='公演スケジュール'
+  data-troupes='全組共通'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公演案内（その他の劇場）'
+  data-sentiment='bullish'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（その他の劇場）</span><span>2027-05-26</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-718d4a08e34d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『カナリア』</h3><div class='summary'>『カナリア』 / 作・演出/正塚 晴彦 / 宝塚バウホール / (兵庫県) / 2027年5月26日(水)〜6月16日(水) / 一般前売:2027年5月1日(土) / 主な出演者 / 彩海 せら</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/canaria/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-52c1efe76c0a'
+  data-themes='公演スケジュール'
+  data-troupes='全組共通'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公演案内（その他の劇場）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（その他の劇場）</span><span>2027-05-20</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-52c1efe76c0a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『エールの残照』 / 『Belle Époque(ベル エポック)』</h3><div class='summary'>クラシカル・ロマンス / 『エールの残照』 / 作/谷 正純 / 演出/鈴木 圭 / レヴュー ロマン / 『Belle Époque(ベル エポック)』 / 作・演出/稲葉 太地 / 全国ツアー</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/eire/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-93942456e336'
+  data-themes='公演スケジュール'
+  data-troupes='星組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公演案内（大劇場・東京）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（大劇場・東京）</span><span>2027-05-08</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-93942456e336')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『あぶない刑事』 / 『PURE LOVE!!』</h3><div class='summary'>YOKOHAMA CITY MEMORY / 『あぶない刑事』 / 原作/「あぶない刑事」 ©セントラル・アーツ / 脚本・演出/齋藤 吉正 / 鴨川清作メモリーズ・オブ・ドリームス / 『PURE LOVE!!』 / -清らかなる愛の軌跡- / 監修/三木 章雄、中村 一徳</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/abunaideka/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-39af31705d6b'
+  data-themes='公演スケジュール'
+  data-troupes='花組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公演案内（その他の劇場）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（その他の劇場）</span><span>2027-04-11</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-39af31705d6b')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『Ave Mare(アヴェ マーレ)!』</h3><div class='summary'>ブリリアンス・コンサート / 『Ave Mare(アヴェ マーレ)!』 / -SEA(セア)からの輝き- / 作・演出/中村 一徳 / Kanadevia Hall / (東京都) / 2027年4月11日(日)〜4月17日(土) / 一般前売:2027年3月14日(日)</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/avemare/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-b183e63a22ac'
+  data-themes='公演スケジュール'
+  data-troupes='全組共通'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公演案内（その他の劇場）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（その他の劇場）</span><span>2027-04-05</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-b183e63a22ac')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『にぎたつの海に月出づ』</h3><div class='summary'>幻想秘抄 / 『にぎたつの海に月出づ』 / 作・演出/平松 結有 / 日本青年館ホール / (東京都) / 2027年4月5日(月)〜4月14日(水) / 一般前売:2027年2月28日(日) / 梅田芸術劇場シアター・ドラマシティ</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/nigitatsunoumi/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-85e682c50484'
+  data-themes='公演スケジュール'
+  data-troupes='雪組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公演案内（大劇場・東京）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（大劇場・東京）</span><span>2027-03-20</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-85e682c50484')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『陽炎(かげろう)のごとく』 / 『Buena Vista(ブエナ ビスタ)!!』</h3><div class='summary'>ロマン・エレジー / 『陽炎(かげろう)のごとく』 / -長州青春譜- / 作・演出/熊倉 飛鳥 / フィエスタ・アルディエンテ / 『Buena Vista(ブエナ ビスタ)!!』 / 作・演出/竹田 悠一郎 / 宝塚大劇場</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-5bfeb8831ac4'
+  data-themes='公演スケジュール'
+  data-troupes='全組共通'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公演案内（その他の劇場）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（その他の劇場）</span><span>2027-02-09</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-5bfeb8831ac4')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『I am Heathcliff』</h3><div class='summary'>ミュージカル・ロマン / 『I am Heathcliff』 / ~E・ブロンテ作「嵐が丘」より~ / 脚本・演出/生田 大和 / 東京建物 Brillia HALL(豊島区立芸術文化劇場) / (東京都) / 2027年2月9日(火)〜2月18日(木) / 一般前売:2027年1月3日(日)</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/iamheathcliff/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-0fb058510973'
+  data-themes='公演スケジュール'
+  data-troupes='星組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公演案内（その他の劇場）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（その他の劇場）</span><span>2027-02-07</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-0fb058510973')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『大奥』</h3><div class='summary'>ステージプレイ / 『大奥』 / よしながふみ「大奥」(白泉社・メロディ) / 脚本・演出/栗田 優香 / 東京国際フォーラム ホールC / (東京都) / 2027年2月7日(日)〜2月19日(金) / 一般前売:2026年12月13日(日)</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/ooku/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-4c3f9b01722c'
+  data-themes='公演スケジュール'
+  data-troupes='宙組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公演案内（大劇場・東京）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（大劇場・東京）</span><span>2027-01-30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4c3f9b01722c')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『The London Way』 / 『Ivresse Vague(イヴレス ヴァーグ)』</h3><div class='summary'>ミュージカル・タペストリー / 『The London Way』 / 作・演出/正塚 晴彦 / アヴァンチュール・ショー / 『Ivresse Vague(イヴレス ヴァーグ)』 / 作・演出/指田 珠子 / 宝塚大劇場 / (兵庫県)</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/thelondonway/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-381dd07aca6d'
+  data-themes='公演スケジュール'
+  data-troupes='全組共通'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公演案内（その他の劇場）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（その他の劇場）</span><span>2027-01-05</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-381dd07aca6d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『Snowing!!』</h3><div class='summary'>バウ・プロミシング・ショーステージ / 『Snowing!!』 / 作・演出/竹田 悠一郎 / 宝塚バウホール / (兵庫県) / 2027年1月5日(火)〜1月21日(木) / 一般前売:2026年12月5日(土)</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/snowing/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-4f1c07923966'
+  data-themes='公演スケジュール'
+  data-troupes='雪組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公演案内（その他の劇場）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（その他の劇場）</span><span>2026-12-24</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4f1c07923966')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『Monte-Cristo(モンテ・クリスト) -le spectacle musical-』</h3><div class='summary'>『Monte-Cristo(モンテ・クリスト) -le spectacle musical-』 / Based on the novel by Alexandre Dumas / Original Production by New Replay Spectacles / International Licensing &amp; Booking, G.L.O., Guillaume Lagorce / 潤色・演出/田渕 大輔 / 梅田芸術劇場メインホール / (大阪府) / 2026年12月24日(木)〜12月30日(水)</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2026/montecristo/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-424d15c4577f'
+  data-themes='公演スケジュール'
+  data-troupes='月組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公演案内（大劇場・東京）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='true'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（大劇場・東京）</span><span>2026-12-12</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-424d15c4577f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『天穹のアルテミス』 / 『Belle Époque(ベル エポック)』</h3><div class='summary'>ルナティック・シアター / 『天穹のアルテミス』 / 作・演出/大野 拓史 / レヴュー ロマン / 『Belle Époque(ベル エポック)』 / 作・演出/稲葉 太地 / 宝塚大劇場 / (兵庫県)</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2026/tenkyuunoartemis/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-ffdea56d7da4'
+  data-themes='劇場・施設'
+  data-troupes='星組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='bullish'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-12-04</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-ffdea56d7da4')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜一部の配役決定＞ 東京国際フォーラム ホールC／梅田芸術劇場メインホール 『大奥』</h3><div class='summary'>劇場・施設 / 星組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/ooku/cast.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-08027d53f049'
+  data-themes='劇場・施設'
+  data-troupes='雪組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='bullish'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-12-03</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-08027d53f049')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜一部の配役決定＞ 宝塚大劇場／東京宝塚劇場 『陽炎のごとく』</h3><div class='summary'>劇場・施設 / 雪組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2027/kageronogotoku/cast.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-7ccdf016998c'
+  data-themes='その他'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-12-02</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-7ccdf016998c')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（再）宝塚歌劇公式アプリ「宝塚歌劇Pocket」における推奨動作環境の変更について</h3><div class='summary'>その他 / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261003_001.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1c4085ddda53'
+  data-themes='劇場・施設'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bearish'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-12-01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1c4085ddda53')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（再）11月23日～12月11日 宝塚大劇場休演期間中の各施設の営業について</h3><div class='summary'>劇場・施設 / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261119_006.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-bfae9f83e2db'
+  data-themes='劇場・施設'
+  data-troupes='宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-20</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-bfae9f83e2db')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>宝塚大劇場「バレンタインスペシャル supported by 明治」について</h3><div class='summary'>劇場・施設 / 宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261120_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c067e74e4bec'
+  data-themes='公演'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-11-19</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c067e74e4bec')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜人物相関図 公開＞ 『天穹のアルテミス』</h3><div class='summary'>公演 / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🎭 公演</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2026/tenkyuunoartemis/correlation.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c8bb00e99e53'
+  data-themes='劇場・施設'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bearish'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-18</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c8bb00e99e53')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>【キャトルレーヴ宝塚店】宝塚大劇場休演期間中（11/23～12/11）の営業について</h3><div class='summary'>劇場・施設 / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://shop.tca-pictures.net/shop/t/t1796/?utm_source=kageki.hankyu.co.jp&amp;utm_medium=news&amp;utm_campaign=20261117_2809' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-4248d6f03ef3'
+  data-themes='劇場・施設'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-18</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4248d6f03ef3')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>宝塚歌劇×宝塚ホテル・宝塚大劇場 コラボレーション企画の開催について</h3><div class='summary'>劇場・施設 / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261118_003.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-119d10cba73a'
+  data-themes='商品'
+  data-troupes='宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-18</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-119d10cba73a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜ブルーレイ予約受付開始のお知らせ＞ 全国ツアー 『再会－風が残した君の名前－』『Diamond IMPULSE』</h3><div class='summary'>商品 / 宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a78bfa22;border-color:#a78bfa;color:#a78bfa'>🛍 商品</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://www.tca-pictures.net/stage/2026/saikai/?_ga=2.153810427.271377791.1794186924-961513609.1742978184?utm_source=kageki.hankyu.co.jp&amp;utm_medium=news&amp;utm_campaign=20261118_2807' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c1d09ff81b43'
+  data-themes='公演'
+  data-troupes='宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-11-11</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c1d09ff81b43')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜PR映像＞ 『The London Way』『Ivresse Vague』</h3><div class='summary'>公演 / 宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🎭 公演</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://youtu.be/aiYXqH-QAjg' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-0c58f370ebbd'
+  data-themes='劇場・施設'
+  data-troupes='花組|月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-08</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-0c58f370ebbd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>宝塚大劇場・東京宝塚劇場における鑑賞サポートタブレット（自動表示版）の 無料貸し出し試験提供について</h3><div class='summary'>劇場・施設 / 花組・月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261108_001.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-f3d5cbc89129'
+  data-themes='劇場・施設'
+  data-troupes='星組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='bearish'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-10-30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-f3d5cbc89129')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追） 宝塚大劇場／東京宝塚劇場 休演者のお知らせ</h3><div class='summary'>劇場・施設 / 星組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20260823_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-fe32eadb0409'
+  data-themes='劇場・施設'
+  data-troupes='星組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-10-30</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-fe32eadb0409')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>東京宝塚劇場 特別メニューについて</h3><div class='summary'>劇場・施設 / 星組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261030_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-86657235c6a4'
+  data-themes='劇場・施設'
+  data-troupes='専科|星組|研究科一年'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-10-28</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-86657235c6a4')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜ 時間＞ 東京宝塚劇場</h3><div class='summary'>劇場・施設 / 専科・星組・研究科一年</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261028_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-cd1f909f3032'
+  data-themes='公演'
+  data-troupes='花組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-10-24</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-cd1f909f3032')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜初日舞台映像（ロング）＞ 『エリザベート－愛と死の輪舞－』</h3><div class='summary'>公演 / 花組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🎭 公演</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://youtu.be/x2-1a2xuzuQ' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-e1a2b2cc2130'
+  data-themes='公演スケジュール'
+  data-troupes='花組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公演案内（大劇場・東京）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（大劇場・東京）</span><span>2026-10-17</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-e1a2b2cc2130')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『エリザベート-愛と死の輪舞(ロンド)-』</h3><div class='summary'>三井住友VISAカード ミュージカル / 『エリザベート-愛と死の輪舞(ロンド)-』 / 脚本・歌詞/ミヒャエル・クンツェ / 音楽・編曲/シルヴェスター・リーヴァイ / オリジナル・プロダクション/ウィーン劇場協会 / 潤色・演出/小池 修一郎 / Original production: Vereinigte Bühnen Wien GmbH / Worldwide Stage Rights: VBW International GmbH</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2026/elisabeth/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c097377626c1'
+  data-themes='公演スケジュール'
+  data-troupes='星組'
+  data-kind='schedule'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公演案内（大劇場・東京）'
+  data-sentiment='neutral'
+  data-importance='performance_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公演案内（大劇場・東京）</span><span>2026-08-29</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c097377626c1')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『RRR × TAKA”R”AZUKA ~√Rama~(アールアールアール バイ タカラヅカ ~ルートラーマ~)』</h3><div class='summary'>三井住友VISAカード シアター / 『RRR × TAKA”R”AZUKA ~√Rama~(アールアールアール バイ タカラヅカ ~ルートラーマ~)』 / Based on SS Rajamouli’s ‘RRR’. / 脚本・演出/谷 貴矢 / 宝塚大劇場 / (兵庫県) / 2026年8月29日(土)〜10月11日(日) / 一般前売:2026年8月8日(土)</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#54a0ff22;border-color:#54a0ff;color:#54a0ff'>🗓 公演スケジュール</span><span class='tag tag-theme' style='background:#1d2d47;border-color:#4ea1ff;color:#cae2ff'>🗓 公演スケジュール</span><span class='tag tag-usd-strong'>🎭 公演更新</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/revue/2026/rrr/index.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article></div></div><div class='fx-panel ' id='fx-media_goods'><div class='grid'>
+<article class='card item-card'
+  data-cardid='item-d5f24c6f9a56'
+  data-themes='配信・放送'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-12-04</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-d5f24c6f9a56')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）＜ライブ中継・ライブ配信＞ 『天穹のアルテミス』『Belle Époque』</h3><div class='summary'>配信・放送 / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261114_004.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-f2721bbcc1b5'
+  data-themes='配信・放送'
+  data-troupes='星組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-12-04</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-f2721bbcc1b5')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）＜ライブ中継・ライブ配信＞ 『RRR × TAKA”R”AZUKA ～√Rama～』</h3><div class='summary'>配信・放送 / 星組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20260801_005.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-27f2a2508626'
+  data-themes='配信・放送'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-12-04</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-27f2a2508626')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>メディア出演情報</h3><div class='summary'>配信・放送 / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/tv_radio.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-dc713481958a'
+  data-themes='商品'
+  data-troupes='専科|花組|月組|雪組|星組|宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-12-04</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-dc713481958a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「歌劇12月号」発売【ebooksタカラヅカでも同時発売！】</h3><div class='summary'>商品 / 専科・花組・月組・雪組・星組・宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a78bfa22;border-color:#a78bfa;color:#a78bfa'>🛍 商品</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://shop.tca-pictures.net/shop/c/cbook/?utm_source=kageki.hankyu.co.jp&amp;utm_medium=news&amp;utm_campaign=20261204_2813' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-2df05c0f0323'
+  data-themes='配信・放送'
+  data-troupes='花組|月組|雪組|星組|宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-12-01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-2df05c0f0323')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>動画配信サービス“TAKARAZUKA SQUARE【タカスク】”ラインアップ更新！</h3><div class='summary'>配信・放送 / 花組・月組・雪組・星組・宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/takasqu_lineup.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-d6f35fd18fe9'
+  data-themes='配信・放送'
+  data-troupes='花組|月組|雪組|星組|宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-12-01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-d6f35fd18fe9')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）動画配信サービス“TAKARAZUKA SQUARE【タカスク】”タカラット2倍キャンペーン実施＆パック販売のお知らせ</h3><div class='summary'>配信・放送 / 花組・月組・雪組・星組・宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261027_009.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-03ba1606b665'
+  data-themes='配信・放送'
+  data-troupes='花組|月組|雪組|星組|宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-12-01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-03ba1606b665')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜動画配信サービス タカラヅカ・オン・デマンド＞12月1日配信開始のラインアップ（花の業平（&#x27;25年 ・全国）他）</h3><div class='summary'>配信・放送 / 花組・月組・雪組・星組・宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/vod_monthlineup.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-711519d920ff'
+  data-themes='配信・放送'
+  data-troupes='専科|花組|月組|雪組|星組|宙組|研究科一年'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-12-01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-711519d920ff')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜タカラヅカ・スカイ・ステージ＞1月ラインアップのお知らせ</h3><div class='summary'>配信・放送 / 専科・花組・月組・雪組・星組・宙組・研究科一年</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/skystage_monthlineup.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-823eee4364da'
+  data-themes='学校・イベント'
+  data-troupes='専科|花組|月組|雪組|星組|宙組|研究科一年'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-12-01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-823eee4364da')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>宝塚歌劇デジタルカードコレクション「 My Gallery（マイ ギャラリー）」新パック登場！</h3><div class='summary'>学校・イベント / 専科・花組・月組・雪組・星組・宙組・研究科一年</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#e056fd22;border-color:#e056fd;color:#e056fd'>🎓 学校・イベント</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/mygallery_packagedeal.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-2db6a51babbd'
+  data-themes='配信・放送'
+  data-troupes='雪組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-11-27</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-2db6a51babbd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）＜ライブ中継・ライブ配信＞ 東京国際フォーラム ホールC 『Monte-Cristo －le spectacle musical－』</h3><div class='summary'>配信・放送 / 雪組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261111_004.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-68918e1e0ee2'
+  data-themes='配信・放送'
+  data-troupes='専科|花組|月組|雪組|星組|宙組|研究科一年'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-11-27</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-68918e1e0ee2')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜タカラヅカ・スカイ・ステージ＞『エリザベート－愛と死の輪舞－』20作品 12ヵ月連続放送！1月～4月ラインアップのお知らせ</h3><div class='summary'>配信・放送 / 専科・花組・月組・雪組・星組・宙組・研究科一年</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261127_001.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-e8ac542a30fa'
+  data-themes='配信・放送'
+  data-troupes='専科|花組|月組|星組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-11-25</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-e8ac542a30fa')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）＜TAKARAZUKA REVUE MUSIC＞11月配信のお知らせ</h3><div class='summary'>配信・放送 / 専科・花組・月組・星組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261113_001.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-855a57bdddd7'
+  data-themes='配信・放送'
+  data-troupes='花組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-11-21</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-855a57bdddd7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）＜ライブ中継・ライブ配信＞ 『エリザベート－愛と死の輪舞－』</h3><div class='summary'>配信・放送 / 花組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20260919_003.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-62b9295738a8'
+  data-themes='劇場・施設'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-19</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-62b9295738a8')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>宝塚歌劇の殿堂 特別企画展「Memories of 鳳月杏」の開催について</h3><div class='summary'>劇場・施設 / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261119_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-e6d548d13d85'
+  data-themes='配信・放送'
+  data-troupes='花組|雪組|星組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-11-14</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-e6d548d13d85')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）ライブマルチアングル配信の実施について</h3><div class='summary'>配信・放送 / 花組・雪組・星組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20260809_007.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-548bc690c595'
+  data-themes='劇場・施設'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-14</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-548bc690c595')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「宝塚歌劇の殿堂」入館料金の改定について</h3><div class='summary'>劇場・施設 / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261114_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-e92e113a1b09'
+  data-themes='配信・放送'
+  data-troupes='雪組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-11-11</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-e92e113a1b09')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜ライブ配信＞ 宝塚バウホール 『Snowing!!』</h3><div class='summary'>配信・放送 / 雪組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261111_005.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-6877497c5cc1'
+  data-themes='配信・放送'
+  data-troupes='雪組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-11-11</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-6877497c5cc1')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）【テレビ】 生「ベストヒット歌謡祭2026」出演</h3><div class='summary'>配信・放送 / 雪組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261104_10.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-8c15d9060c65'
+  data-themes='商品'
+  data-troupes='専科|宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-10</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8c15d9060c65')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜ブルーレイ予約受付開始のお知らせ＞ シアター・ドラマシティ 『酔いどれ御免！』</h3><div class='summary'>商品 / 専科・宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a78bfa22;border-color:#a78bfa;color:#a78bfa'>🛍 商品</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://shop.tca-pictures.net/shop/g/gTCAB-314/?utm_source=kageki.hankyu.co.jp&amp;utm_medium=news&amp;utm_campaign=20261110_2801' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-f256e395f2aa'
+  data-themes='劇場・施設'
+  data-troupes='花組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-06</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-f256e395f2aa')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜ブルーレイ・DVD・CD予約受付開始のお知らせ＞ 宝塚大劇場 『エリザベート－愛と死の輪舞－』</h3><div class='summary'>劇場・施設 / 花組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🏛 劇場・施設</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://www.tca-pictures.net/stage/2026/elisabeth/?_ga=2.214131415.1547747065.1792974009-961513609.1742978184?utm_source=kageki.hankyu.co.jp&amp;utm_medium=news&amp;utm_campaign=20261106_2795' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-eb62bd90365d'
+  data-themes='その他'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-06</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-eb62bd90365d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>宝塚歌劇オーケストラ楽員募集のお知らせ</h3><div class='summary'>その他 / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261106_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-78ce00f15377'
+  data-themes='配信・放送'
+  data-troupes='専科|花組|月組|雪組|星組|宙組|研究科一年'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（配信・放送）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（配信・放送）</span><span>2026-11-01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-78ce00f15377')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜タカラヅカ・スカイ・ステージ＞12月ラインアップのお知らせ</h3><div class='summary'>配信・放送 / 専科・花組・月組・雪組・星組・宙組・研究科一年</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>📺 配信・放送</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261101_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-d36270123af8'
+  data-themes='商品'
+  data-troupes='星組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-10-27</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-d36270123af8')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜カスタマイズCD＞ 配信人気曲追加のお知らせ（キャトルレーヴ東京店）</h3><div class='summary'>商品 / 星組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a78bfa22;border-color:#a78bfa;color:#a78bfa'>🛍 商品</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261027_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-bc81f1ae46cb'
+  data-themes='商品'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-10-23</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-bc81f1ae46cb')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜ブルーレイ・CD＞鳳月杏 退団記念 メモリアルキャンペーン実施のお知らせ</h3><div class='summary'>商品 / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a78bfa22;border-color:#a78bfa;color:#a78bfa'>🛍 商品</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://www.tca-pictures.net/shop/press/2610_hozuki_campaign.html?utm_source=kageki.hankyu.co.jp&amp;utm_medium=news&amp;utm_campaign=20261023_2787' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-51d640851ade'
+  data-themes='学校・イベント'
+  data-troupes='専科|花組|月組|雪組|星組|宙組|研究科一年'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='media_goods'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-10-23</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-51d640851ade')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）新サービス！宝塚歌劇デジタルカードコレクション「My Gallery（マイ ギャラリー）」</h3><div class='summary'>学校・イベント / 専科・花組・月組・雪組・星組・宙組・研究科一年</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#e056fd22;border-color:#e056fd;color:#e056fd'>🎓 学校・イベント</span><span class='tag tag-usd-weak'>📺 配信・商品</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20260915_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article></div></div><div class='fx-panel ' id='fx-star_update'><div class='grid'>
+<article class='card item-card'
+  data-cardid='item-50c0494798da'
+  data-themes='その他'
+  data-troupes='専科|花組|月組|雪組|星組|宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='star_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-12-04</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-50c0494798da')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）「TAKARAZUKA Christmas Festa －心きらめく冬の祝祭－」 の開催について</h3><div class='summary'>その他 / 専科・花組・月組・雪組・星組・宙組</div></div>
+  <div class='tags'><span class='tag tag-jpy-strong'>⭐ スター動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261021_10.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-efd65495a364'
+  data-themes='スター'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（スター）'
+  data-sentiment='neutral'
+  data-importance='star_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（スター）</span><span>2026-11-19</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-efd65495a364')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追） ミュージック・パフォーマンス</h3><div class='summary'>スター / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>⭐ スター</span><span class='tag tag-jpy-strong'>⭐ スター動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261023_004.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-0756657f715e'
+  data-themes='スター'
+  data-troupes='雪組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（スター）'
+  data-sentiment='neutral'
+  data-importance='star_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（スター）</span><span>2026-11-18</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-0756657f715e')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）瀬央ゆりあ ディナーショー</h3><div class='summary'>スター / 雪組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>⭐ スター</span><span class='tag tag-jpy-strong'>⭐ スター動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20260730_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-84b8a8781618'
+  data-themes='スター'
+  data-troupes='花組|月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（スター）'
+  data-sentiment='neutral'
+  data-importance='star_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（スター）</span><span>2026-11-17</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-84b8a8781618')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>組替えについて</h3><div class='summary'>スター / 花組・月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>⭐ スター</span><span class='tag tag-jpy-strong'>⭐ スター動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261117_003.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-a365a99a1687'
+  data-themes='スター'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（スター）'
+  data-sentiment='neutral'
+  data-importance='star_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（スター）</span><span>2026-11-09</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a365a99a1687')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>次期トップ 、トップ娘役について</h3><div class='summary'>スター / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>⭐ スター</span><span class='tag tag-jpy-strong'>⭐ スター動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261109_003.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-79da52aca189'
+  data-themes='スター'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（スター）'
+  data-sentiment='bullish'
+  data-importance='star_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（スター）</span><span>2026-10-23</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-79da52aca189')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>退団者のお知らせ</h3><div class='summary'>スター / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>⭐ スター</span><span class='tag tag-jpy-strong'>⭐ スター動向</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261023_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c79ce498231e'
+  data-themes='スター'
+  data-troupes='星組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（スター）'
+  data-sentiment='neutral'
+  data-importance='star_update'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（スター）</span><span>2026-10-22</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c79ce498231e')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）外部出演 タイ・バンコクで最大の訪日観光PRイベント「Visit Japan FIT Fair＃18」</h3><div class='summary'>スター / 星組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>⭐ スター</span><span class='tag tag-jpy-strong'>⭐ スター動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20260901_005.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article></div></div><div class='fx-panel ' id='fx-ticket_member'><div class='grid'>
+<article class='card item-card'
+  data-cardid='item-64a88a9fa8a2'
+  data-themes='会員・チケット'
+  data-troupes='雪組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-12-04</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-64a88a9fa8a2')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜一般前売＞ 宝塚バウホール 『Snowing!!』</h3><div class='summary'>会員・チケット / 雪組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261204_001.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-595a3184214d'
+  data-themes='会員・チケット'
+  data-troupes='宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-12-02</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-595a3184214d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜宝塚友の会 チケット先行販売「第2抽選方式」＞ 宝塚大劇場 『The London Way』『Ivresse Vague』</h3><div class='summary'>会員・チケット / 宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261202_003.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-3d5bbd47cf2d'
+  data-themes='会員・チケット'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-12-02</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-3d5bbd47cf2d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜宝塚友の会 チケット先行販売「第1抽選方式」＞ 東京宝塚劇場 『天穹のアルテミス』『Belle Époque』</h3><div class='summary'>会員・チケット / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261202_004.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-e1ebe4515635'
+  data-themes='会員・チケット'
+  data-troupes='専科|星組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-12-02</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-e1ebe4515635')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜宝塚友の会 チケット先行販売「第2抽選方式」＞ 東京国際フォーラム ホールC 『大奥』</h3><div class='summary'>会員・チケット / 専科・星組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261202_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-9d38113c2216'
+  data-themes='会員・チケット'
+  data-troupes='宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-12-01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-9d38113c2216')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜宝塚歌劇共通ID＋ チケット先行販売＞ 宝塚大劇場 『The London Way』『Ivresse Vague』</h3><div class='summary'>会員・チケット / 宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261201_001.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-9a6c322a0f0f'
+  data-themes='会員・チケット'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-12-01</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-9a6c322a0f0f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>宝塚友の会「チケット先行販売のお知らせ」について</h3><div class='summary'>会員・チケット / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261201_004.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-eb3e650933bd'
+  data-themes='会員・チケット'
+  data-troupes='雪組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-11-22</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-eb3e650933bd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）＜一般前売＞ 東京国際フォーラム ホールC 『Monte-Cristo －le spectacle musical－』</h3><div class='summary'>会員・チケット / 雪組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261121_001.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-602e0f6e8c62'
+  data-themes='会員・チケット'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-11-20</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-602e0f6e8c62')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>＜一般前売＞ 宝塚大劇場 『天穹のアルテミス』『Belle Époque』</h3><div class='summary'>会員・チケット / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261120_001.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-8fabb20ae9fe'
+  data-themes='会員・チケット'
+  data-troupes='花組|研究科一年'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（公演）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（公演）</span><span>2026-11-15</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8fabb20ae9fe')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）＜一般前売＞ 東京宝塚劇場 『エリザベート－愛と死の輪舞－』</h3><div class='summary'>会員・チケット / 花組・研究科一年</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261114_001.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-9397b46e951b'
+  data-themes='会員・チケット'
+  data-troupes='花組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='4'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-15</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-9397b46e951b')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>宝塚友の会「トークスペシャル in 宝塚」 無料配信の実施について</h3><div class='summary'>会員・チケット / 花組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261115_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-6c040c7e1bcf'
+  data-themes='会員・チケット'
+  data-troupes='宙組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-11-05</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-6c040c7e1bcf')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>宝塚友の会イベント 宝塚大劇場「2027年 新春鏡開き」について</h3><div class='summary'>会員・チケット / 宙組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261105_003.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-96f89ac0e7b7'
+  data-themes='商品'
+  data-troupes='月組'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bullish'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-10-31</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-96f89ac0e7b7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>鳳月杏メモリアルブック「GLOW」発売のご案内</h3><div class='summary'>商品 / 月組</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a78bfa22;border-color:#a78bfa;color:#a78bfa'>🛍 商品</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-bullish'>✅ 参考</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261031_002.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c9174e9721cb'
+  data-themes='会員・チケット'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='5'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='bearish'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-10-29</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c9174e9721cb')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>（追）「宝塚友の会」及び「宝塚歌劇共通ID＋」抽選申込再開と申込期間の変更（延長）について</h3><div class='summary'>会員・チケット / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-bearish'>⚠ 注意</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261023_11.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1ac9be037e29'
+  data-themes='会員・チケット'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-10-28</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1ac9be037e29')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>東京宝塚劇場チケットカウンターの営業について</h3><div class='summary'>会員・チケット / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261028_003.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-0b7217e608f1'
+  data-themes='会員・チケット'
+  data-troupes='全組共通'
+  data-kind='news'
+  data-lang='ja'
+  data-score='3'
+  data-source='宝塚歌劇 公式ニュース（全体）'
+  data-sentiment='neutral'
+  data-importance='ticket_member'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>宝塚歌劇 公式ニュース（全体）</span><span>2026-10-22</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-0b7217e608f1')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>チケット不正転売禁止法違反による検挙事案について（2026年10月22日）</h3><div class='summary'>会員・チケット / 全組共通</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>🎫 会員・チケット</span><span class='tag tag-jpy-weak'>🎫 チケット・会員</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://kageki.hankyu.co.jp/news/20261022_004.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article></div></div>
+</div>
+<script>
+const FX_TAB_META = {"performance_update": {"color": "#4ea1ff", "bg": "#0d1e35"}, "media_goods": {"color": "#e74c3c", "bg": "#2e0d0d"}, "star_update": {"color": "#2ecc71", "bg": "#0d2e1a"}, "ticket_member": {"color": "#f39c12", "bg": "#2e2400"}};
+(function(){
+  var impLang = 'all', impSearch = '';
+  function applyImportanceFilters(){
+    document.querySelectorAll('.fx-panel .item-card').forEach(function(card){
+      var show = true;
+      if (impLang !== 'all' && (card.dataset.lang || '') !== impLang) show = false;
+      if (impSearch && !(card.textContent || '').toLowerCase().includes(impSearch.toLowerCase())) show = false;
+      card.style.display = show ? '' : 'none';
+    });
+  }
+  document.querySelectorAll('.flt-imp-lang').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-imp-lang').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      impLang = btn.dataset.lang;
+      applyImportanceFilters();
+    });
+  });
+  var sb = document.getElementById('searchBoxImportance');
+  if (sb) sb.addEventListener('input', function(){ impSearch = this.value; applyImportanceFilters(); });
+  applyImportanceFilters();
+})();
+function switchFxTab(key, btn) {
+  document.querySelectorAll('.fx-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.fx-tab').forEach(function(b){
+    b.classList.remove('active');
+    b.style.background='';
+    b.style.borderColor='var(--line)';
+    b.style.color='';
+  });
+  document.getElementById('fx-' + key).classList.add('active');
+  btn.classList.add('active');
+  var meta = FX_TAB_META[key] || null;
+  if (meta) {
+    btn.style.background = meta.bg;
+    btn.style.borderColor = meta.color;
+    btn.style.color = '#fff';
+  }
+}
+</script><footer>Takarazuka Information Suite — Generated at 2026-12-05 14:52</footer></body></html>
+<script>
+var pageLang = 'en';
+function setPageLang(lang) {
+  pageLang = lang;
+  document.getElementById('btnPageEN').classList.toggle('active', lang === 'en');
+  document.getElementById('btnPageJA').classList.toggle('active', lang === 'ja');
+  document.querySelectorAll('.item-card').forEach(function(card) {
+    if ((card.dataset.lang || 'en') === 'ja') return;
+    var enPane = card.querySelector('.lang-en');
+    var jaPane = card.querySelector('.lang-ja');
+    var enBtn = card.querySelector('.card-lang-btn[data-l="en"]');
+    var jaBtn = card.querySelector('.card-lang-btn[data-l="ja"]');
+    if (!enPane || !jaPane) return;
+    if (lang === 'ja') {
+      enPane.classList.add('hidden'); jaPane.classList.remove('hidden');
+      if(enBtn) enBtn.classList.remove('active');
+      if(jaBtn) jaBtn.classList.add('active');
+    } else {
+      enPane.classList.remove('hidden'); jaPane.classList.add('hidden');
+      if(enBtn) enBtn.classList.add('active');
+      if(jaBtn) jaBtn.classList.remove('active');
+    }
+  });
+}
+function switchCardLang(btn, lang) {
+  var card = btn.closest('.item-card');
+  if (!card) return;
+  card.querySelectorAll('.card-lang-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var enPane = card.querySelector('.lang-en');
+  var jaPane = card.querySelector('.lang-ja');
+  if (!enPane || !jaPane) return;
+  if (lang === 'ja') { enPane.classList.add('hidden'); jaPane.classList.remove('hidden'); }
+  else { enPane.classList.remove('hidden'); jaPane.classList.add('hidden'); }
+}
+</script>
+
+<script>
+var READ_KEY = 'takarazuka_information_suite_read';
+function getReadSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]')); } catch(e) { return new Set(); }
+}
+function saveReadSet(s) { try { localStorage.setItem(READ_KEY, JSON.stringify([...s])); } catch(e) {} }
+function markRead(btn, cardId) {
+  var card = btn.closest('.item-card');
+  var rs = getReadSet();
+  if (rs.has(cardId)) { rs.delete(cardId); card.classList.remove('is-read'); btn.textContent = '既読'; }
+  else { rs.add(cardId); card.classList.add('is-read'); btn.textContent = '未読に戻す'; }
+  saveReadSet(rs);
+}
+(function applyRead() {
+  var rs = getReadSet();
+  document.querySelectorAll('.item-card[data-cardid]').forEach(function(card) {
+    if (rs.has(card.dataset.cardid)) {
+      card.classList.add('is-read');
+      var btn = card.querySelector('.read-btn');
+      if (btn) btn.textContent = '未読に戻す';
+    }
+  });
+})();
+</script>

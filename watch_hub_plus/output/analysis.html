@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang='ja'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Watch Hub +</title>
+<style>
+:root{--bg:#08111e;--panel:#101a2a;--panel2:#0c1523;--line:#1f2b40;--text:#eef4ff;--muted:#93a4bf;--accent:#4ea1ff;--accent2:#15314f}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:linear-gradient(180deg,#08111e 0%,#0c1627 100%);color:var(--text);font-family:Inter,'Hiragino Sans','Yu Gothic UI',sans-serif}
+a{color:inherit;text-decoration:none}body{padding-top:0}
+.wrap,.main{width:min(1480px,94vw);margin:0 auto}
+header{position:sticky;top:0;z-index:50;background:rgba(9,17,29,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:18px 0 12px}
+.title h1{margin:0;font-size:28px;line-height:1.2}.sub{margin-top:6px;color:var(--muted);font-size:13px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0 12px}.nav a{padding:10px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:14px;font-weight:700}.nav a.active{background:var(--accent2);border-color:var(--accent);color:#eef6ff}.filters-panel{margin-bottom:18px}
+.page-lang-btn,.card-lang-btn,.read-btn,.flt-btn,.open-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.page-lang-btn.active,.card-lang-btn.active,.flt-btn.active{background:var(--accent2);border-color:var(--accent)}
+.right-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.main > .panel:first-child{position:static}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:0}
+.filter-label{font-size:12px;color:var(--muted);font-weight:700}
+.search{min-width:240px;background:#0b1320;border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:10px}
+.main-grid,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grid.list{grid-template-columns:1fr}
+.card,.mini-item,.category-panel{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.card.score-5{border-left:4px solid #ffd700}
+.card.score-4{border-left:4px solid #4ea1ff}
+.card.is-read{opacity:.62}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;min-width:0;flex-wrap:wrap}
+.card-meta{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted);min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.lang-badge,.tag{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.lang-badge.ja{background:#14375d;border-color:#4ea1ff}
+.lang-badge.en{background:#24301f;border-color:#15c39a}
+.tag-new{background:#17391e;border-color:#15c39a;color:#93ffd8}.tag-hot{background:#14375d;border-color:#4ea1ff}.tag-caution{background:#3f1b1d;border-color:#ff7b7b}.tag-neutral{background:#1d2635;border-color:#4b5b78}
+.tags{display:flex;gap:6px;flex-wrap:wrap;min-width:0;overflow-wrap:anywhere;word-break:break-word}.summary{font-size:13px;line-height:1.7;color:#d6e0f0;overflow-wrap:anywhere;word-break:break-word;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}.hidden{display:none!important}
+.card h3{margin:0;font-size:17px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word}.open-btn{margin-top:auto;display:inline-flex;justify-content:center;background:var(--accent2);border-color:var(--accent);max-width:100%;white-space:normal;text-align:center}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 12px;min-width:0;flex-wrap:wrap}.section-head h2{margin:0;font-size:20px;overflow-wrap:anywhere;word-break:break-word}.count-badge{color:var(--muted);font-size:12px;overflow-wrap:anywhere;word-break:break-word}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:0}
+.category-grid.single{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}.mini-list{display:grid;gap:8px}.mini-item{padding:10px;border-radius:12px;background:#0c1422;border:1px solid #1d2a40}.mini-item a{font-size:13px;line-height:1.5}.mini-meta{font-size:11px;color:var(--muted);margin-top:4px}
+footer{width:min(1480px,94vw);margin:20px auto 36px;color:var(--muted);font-size:12px}
+@media(max-width:980px){.category-grid.single{grid-template-columns:1fr}}
+@media(max-width:760px){body{padding-top:0}.top{flex-direction:column}.title h1{font-size:24px}.right-controls{justify-content:flex-start}.search{min-width:0;width:100%}.nav{padding-bottom:8px}.nav a{font-size:13px;padding:9px 12px}.grid,.main-grid,.category-grid{grid-template-columns:1fr}.card,.category-panel,.mini-item{width:100%;max-width:100%}.card-top,.card-meta,.tags,.section-head{width:100%}.card h3{font-size:16px;line-height:1.4}.summary{font-size:13px;line-height:1.65}.open-btn{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class='wrap'>
+  <div class='top'>
+    <div class='title'>
+      <h1>🎭 Watch Hub + <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 映画・配信・アニメ・ゲーム・芸能</span></h1>
+      <div class='sub'>更新日時：2026-12-05 14:59</div>
+    </div>
+    <div class='right-controls'>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+    </div>
+  </div>
+  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="movie.html" class="">🎬 映画</a><a href="streaming.html" class="">📺 配信</a><a href="anime.html" class="">🎌 アニメ</a><a href="game.html" class="">🎮 ゲーム</a><a href="entertainment.html" class="">⭐ 芸能</a><a href="trend.html" class="">📈 トレンド</a><a href="analysis.html" class="active">📊 分析</a></nav>
+</div>
+</header>
+<div class='main'>
+
+<div class='panel'>
+  <div class='filters'>
+    <span class='filter-label'>地域:</span>
+    <button class='flt-btn flt-region ' data-region='all'>🌍 全部</button>
+    <button class='flt-btn flt-region active' data-region='JP'>🇯🇵 国内</button>
+    <button class='flt-btn flt-region ' data-region='Global'>🌐 海外</button>
+    <span class='filter-label'>スコア:</span>
+    <button class='flt-btn flt-score active' data-score='all'>全部</button>
+    <button class='flt-btn flt-score' data-score='4'>★4以上</button>
+    <button class='flt-btn flt-score' data-score='3'>★3以上</button>
+    
+    <input id='searchBox' class='search' placeholder='タイトル・本文を検索...'>
+  </div>
+</div>
+
+
+<section class='panel' style='margin-bottom:18px'>
+  <div class='section-head'>
+    <h2>🏆 話題の作品・人物ランキング</h2>
+    <span class='count-badge'>複数記事に登場したワード TOP10</span>
+  </div>
+  <div class='mini-list'><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>🥇 ディズニープラス</div><div class='mini-meta' style='white-space:nowrap'>5件</div></div><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>🥈 Disney+</div><div class='mini-meta' style='white-space:nowrap'>5件</div></div><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>🥉 Amazon ブラックフライデー</div><div class='mini-meta' style='white-space:nowrap'>3件</div></div><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>　 公式</div><div class='mini-meta' style='white-space:nowrap'>3件</div></div><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>　 AmazonのPrime Video（プライム</div><div class='mini-meta' style='white-space:nowrap'>3件</div></div><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>　 グランド・セフト・オートVI</div><div class='mini-meta' style='white-space:nowrap'>2件</div></div><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>　 Cronos: Lazarus</div><div class='mini-meta' style='white-space:nowrap'>2件</div></div><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>　 原神</div><div class='mini-meta' style='white-space:nowrap'>2件</div></div><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>　 PrimeVideo</div><div class='mini-meta' style='white-space:nowrap'>2件</div></div><div class='mini-item' style='display:flex;justify-content:space-between;align-items:center'><div style='font-weight:700'>　 フールナイト</div><div class='mini-meta' style='white-space:nowrap'>2件</div></div></div>
+</section>
+<section class='panel'>
+  <div class='section-head'><h2>📊 分析サマリー</h2><span class='count-badge'>119件 / 更新:2026-12-05 14:59</span></div>
+  <div class='category-grid'><section class='category-panel'><div class='section-head'><h2>カテゴリ別件数</h2></div><div class='mini-list'><div class='mini-item'><div style='font-weight:700'>🎬 映画</div><div class='mini-meta'>0件</div></div><div class='mini-item'><div style='font-weight:700'>📺 配信</div><div class='mini-meta'>40件</div></div><div class='mini-item'><div style='font-weight:700'>🎌 アニメ</div><div class='mini-meta'>41件</div></div><div class='mini-item'><div style='font-weight:700'>🎮 ゲーム</div><div class='mini-meta'>38件</div></div><div class='mini-item'><div style='font-weight:700'>⭐ 芸能</div><div class='mini-meta'>11件</div></div><div class='mini-item'><div style='font-weight:700'>📈 トレンド</div><div class='mini-meta'>64件</div></div></div></section><section class='category-panel'><div class='section-head'><h2>地域 / 配信元</h2></div><div class='mini-list'><div class='mini-item'><div style='font-weight:700'>国内</div><div class='mini-meta'>99件</div></div><div class='mini-item'><div style='font-weight:700'>海外</div><div class='mini-meta'>20件</div></div><div class='mini-item'><div style='font-weight:700'>Netflix</div><div class='mini-meta'>15件</div></div><div class='mini-item'><div style='font-weight:700'>Prime</div><div class='mini-meta'>7件</div></div><div class='mini-item'><div style='font-weight:700'>Disney+</div><div class='mini-meta'>18件</div></div></div></section><section class='category-panel'><div class='section-head'><h2>直近7日 活発なカテゴリ</h2></div><div class='mini-list'><div class='mini-item'><div style='font-weight:700'>📈 トレンド</div><div class='mini-meta'>直近7日 49件</div></div><div class='mini-item'><div style='font-weight:700'>🎮 ゲーム</div><div class='mini-meta'>直近7日 38件</div></div><div class='mini-item'><div style='font-weight:700'>🎌 アニメ</div><div class='mini-meta'>直近7日 26件</div></div><div class='mini-item'><div style='font-weight:700'>📺 配信</div><div class='mini-meta'>直近7日 21件</div></div><div class='mini-item'><div style='font-weight:700'>⭐ 芸能</div><div class='mini-meta'>直近7日 10件</div></div></div></section></div>
+</section>
+<section>
+  <div class='section-head'><h2>⭐ スコア上位記事</h2><span class='count-badge'>★4以上が金・青ボーダー</span></div>
+  <div class='grid'>
+<article class='card item-card score-5' data-cardid='4213d28513d75f908ff797301a4a3a5e' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-02 18:51</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'4213d28513d75f908ff797301a4a3a5e')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『サブノーティカ2』最大規模のアップデート「タールトレック」プレビュー 新バイオームやとてつもなく巨大で恐ろしいイカが登場</h3><div class='summary'>深淵のさらに奥深くへ プレビューの主なポイント タールをテーマにした新エリアの追加で、マップが大幅に拡張 ストーリー上の重大な新事実が明らかになり、プロテウスでの行動の意味が一変 開発元Unknown Worldsがこれまでに生み出した生物のなかでも、屈指の恐ろしさを誇る「コレクター・リヴァイアサン」の存在 『サブノーティカ2』は、これまでずっと大きな期待を背負ってきた――いや、大物であった前作を継ぐ重責と言うべきか。とりわけ、初代作に登場したリーパーリヴァイアサンのような、象徴的で背筋も凍るほど恐ろしい頂点捕食者たちの存在を考えれば、なおさらだ。しかし、早期アクセス版の2.0アップデート「タールトレック」では、海洋恐怖症の私が見る悪夢にふさわしい、新たな友人が登場したのではないかと思う。さらに、生物の追加とともに大規模なマップ拡張も行われ、本シリーズではこれまで見たことのないような新エリアもいくつか追加されている。 タールまみれの世界へ 最初に正直に打ち明けておくと、私はストーリー全体を一度に体験したかったため、『サブノーティカ2』は早期アクセスが終了し、正式リリースされるまでプレイするつもりすらなかった。しかし、あまりにも魅力的で、結局初期リリース版を6時間ほどプレイしてしまった。その大半は、あれこれ試して遊んだり、建築したりして過ごした。ネタバレを避けるため、ストーリーを追うことはほとんどしなかった。そのため、「タールトレック」用に用意されたセーブデータでいきなりプレイを始めるのは、本の最初の20ページを読んだあと、突然100ページ目まで飛ばして読むようなものだった。 それに加えて一般的なネタバレ防止の観点もあるため、今回のアップデートのストーリーについてはあまり多くを語らないでおく。しかし、今回は異星人による巨大構築物が登場するという点を無視するわけにはいかない。たとえば、初代作に登場したどの建造物よりも巨大な海中発電所がある。もっとも、オーロラ号の残骸の巨大さだけは例外かもしれない。私を深海へと導いてくれたのは、先にやってきた入植者たちが残したブラックボックスや音声メモという、シリーズおなじみの手がかりだった。 本チャプターに入って間もなく、かなり衝撃的で暗い展開が明かされる。それによって、そもそも舞台となっている惑星プロテウスで何をしているのかという前提が大きく変わってくる。具体的な内容には触れないが、その展開には思わず足を止め、物語がどこへ向かおうとしているのか、しばらく真剣に考え込んでしまった。初代作は、水に覆われた惑星から脱出することがすべてだった。『サブノーティカ2』は、それとはかなり異なる物語になりそうな予感がしている。 さらなる深みへ 小型潜水艇「タッドポール」用の新しい深度モジュールを作成し、安全潜航深度性能を従来の450メートルから800メートルへと引き上げた私は、新たな地域であるタール・デルタの探索に乗り出した。「サブノーティカ」を新しくプレイするたび、以前よりもずっと深く潜れるようになったことで、どれほど多くの新しい発見があるだろうかと想像を膨らませるこの瞬間は、いつもお気に入りのひとつだ。そして初代作と同じく、『サブノーティカ2』も、さらに数尋深く潜った先に待ち受ける驚異と危険で期待を裏切らない。 デルタエリアは6つのサブエリアで構成されており、海底に沿って流れる粘り気の強いタールの川が特徴だ。場所によっては、タールが滝のような地形を形成している。これまでの「サブノーティカ」シリーズで見てきたどのエリアとも異なる、独特の環境が広がっている。そしてもちろん、ここには数多くの新たな生物や資源も存在する。 不自然にもあえてふれてこなかった例の巨大イカ――コレクター・リヴァイアサンについて語らなければならない タールイールはタールの中に潜んでおり、潜水艇にタールを吐きかけて一時的に視界を奪ってくる生物だ。タッドポールの外にいると、直接食い殺されることもある。私も不運にも身をもって体験した。以前のバイオームに生息していた小型の捕食者の中には、軽くひと噛みして泳ぎ去るものもいたが、タールイールはわずか数回噛みつくだけで、プレイヤーをバイオプリンター送りにしてしまう。 あるエリアには、巨大な二枚貝のような生き物とみられるグレート・ジョーの干からびたような残骸が点在している。生きている個体はまだ見たことがない。しかし、化石化した標本には、次のティアの装備やテックモジュールの作成に必要な2種類の新資源のうち、ひとつが含まれている。また、その付近では産業用クラッシャーと呼ばれる装置の設計図も見つけたが、実際に作ってみることはなかったため、どのような装置なのかはわからない。 巨大なイカをどうするか さて、ここまで不自然にもあえてふれてこなかった例の巨大イカ――コレクター・リヴァイアサンについて語らなければならない。この巨大で発光するイカのような生物は、タール・デルタ全域を巡回しているだけでなく、安全だとすっかり思い込んでいた従来のバイオームの端にまで姿を現す。もちろん、その思い込みは完全に間違っていた。こいつはとにかく恐ろしい。目にした瞬間、本能的に逃げ出したくなるという点では、初代作のリーパーリヴァイアサンに匹敵する存在だ。 ありがたいことに、この地域に生息するほかの生物のなかには、コレクター・リヴァイアサンが近くにいると、姿が見える前から反応を示すものもいる。私にとっては、これがいつもスラスターを噴かして小さな洞窟や岩の隙間に逃げ込む合図になっていた。コレクター・リヴァイアサンはとてつもなく巨大なので、私が見つけたもっとも有効な逃げ方は、単純に相手が入ってこられない場所に身を隠すことだった。ただし、注意が必要だ。隠れ場所の中まで見通せる位置にいると、何らかの遠距離音波攻撃を仕掛けてきて、こちらに命中させることもある。 しかし、開けた海域でコレクター・リヴァイアサンに捕まるのも時間の問題だった。そいつは私のちっぽけで哀れなタッドポールをまるでもてあそぶかのように扱い、よく観察しようとでもいうように、墨のように黒い異質な目のすぐ近くまで私を引き寄せた――驚くほどの近さだった。そして、そのまま私を解放した。船体はかなりのダメージを受けていたため、そいつが仲良くなりたがっているのかどうかを確かめるために、その場にとどまる余裕はなかった。幸い、全速力で逃げ出しても、追いかけてくる様子はなかった。 タッドポールに乗っていない状態で遭遇したことはまだないし、これからも遭遇しないことを願う。高度な潜水艇にあれほどの損傷を与えられるのなら、無防備でやわらかい生身の体がどうなるかは想像に難くない。 &lt;iframe allowfullscreen=&quot;true&quot; …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/subnautica-2/84706/2' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='337ddea466371a2ee27e36848e80c73e' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-02 20:00</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'337ddea466371a2ee27e36848e80c73e')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『グランド・セフト・オートVI』を大満喫中！ダニエルの感想：今週遊んだゲーム 12/2/2026</h3><div class='summary'>先週に引き続き、今週も『グランド・セフト・オートVI』特集をお届け！</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/bangumi/84704/vi-1222026' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='731837da9ca03cd793ce5888f3bea72f' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 06:25</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'731837da9ca03cd793ce5888f3bea72f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Rayman Legends Retold Video Review</h3><div class='summary'>Rayman Legends Retold review by Sarah Thwaites on PlayStation 5 Pro, also available on Xbox Series X|S, PC, and Nintendo Switch 2.&quot;Rayman Legends Retold is a thrilling side-scrolling platformer that brilliantly adapts the already-amazing 2013 original. Its worlds, from a flora-filled frog swamp to a foodie fiesta, are rich in detail and packed with clever little touches that show just how much care went into the jump from 2D to 3D. The appropriately corny but beautifully animated cutscenes add ample levity to the story, even when the plot threads that have been added don’t quite land as well as the amusing levels tied to them. Plus, the infectious musical stages, intense timed levels, and dragon-riding sequences deliver much-needed variety, too. More than a nostalgic victory lap, Rayman Legends Retold is a reminder not just of how great the original was, but of how engaging, inventive, and tricky Rayman games can be when done right. Here’s hoping this means he gets an entirely fresh story even sooner.&quot;</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/rayman-legends-retold/84715/rayman-legends-retold-video-review' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='67e0b58b9ebffc706b9cfa1df3db84d9' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 13:17</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'67e0b58b9ebffc706b9cfa1df3db84d9')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>『グランド・セフト・オートVI』では当初3人主人公のストーリーが検討されていた ファンがその痕跡を発見した可能性も浮上</h3><div class='summary'>世に出なかった3人目の存在 ロックスター・ゲームスが、『グランド・セフト・オートVI』（ レビュー ）で3人目の主人公を検討していたことを認めた。さらにこの正体不明のキャラクターに関する手がかりを、プレイヤーがすでに見つけている可能性もある。 ロックスターは複数の主人公を描くというアイデアを好む。同スタジオがこの手法への関心を本格的に示し始めたのがGTA4だ。本編と2つのDLCにわたって3人の主人公が登場し、それぞれ独立した物語をもちながらも、重要な場面で交差することで互いにつながっていた。GTA5ではこの手法をさらに発展させ、ひとつの大きな物語の中に3人のキャラクターを登場させた。プレイヤーはその3人を自由に切り替えながらゲームを進められる。そしてもちろん、「レッド・デッド・リデンプション」シリーズの2作品も、エピローグで主人公が交代する構成になっている。 人によって評価は分かれるだろうが、GTA6こそが複数主人公というコンセプトをもっともよく体現した作品だと考える人もいる。何しろ、今作の2人の主人公はカップルであり、マイケル、フランクリン、トレバーのGTA5における3人よりもはるかに深く結びついている。それぞれに独自のストーリーラインが用意されている一方、つねに一体となって行動し、プレイヤーは2人の関係性にも影響を与えられる。しかし実は、ロックスターはGTA6に3人目の主人公を登場させることも検討していたという。 Slant Magazineの取材に対し、ロックスター・ノースの共同スタジオ代表を務めるロブ・ネルソン氏は、同スタジオが3人目の主人公を構想していたことを明かした 。また、過去のGTAのように、プレイヤーが1人の人物だけを操作するストーリーも検討していたが、最終的にはカップルを主人公にすることが有力なアイデアだと判断したという。 「最初は、互いにつながりをもちながらも、それぞれ別の人生を送る3人の主人公を登場させようと考えていました」とネルソン氏は語る。「その後、『では、主人公を1人だけに戻したらどうだろう？』という案に発展し、さらに『カップルにしたらどうだろう？』という発想に至りました。そこで、これだというひらめきがあったのです。独自の切り口が見つかり、説得力のある設定にできる。そして次の課題は、「『グランド・セフト・オート』でラブストーリーを成立させられるか？ ということでした」 つまり、ジェイソンとルシアに謎の3人目が加わるという構想ではなかったようだ。まったく別のキャラクターたちであり、ネルソン氏の説明によれば、それぞれ独立した人生を送りながらも、何らかの形でつながっていたという。また、過去のバージョンのGTA6では、プレイヤーがバイスシティと南米の間で麻薬を密輸する展開も想定されていたと報じられている。そのため、3人の主人公によるストーリーは、こうした要素をより中心に据えたものになっていた可能性も十分にある。 GTA Forumsでは、 HeySlickThatsMeというユーザーが、3人目の主人公とされるキャラクターのテクスチャファイルを発見したと主張 している。投稿によれば、このキャラクターには若い頃と年を重ねた頃の2種類の顔が用意されていたという。これは、ゲームの物語が長い年月にわたって展開するか、あるいは回想シーンが含まれていた可能性を示唆している。さらに、このキャラクターは青いアロハシャツを着ていたとも述べている。この人物については、ほかにほとんど情報がなく、詳しいことはわからない。しかし、服装から過去作「バイスシティ」の主人公トミー・ベルセッティではないかと推測する人が出てくるのも無理はないだろう。 ただし、PS2時代のGTA作品は異なるユニバースに属している点には留意したい（とはいえ、ロックスターはこれまで作品間の設定やつながりに手を加えてきたため、そのあたりに絶対的な決まりがあるわけではない）。 HDユニバースに関する補足 GTAには、2D/3D/HDというユニバースが存在しており、『グランド・セフト・オートVI』は『グランド・セフト・オートV』や「GTAオンライン」などと同じ、HDユニバースに属する。 2011年のロックスターの説明 によれば、作中のブランド名やラジオパーソナリティなどの背景要素はユニバースをまたいで共有される場合がある一方、物語上のキャラクターは共有されないとされている。そのため、「レッド・デッド・リデンプション」シリーズ由来のブランドであるDukeがGTA6に登場したとしても、それだけで両作品の世界観が直接つながっていることを意味するわけではない。 …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/grand-theft-auto-vi/84717/vi3' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card score-5' data-cardid='d708d79fb273e87be1d3ec92f6f5b461' data-region='JP' data-score='5' data-platform='other'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>IGN Japan</span><span>2026-12-03 13:56</span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'d708d79fb273e87be1d3ec92f6f5b461')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Marshallのワイヤレスポータブル防水スピーカー「Willen II」が17%オフでセール中【Amazon ブラックフライデー】</h3><div class='summary'>IP67防塵・防水仕様と付属のゴム製ストラップで設置自在 Marshallのワイヤレスポータブル防水スピーカー「Willen II」がAmazonによる年に1度の大型セール「Amazon ブラックフライデー」で17%オフのセール中だ。以下の2種がセール対象となっている。 ブラック＆ブラス クリーム 本製品は、小型ながらパワフルなマーシャル・シグネチャーサウンドを奏でるポータブルスピーカー。前モデルから改良されたドライバーを搭載しており、低音や全体的な音響性能が向上。どの周波数や音量でもバランスの取れたサウンドを実現する。 &lt;img alt=&quot;&quot; class=&quot;image screenshot&quot; …</div></div>
+  <div class='tags'><span class='tag' style='background:#15c39a22;border-color:#15c39a;color:#15c39a'>🎮 ゲーム</span><span class='tag' style='background:#ff7bb022;border-color:#ff7bb0;color:#ff7bb0'>⭐ 芸能</span><span class='tag' style='background:#ffd16622;border-color:#ffd166;color:#ffd166'>📈 トレンド</span><span class='tag tag-neutral'>➖ 通常</span><span class='tag tag-neutral'>★5</span></div>
+  <a class='open-btn' href='https://jp.ign.com/gaming-device/84712/marshallwillen-ii17amazon' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article></div>
+</section>
+</div><footer>Watch Hub + — Generated at 2026-12-05 14:59</footer>
+<script>
+function setPageLang(lang) {
+  localStorage.setItem('page_lang_pref', lang);
+  document.querySelectorAll('.page-lang-btn').forEach(function(btn){ btn.classList.remove('active'); });
+  var enBtn = document.getElementById('btnPageEN');
+  var jaBtn = document.getElementById('btnPageJA');
+  document.querySelectorAll('.item-card').forEach(function(card){
+    var enPane = card.querySelector('.lang-en');
+    var jaPane = card.querySelector('.lang-ja');
+    if(!enPane || !jaPane) return;
+    if(lang === 'ja') {
+      enPane.classList.add('hidden');
+      jaPane.classList.remove('hidden');
+      if(jaBtn) jaBtn.classList.add('active');
+      if(enBtn) enBtn.classList.remove('active');
+    } else {
+      enPane.classList.remove('hidden');
+      jaPane.classList.add('hidden');
+      if(enBtn) enBtn.classList.add('active');
+      if(jaBtn) jaBtn.classList.remove('active');
+    }
+  });
+}
+function switchCardLang(btn, lang) {
+  var card = btn.closest('.item-card');
+  if (!card) return;
+  card.querySelectorAll('.card-lang-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var enPane = card.querySelector('.lang-en');
+  var jaPane = card.querySelector('.lang-ja');
+  if (lang === 'ja') { if(enPane) enPane.classList.add('hidden'); if(jaPane) jaPane.classList.remove('hidden'); }
+  else { if(enPane) enPane.classList.remove('hidden'); if(jaPane) jaPane.classList.add('hidden'); }
+}
+function markRead(btn, id) {
+  localStorage.setItem('watch_hub_plus_read_' + id, '1');
+  var card = btn.closest('.item-card');
+  if (card) card.classList.add('is-read');
+}
+(function(){
+  document.querySelectorAll('.item-card').forEach(function(card){
+    var id = card.dataset.cardid;
+    if(localStorage.getItem('watch_hub_plus_read_' + id) === '1') card.classList.add('is-read');
+  });
+  var current = localStorage.getItem('page_lang_pref') || 'en';
+  setPageLang(current);
+})();
+
+(function(){
+  var fRegion = 'JP';
+  var fScore = 'all';
+  var fPlatform = 'all';
+  var search = '';
+  function applyFilters(){
+    document.querySelectorAll('.item-card').forEach(function(card){
+      var show = true;
+      if(fRegion !== 'all' && (card.dataset.region || '') !== fRegion) show = false;
+      if(fScore !== 'all' && parseInt(card.dataset.score || '1', 10) < parseInt(fScore, 10)) show = false;
+      if(fPlatform !== 'all' && (card.dataset.platform || '') !== fPlatform) show = false;
+      if(search && !(card.textContent || '').toLowerCase().includes(search.toLowerCase())) show = false;
+      card.style.display = show ? '' : 'none';
+    });
+    document.querySelectorAll('.mini-item[data-region]').forEach(function(item){
+      var show = true;
+      if(fRegion !== 'all' && (item.dataset.region || '') !== fRegion) show = false;
+      if(fPlatform !== 'all' && (item.dataset.platform || '') !== fPlatform) show = false;
+      item.style.display = show ? '' : 'none';
+    });
+  }
+  document.querySelectorAll('.flt-region').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-region').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fRegion = btn.dataset.region;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.flt-score').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-score').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fScore = btn.dataset.score;
+      applyFilters();
+    });
+  });
+  document.querySelectorAll('.flt-platform').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.flt-platform').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      fPlatform = btn.dataset.platform;
+      applyFilters();
+    });
+  });
+  var sb = document.getElementById('searchBox');
+  if(sb){ sb.addEventListener('input', function(){ search = this.value; applyFilters(); }); }
+  applyFilters();
+})();
+
+</script>
+</body></html>
