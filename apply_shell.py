@@ -16,8 +16,10 @@ from generate_index import ROOT_DIR, SITE_TITLE, get_groups
 
 HEAD_START, HEAD_END = "<!-- ORBITAL-SHELL-HEAD:START -->", "<!-- ORBITAL-SHELL-HEAD:END -->"
 BODY_START, BODY_END = "<!-- ORBITAL-SHELL:START -->", "<!-- ORBITAL-SHELL:END -->"
+BRIEF_START, BRIEF_END = "<!-- ORBITAL-BRIEF:START -->", "<!-- ORBITAL-BRIEF:END -->"
 BLOCK_RE = re.compile(
-    rf"\s*(?:{re.escape(HEAD_START)}.*?{re.escape(HEAD_END)}|{re.escape(BODY_START)}.*?{re.escape(BODY_END)})",
+    rf"\s*(?:{re.escape(HEAD_START)}.*?{re.escape(HEAD_END)}|{re.escape(BODY_START)}.*?{re.escape(BODY_END)}"
+    rf"|{re.escape(BRIEF_START)}.*?{re.escape(BRIEF_END)})",
     re.S,
 )
 HEAD_CLOSE_RE = re.compile(r"</head\s*>", re.I)
@@ -88,6 +90,102 @@ def tag_tool(html: str, name: str) -> str:
         attrs = TOOL_ATTR_RE.sub("", m.group(1))
         return f'<html{attrs} data-orb-tool="{name}">'
     return HTML_TAG_RE.sub(repl, html, count=1)
+
+
+# ---------- "今日の要点" brief at the top of news index pages ----------
+CARD_SPLIT_RE = re.compile(r"<article class='card item-card'")
+MAIN_OPEN_RE = re.compile(r"<div class='main'>")
+CARD_ATTR_RE = re.compile(r"data-(themes|lang|score|source|isnew)='([^']*)'")
+CARD_TIME_RE = re.compile(r"<span>(\d{4}-\d{2}-\d{2} \d{2}:\d{2})</span>")
+CARD_JA_RE = re.compile(r"lang-ja[^']*'><h3>(.*?)</h3>(?:<div class='summary'>(.*?)</div>)?", re.S)
+CARD_EN_RE = re.compile(r"lang-en'><h3>(.*?)</h3>(?:<div class='summary'>(.*?)</div>)?", re.S)
+CARD_LINK_RE = re.compile(r"<a class='open-btn' href='([^']*)'")
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def parse_cards(html: str) -> List[Dict[str, Any]]:
+    cards = []
+    for chunk in CARD_SPLIT_RE.split(html)[1:]:
+        chunk = chunk.split("</article>", 1)[0]
+        attrs = dict(CARD_ATTR_RE.findall(chunk))
+        text = CARD_JA_RE.search(chunk) or CARD_EN_RE.search(chunk)
+        link = CARD_LINK_RE.search(chunk)
+        when = CARD_TIME_RE.search(chunk)
+        if not text or not link:
+            continue
+        try:
+            score = float(attrs.get("score") or 0)
+        except ValueError:
+            score = 0.0
+        cards.append({
+            "title": TAG_RE.sub("", text.group(1)).strip(),   # still HTML-escaped, as in the page
+            "summary": TAG_RE.sub("", text.group(2) or "").strip(),
+            "link": link.group(1),
+            "source": attrs.get("source", ""),
+            "themes": [t for t in attrs.get("themes", "").split("|") if t and t != "その他"],
+            "overseas": attrs.get("lang", "ja") != "ja",
+            "new": attrs.get("isnew") == "true",
+            "score": score,
+            "when": when.group(1) if when else "",
+        })
+    return cards
+
+
+def pick_top(cards: List[Dict[str, Any]], n: int = 3) -> List[Dict[str, Any]]:
+    pool = [c for c in cards if c["new"]] or cards
+    pool = sorted(pool, key=lambda c: (c["score"], c["when"]), reverse=True)
+    picked, sources = [], set()
+    for c in pool:  # one per source first, so the brief isn't three posts from one feed
+        if c["source"] not in sources:
+            picked.append(c); sources.add(c["source"])
+        if len(picked) == n:
+            return picked
+    for c in pool:
+        if c not in picked:
+            picked.append(c)
+        if len(picked) == n:
+            break
+    return picked
+
+
+def build_brief(cards: List[Dict[str, Any]]) -> str:
+    new = [c for c in cards if c["new"]]
+    theme_count: Dict[str, int] = {}
+    for c in new or cards:
+        for t in c["themes"]:
+            theme_count[t] = theme_count.get(t, 0) + 1
+    top_themes = sorted(theme_count, key=lambda t: -theme_count[t])[:3]
+    overseas = sum(1 for c in new if c["overseas"])
+    facts = [f'<span><b>{len(new)}</b>件の新着</span>']
+    if new:
+        facts.append(f'<span>うち海外 <b>{overseas}</b>件</span>')
+    if top_themes:
+        facts.append(f'<span>多いテーマ：{"、".join(escape(t) for t in top_themes)}</span>')
+    items = []
+    for i, c in enumerate(pick_top(cards), 1):
+        summary = c["summary"]
+        meta = " · ".join(x for x in (escape(c["source"]), c["when"][5:].replace("-", "/")) if x)
+        theme = f'<span class="orb-brief-theme">{escape(c["themes"][0])}</span>' if c["themes"] else ""
+        items.append(
+            f'<li><a href="{c["link"]}" target="_blank" rel="noopener noreferrer">'
+            f'<span class="orb-brief-no">{i:02d}</span>'
+            f'<span class="orb-brief-body"><span class="orb-brief-title">{c["title"]}</span>'
+            + (f'<span class="orb-brief-sum">{summary}</span>' if summary else "")
+            + f'<span class="orb-brief-meta">{theme}{meta}</span></span></a></li>'
+        )
+    return (
+        f'{BRIEF_START}\n<section class="orb-brief" aria-label="今日の要点">'
+        f'<div class="orb-brief-head"><h2>今日の要点</h2><p class="orb-brief-facts">{"".join(facts)}</p></div>'
+        f'<ol class="orb-brief-list">{"".join(items)}</ol></section>\n{BRIEF_END}'
+    )
+
+
+def add_brief(html: str) -> str:
+    cards = parse_cards(html)
+    if len(cards) < 5 or not MAIN_OPEN_RE.search(html):
+        return html
+    brief = build_brief(cards)
+    return MAIN_OPEN_RE.sub(lambda m: f"{m.group(0)}\n{brief}", html, count=1)
 
 
 MARK_SVG = (
@@ -188,6 +286,8 @@ def main() -> None:
                 new = apply(text, head, body)
                 if new is not None:
                     new = strip_ui_emoji(new) if news else strip_generic_emoji(new)
+                    if news and page.name == "index.html":
+                        new = add_brief(new)
                     new = tag_tool(new, tool_dir(item))
                 if new is None:
                     skipped += 1

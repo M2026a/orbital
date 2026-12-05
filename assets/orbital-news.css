@@ -122,6 +122,37 @@ h2, h3 { font-weight: 500; }
 .table th { font-weight: 500; }
 footer { color: var(--muted); }
 
+/* ---------- 今日の要点 (inserted by apply_shell.py) ---------- */
+.orb-brief {
+  margin: 0 0 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--orb-accent, #7aa8ff) 7%, var(--panel)), var(--panel));
+}
+.orb-brief-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-bottom: 12px; }
+.orb-brief-head h2 { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: .04em; }
+.orb-brief-head h2::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%;
+  background: var(--orb-accent, #7aa8ff); box-shadow: 0 0 0 4px color-mix(in srgb, var(--orb-accent, #7aa8ff) 20%, transparent);
+  vertical-align: middle; position: relative; top: -2px;
+}
+.orb-brief-facts { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 12.5px; }
+.orb-brief-facts b { color: var(--text); font-family: Oswald, "Segoe UI", sans-serif; font-weight: 400; font-size: 15px; margin-right: 2px; }
+.orb-brief-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.orb-brief-list a {
+  display: flex; gap: 12px; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--bg); color: var(--text); text-decoration: none; transition: border-color .18s;
+}
+.orb-brief-list a:hover { border-color: var(--orb-accent-line); }
+.orb-brief-no { flex: none; font-family: Oswald, "Segoe UI", sans-serif; font-weight: 300; font-size: 22px; line-height: 1.1; color: var(--orb-accent, #7aa8ff); }
+.orb-brief-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.orb-brief-title { font-size: 14px; font-weight: 500; line-height: 1.6; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.orb-brief-sum { color: #b9c3d6; font-size: 12.5px; line-height: 1.7;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.orb-brief-meta { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; }
+.orb-brief-theme { padding: 1px 8px; border: 1px solid var(--orb-accent-line); border-radius: 999px; color: var(--text); }
+@media (max-width: 900px) { .orb-brief-list { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .orb-brief { padding: 14px; } .orb-brief-sum { display: none; } }
+
 @media (max-width: 700px) {
   body > .orb-shell { width: calc(100% - 24px); }
   .stat-grid { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
