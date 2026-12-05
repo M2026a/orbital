@@ -22,30 +22,35 @@ def get_groups() -> List[Dict[str, Any]]:
             "items": [
                 {
                     "title": "AI News +",
+                    "code": "AI",
                     "subtitle": "AI情報収集",
                     "icon": "🤖",
                     "href": "ai_plus/output/index.html",
                 },
                 {
                     "title": "IT News +",
+                    "code": "IT",
                     "subtitle": "IT業界ニュース",
                     "icon": "🖥️",
                     "href": "it_plus/output/index.html",
                 },
                 {
                     "title": "Idea Trend Engine",
+                    "code": "ID",
                     "subtitle": "改善アイデア",
                     "icon": "💡",
                     "href": "IdeaTrendEngine/output/index_im.html",
                 },
                 {
                     "title": "Strategic IT Suite",
+                    "code": "SI",
                     "subtitle": "リスク / 戦略",
                     "icon": "🧭",
                     "href": "Strategic_IT_Suite/output/index.html",
                 },
                 {
                     "title": "Executive Signal",
+                    "code": "EX",
                     "subtitle": "経営シグナル分析",
                     "icon": "📊",
                     "href": "executive_signal/output/index.html",
@@ -59,36 +64,42 @@ def get_groups() -> List[Dict[str, Any]]:
             "items": [
                 {
                     "title": "Smart News Viewer",
+                    "code": "NW",
                     "subtitle": "総合ニュース",
                     "icon": "📰",
                     "href": "smart_news_viewer/output/index.html",
                 },
                 {
                     "title": "Market +",
+                    "code": "MK",
                     "subtitle": "市場分析",
                     "icon": "📈",
                     "href": "market_plus/output/index.html",
                 },
                 {
                     "title": "Auto Industry",
+                    "code": "AU",
                     "subtitle": "自動車",
                     "icon": "🚗",
                     "href": "auto_industry_suite/output/index.html",
                 },
                 {
                     "title": "Memory Market +",
+                    "code": "MM",
                     "subtitle": "半導体",
                     "icon": "🧠",
                     "href": "memory_market_plus/output/index.html",
                 },
                 {
                     "title": "PC Industry",
+                    "code": "PC",
                     "subtitle": "PC / GPU",
                     "icon": "💻",
                     "href": "pc_industry_suite/output/index.html",
                 },
                 {
                     "title": "Camera Industry",
+                    "code": "CM",
                     "subtitle": "カメラ",
                     "icon": "📷",
                     "href": "camera_industry_suite/output/index.html",
@@ -102,72 +113,84 @@ def get_groups() -> List[Dict[str, Any]]:
             "items": [
                 {
                     "title": "Spot Navigator",
+                    "code": "SP",
                     "subtitle": "スポット検索",
                     "icon": "📍",
                     "href": "Spot_Selection_Navigator/output/index.html",
                 },
                 {
                     "title": "Travel Search +",
+                    "code": "TR",
                     "subtitle": "旅行",
                     "icon": "✈️",
                     "href": "travel_search_plus/output/index.html",
                 },
                 {
                     "title": "Dog Info",
+                    "code": "DG",
                     "subtitle": "犬情報",
                     "icon": "🐶",
                     "href": "dog_information_suite/output/index.html",
                 },
                 {
                     "title": "Plot Engine",
+                    "code": "PL",
                     "subtitle": "構想 / 文章プロット",
                     "icon": "✍️",
                     "href": "plot_engine/output/index.html",
                 },
                 {
                     "title": "Photo Finder",
+                    "code": "PH",
                     "subtitle": "撮影スポット探索",
                     "icon": "📸",
                     "href": "Photo_Finder/output/index.html",
                 },
                 {
                     "title": "Watch Hub +",
+                    "code": "WH",
                     "subtitle": "映画・配信・アニメ・ゲーム・芸能",
                     "icon": "🎥",
                     "href": "watch_hub_plus/output/index.html",
                 },
                 {
                     "title": "Entertainment +",
+                    "code": "EN",
                     "subtitle": "エンタメ情報",
                     "icon": "🎬",
                     "href": "entertainment_plus/output/index.html",
                 },
                 {
                     "title": "Gadget +",
+                    "code": "GD",
                     "subtitle": "ガジェット",
                     "icon": "📱",
                     "href": "gadget_plus/output/index.html",
                 },
                 {
                     "title": "Sports +",
+                    "code": "SN",
                     "subtitle": "スポーツ",
                     "icon": "⚽",
                     "href": "sports_plus/output/index.html",
                 },
                 {
                     "title": "Health / Medical +",
+                    "code": "HM",
                     "subtitle": "健康・医療情報",
                     "icon": "🩺",
                     "href": "health_medical_plus/output/index.html",
                 },
                 {
                     "title": "Takarazuka",
+                    "code": "TK",
                     "subtitle": "宝塚",
                     "icon": "🎭",
                     "href": "takarazuka_information_suite/output/index.html",
                 },
                 {
                     "title": "Takarazuka B",
+                    "code": "TB",
                     "subtitle": "宝塚_旧版",
                     "icon": "🎟️",
                     "href": "takarazuka_info_B/output/index.html",
@@ -195,7 +218,7 @@ def build_card_html(item: Dict[str, str]) -> str:
     badge_html = "" if is_exists else '<span class="missing-badge">未生成</span>'
     search = escape(f"{item['title']} {item['subtitle']}".lower())
     return f"""      <a class="{cls}" href="{escape(item['href'])}" data-search="{search}">
-        <span class="card-icon" aria-hidden="true">{item['icon']}</span>
+        <span class="card-code" aria-hidden="true">{escape(item['code'])}</span>
         <span class="card-body">
           <span class="card-title">{escape(item['title'])}</span>
           <span class="card-sub">{escape(item['subtitle'])}</span>
@@ -238,9 +261,9 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.7;
   min-height: 100vh;
 }
 .sky {
@@ -261,13 +284,13 @@ body {
 .mark .orbit-b { fill: none; stroke: var(--blue); stroke-opacity: .25; stroke-width: 1.5; }
 .mark .core { fill: var(--text); }
 .mark .sat { fill: var(--amber); }
-.wordmark { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: .32em; line-height: 1; margin-right: -.32em; }
+.wordmark { margin: 0; font-family: Oswald, "Segoe UI", sans-serif; font-size: 46px; font-weight: 500; letter-spacing: .3em; line-height: 1; margin-right: -.32em; }
 .tagline { margin: 10px 0 0; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
 
 .stats { display: flex; gap: 10px; flex-wrap: wrap; }
 .stat { background: rgba(15,20,32,.7); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; min-width: 96px; }
-.stat b { display: block; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.stat span { color: var(--dim); font-size: 11px; letter-spacing: .08em; }
+.stat b { display: block; font-family: Oswald, "Segoe UI", sans-serif; font-size: 26px; font-weight: 300; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--dim); font-family: Oswald, "Segoe UI", sans-serif; font-size: 11px; letter-spacing: .14em; }
 .stat.live b::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-right: 7px; vertical-align: middle; box-shadow: 0 0 0 3px rgba(74,222,128,.15); }
 
 .search { position: relative; margin-bottom: 34px; }
@@ -280,12 +303,12 @@ body {
 .search svg { position: absolute; left: 15px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); stroke: var(--dim); fill: none; stroke-width: 2; }
 .search kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font: 11px/1 inherit; color: var(--dim); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; }
 
-.section { margin-bottom: 38px; }
+.section { margin-bottom: 48px; }
 .section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .section-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); align-self: center; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
-.section h2 { margin: 0; font-size: 17px; font-weight: 600; }
-.section-en { color: var(--dim); font-size: 11px; letter-spacing: .16em; }
-.section-count { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.section h2 { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: .04em; }
+.section-en { color: var(--dim); font-family: Oswald, "Segoe UI", sans-serif; font-size: 12px; letter-spacing: .2em; }
+.section-count { margin-left: auto; color: var(--muted); font-family: Oswald, "Segoe UI", sans-serif; font-size: 14px; font-weight: 300; font-variant-numeric: tabular-nums; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
 .card {
@@ -298,10 +321,11 @@ body {
 .card::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); opacity: 0; transition: opacity .18s; }
 .card:hover, .card:focus-visible { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: var(--panel-hi); outline: none; }
 .card:hover::before, .card:focus-visible::before { opacity: 1; }
-.card-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; border-radius: 12px; background: var(--accent-soft); }
+.card-code { flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-family: Oswald, "Segoe UI", sans-serif; font-size: 16px; font-weight: 400; letter-spacing: .06em; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%; background: var(--accent-soft); transition: background .18s, color .18s; }
+.card:hover .card-code, .card:focus-visible .card-code { background: var(--accent); color: var(--bg); }
 .card-body { min-width: 0; flex: 1; display: flex; flex-direction: column; }
-.card-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.card-title { font-size: 15.5px; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+.card-sub { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 2px; }
 .card-arrow { color: var(--dim); font-size: 16px; transition: transform .18s, color .18s; }
 .card:hover .card-arrow, .card:focus-visible .card-arrow { color: var(--accent); transform: translateX(3px); }
 .card.is-missing { opacity: .45; pointer-events: none; }
@@ -318,7 +342,7 @@ body {
   .wrap { padding: 28px 16px 48px; }
   .hero { margin-bottom: 26px; }
   .mark { width: 60px; height: 60px; }
-  .wordmark { font-size: 32px; }
+  .wordmark { font-size: 36px; }
   .stats { width: 100%; }
   .stat { flex: 1; min-width: 0; padding: 10px 12px; }
   .stat span { font-size: 10px; letter-spacing: .03em; white-space: nowrap; }
@@ -326,10 +350,11 @@ body {
   .grid { grid-template-columns: 1fr; gap: 10px; }
   .card { min-height: 72px; }
   .card-title { font-size: 17px; }
-  .card-sub { font-size: 14px; }
+  .card-sub { font-size: 14.5px; }
+  .section h2 { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card, .card-arrow { transition: none; }
+  .card, .card-arrow, .card-code { transition: none; }
 }
 """
 
@@ -381,6 +406,9 @@ def build_html(groups: List[Dict[str, Any]], update_time: str) -> str:
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>{CSS}</style>
 </head>
 <body>
