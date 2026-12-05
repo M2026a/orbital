@@ -62,7 +62,9 @@ except Exception:
     feedparser = _FeedParserFallback()
 
 try:
-    from deep_translator import GoogleTranslator  # type: ignore
+    import sys as _orb_sys, os as _orb_os  # ORBITAL: shared translator (see orbital_translate.py)
+    _orb_sys.path.insert(0, _orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.abspath(__file__)))))
+    from orbital_translate import GoogleTranslator  # type: ignore
 except Exception:
     class GoogleTranslator:
         def __init__(self, source: str = "auto", target: str = "ja"):

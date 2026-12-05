@@ -29,7 +29,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import feedparser, requests
-from deep_translator import GoogleTranslator
+import sys as _orb_sys, os as _orb_os  # ORBITAL: shared translator (see orbital_translate.py)
+_orb_sys.path.insert(0, _orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.abspath(__file__)))))
+from orbital_translate import GoogleTranslator
 
 # ─── 旧取得ロジックローダー ─────────────────────────────────────
 def load_legacy_fetch_module():

@@ -15,7 +15,9 @@ import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 
 try:
-    from deep_translator import GoogleTranslator
+    import sys as _orb_sys, os as _orb_os  # ORBITAL: shared translator (see orbital_translate.py)
+    _orb_sys.path.insert(0, _orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.abspath(__file__)))))
+    from orbital_translate import GoogleTranslator
     _TRANSLATOR_AVAILABLE = True
 except ImportError:
     _TRANSLATOR_AVAILABLE = False

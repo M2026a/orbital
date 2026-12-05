@@ -9,7 +9,9 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from deep_translator import GoogleTranslator
+import sys as _orb_sys, os as _orb_os  # ORBITAL: shared translator (see orbital_translate.py)
+_orb_sys.path.insert(0, _orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.abspath(__file__)))))
+from orbital_translate import GoogleTranslator
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
