@@ -59,10 +59,15 @@ jobs:
           name: group1-html
           path: |
             ai_plus/output/*.html
+            ai_plus/output/translate_cache.json
             it_plus/output/*.html
+            it_plus/output/translate_cache.json
             market_plus/output/*.html
+            market_plus/output/translate_cache.json
             memory_market_plus/output/*.html
+            memory_market_plus/output/translate_cache.json
             pc_industry_suite/output/*.html
+            pc_industry_suite/output/translate_cache.json
           if-no-files-found: warn
 
   group2:
@@ -107,9 +112,13 @@ jobs:
           name: group2-html
           path: |
             camera_industry_suite/output/*.html
+            camera_industry_suite/output/translate_cache.json
             executive_signal/output/*.html
+            executive_signal/output/translate_cache.json
             dog_information_suite/output/*.html
+            dog_information_suite/output/translate_cache.json
             auto_industry_suite/output/*.html
+            auto_industry_suite/output/translate_cache.json
           if-no-files-found: warn
 
   group3:
@@ -189,16 +198,27 @@ jobs:
           name: group3-html
           path: |
             travel_search_plus/output/*.html
+            travel_search_plus/output/translate_cache.json
             Spot_Selection_Navigator/output/*.html
+            Spot_Selection_Navigator/output/translate_cache.json
             Photo_Finder/output/*.html
+            Photo_Finder/output/translate_cache.json
             IdeaTrendEngine/output/*.html
+            IdeaTrendEngine/output/translate_cache.json
             takarazuka_information_suite/output/*.html
+            takarazuka_information_suite/output/translate_cache.json
             takarazuka_info_B/output/*.html
+            takarazuka_info_B/output/translate_cache.json
             plot_engine/output/*.html
+            plot_engine/output/translate_cache.json
             Strategic_IT_Suite/output/*.html
+            Strategic_IT_Suite/output/translate_cache.json
             entertainment_plus/output/*.html
+            entertainment_plus/output/translate_cache.json
             gadget_plus/output/*.html
+            gadget_plus/output/translate_cache.json
             sports_plus/output/*.html
+            sports_plus/output/translate_cache.json
           if-no-files-found: warn
 
   group4:
@@ -238,8 +258,11 @@ jobs:
           name: group4-html
           path: |
             smart_news_viewer/output/*.html
+            smart_news_viewer/output/translate_cache.json
             watch_hub_plus/output/*.html
+            watch_hub_plus/output/translate_cache.json
             health_medical_plus/output/*.html
+            health_medical_plus/output/translate_cache.json
           if-no-files-found: warn
 
   commit:
@@ -295,6 +318,9 @@ jobs:
           git add smart_news_viewer/output/*.html || true
           git add watch_hub_plus/output/*.html || true
           git add health_medical_plus/output/*.html || true
+
+          # ===== 翻訳キャッシュ（次回は新しい記事だけ翻訳する）=====
+          git add */output/translate_cache.json || true
 
           # ===== DB（保存前提ツールのみ）=====
           git add ai_plus/output/*.db || true

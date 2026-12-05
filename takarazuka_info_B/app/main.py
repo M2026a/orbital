@@ -601,6 +601,10 @@ def main() -> None:
     print('=' * 46)
     print()
     items = collect_all()
+    import sys as _orb_sys, os as _orb_os  # ORBITAL: drop stale articles (see orbital_freshness.py)
+    _orb_sys.path.insert(0, _orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.abspath(__file__)))))
+    from orbital_freshness import drop_stale
+    items = drop_stale(items)
     db_save(items)
     write_pages(items)
     print()

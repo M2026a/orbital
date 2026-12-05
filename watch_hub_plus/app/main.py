@@ -1089,6 +1089,10 @@ def main() -> None:
     log("=" * 46)
     log("[1/3] フィード収集中...")
     items = collect_all()
+    import sys as _orb_sys, os as _orb_os  # ORBITAL: drop stale articles (see orbital_freshness.py)
+    _orb_sys.path.insert(0, _orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.dirname(_orb_os.path.abspath(__file__)))))
+    from orbital_freshness import drop_stale
+    items = drop_stale(items)
     if not items:
         log("記事が取得できなかったため、プレースホルダーでHTMLを生成します。")
         items = fallback_items()
