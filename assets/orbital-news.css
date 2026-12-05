@@ -7,22 +7,22 @@
   --panel2: #131a28;
   --line: #1f2838;
   --text: #eef3ff;
-  --muted: #8b96ad;
+  --muted: #a9b3c7;
   --accent: var(--orb-accent, #7aa8ff);
   --accent2: color-mix(in srgb, var(--orb-accent, #7aa8ff) 16%, #0f1420);
   --orb-accent-line: color-mix(in srgb, var(--orb-accent, #7aa8ff) 55%, transparent);
 }
 body {
   background: var(--bg);
-  font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: auto;
 }
 body > .orb-shell { margin: 12px auto 0; max-width: 1440px; width: calc(100% - 40px); }
 
 /* ---------- header ---------- */
 header { background: rgba(7, 9, 15, .92); border-bottom: 1px solid var(--line); }
-.title h1 { font-size: 22px; font-weight: 500; letter-spacing: .02em; }
+.title h1 { font-size: 22px; font-weight: 600; letter-spacing: 0; }
 .title .sub { font-size: 12px; color: var(--muted); }
 .page-lang-btn {
   border-radius: 999px; padding: 7px 14px; font-size: 12.5px; background: transparent; border-color: var(--line); color: var(--muted);
@@ -85,7 +85,7 @@ header { background: rgba(7, 9, 15, .92); border-bottom: 1px solid var(--line); 
   transition: border-color .18s, transform .18s, opacity .18s;
 }
 .card:hover { border-color: var(--orb-accent-line); transform: translateY(-1px); }
-.card h3 { font-size: 15.5px; font-weight: 500; line-height: 1.6; letter-spacing: .01em; }
+.card h3 { font-size: 15.5px; font-weight: 600; line-height: 1.6; letter-spacing: 0; }
 .summary { color: #b9c3d6; font-size: 13.5px; line-height: 1.75; }
 .card-meta { font-size: 12px; }
 .card-lang-btn, .read-btn { border-radius: 999px; padding: 3px 10px; background: transparent; }

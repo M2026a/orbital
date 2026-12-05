@@ -17,7 +17,7 @@
   /* text */
   --text: #eef3ff;
   --tx: #eef3ff;
-  --muted: #8b96ad;
+  --muted: #a9b3c7;
   --mt: #8b96ad;
   --sub: #a9b3c7;
   /* accent follows the tool's ORBITAL category colour */
@@ -27,11 +27,11 @@
 html { background: #07090f; }
 body {
   background: #07090f;
-  font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+  -webkit-font-smoothing: auto;
 }
 body > .orb-shell { margin: 12px auto 0; max-width: 1440px; width: calc(100% - 40px); }
-h1, h2, h3 { font-weight: 500; letter-spacing: .01em; }
+h1, h2, h3 { font-weight: 600; letter-spacing: 0; }
 
 /* ---------- per tool ---------- */
 
