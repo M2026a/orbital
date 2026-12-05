@@ -61,3 +61,21 @@ Codex には「評価・検証 → GitHub へのアップロード」をお願�
 - 宝塚B（`takarazuka_info_B`）は公演スケジュール中心のため「今日の要点」は付けていません。
 - ローカル実行時は Windows では `PYTHONIOENCODING=utf-8 PYTHONUTF8=1` が必要です（cp932 エラー回避）。
 - ウォッチハブの一部カテゴリは「取得結果がまだありません」というダミー記事になります（元からの挙動）。
+
+## 5. 追記（2026-12-06 Claude）
+
+### 未 push のコミット
+- `c3b3a63` Takarazuka: keep long-running items and the troupe filter row
+  - 宝塚2ツール（`takarazuka_info_B`, `takarazuka_information_suite`）から `drop_stale()` を外しました。
+    公演案内・お知らせは長く有効なのに、30日で切られて 81→59件 / 78→58件 に減っていました。
+  - `assets/orbital-news.js`: 絞り込み行が3行以上のときだけ「詳細な絞り込み」に畳むようにしました（宝塚Bの「組」行を常に表示）。
+  - origin/main（fb8bb01）の上に積んであり、fast-forward で push できます。
+
+### お願い
+1. `git push origin main`
+2. Actions「HTMLを更新する」を手動実行して成功を確認
+3. 公開サイトで宝塚B のメイン（約81件）と組別（各組の件数が旧サイト並み）、「組」の絞り込み行が出ていることを確認
+
+### 翻訳の確認結果（fb8bb01 の Actions 実行分）
+海外記事は ai_plus 129/129、it_plus 100/100、smart_news 450/450、pc 135/135、market 67/67、memory 55/55、gadget 70/70 が翻訳済みで、**Actions 上でも動いています**。
+camera は 40/128 ですが、これはツール側の設定 `camera_industry_suite/shared/config.json` の `translate_top_n: 40`（上位40件のみ翻訳）による元からの仕様です。
