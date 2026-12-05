@@ -94,10 +94,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 }
 </style>
 <!-- ORBITAL-SHELL-HEAD:START -->
+<style>:root{--orb-accent:#4fd1c5}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/orbital-shell.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/orbital-shell.css?v=2f341c2b">
+<link rel="stylesheet" href="../../assets/orbital-news.css?v=0036cdd8">
+<script src="../../assets/orbital-news.js?v=b7a6d8ab" defer></script>
 <!-- ORBITAL-SHELL-HEAD:END -->
 </head>
 <body>
@@ -117,38 +120,38 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='wrap'>
   <div class='top'>
     <div class='title'>
-      <h1>💻 PC Industry Suite <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ PC・半導体・GPU・OS・市場動向を収集</span></h1>
+      <h1>PC Industry Suite <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ PC・半導体・GPU・OS・市場動向を収集</span></h1>
       <div class='sub'>更新日時：2026-12-05 14:59</div>
     </div>
     <div class='right-controls'>
-      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
-      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">日本語表示</button>
     </div>
   </div>
-  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="pickup.html" class="">⭐ 注目記事</a><a href="categories.html" class="">🧩 カテゴリ別</a><a href="brands.html" class="">🏷 ブランド別</a><a href="market.html" class="active">📈 市場動向</a><a href="analysis.html" class="">📊 分析</a></nav>
+  <nav class='nav'><a href="index.html" class="">メイン</a><a href="pickup.html" class="">注目記事</a><a href="categories.html" class="">カテゴリ別</a><a href="brands.html" class="">ブランド別</a><a href="market.html" class="active">市場動向</a><a href="analysis.html" class="">分析</a></nav>
 </div>
 </header>
 <div class='main'>
   <div class='panel' style='margin-bottom:16px'>
-    <h2 style='margin:0 0 14px;font-size:16px'>📈 市場動向モニター</h2>
-    <div class='cb-grid'><div class='cb-card'><div class='cb-name'>💹 価格・需給</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>価格・需給関連</div><div class='cb-count'>21</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-11-26 18:00</div></div><div class='cb-card'><div class='cb-name'>🧾 決算・業績</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>決算・業績関連</div><div class='cb-count'>6</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-12-04 21:41</div></div><div class='cb-card'><div class='cb-name'>🏭 投資・提携</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>投資・提携関連</div><div class='cb-count'>7</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-11-17 02:41</div></div><div class='cb-card'><div class='cb-name'>🚀 製品発表</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>発表・発売関連</div><div class='cb-count'>19</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-12-02 10:19</div></div><div class='cb-card'><div class='cb-name'>📈 市場一般</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>市場一般</div><div class='cb-count'>12</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-12-03 02:06</div></div></div>
+    <h2 style='margin:0 0 14px;font-size:16px'>市場動向モニター</h2>
+    <div class='cb-grid'><div class='cb-card'><div class='cb-name'>価格・需給</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>価格・需給関連</div><div class='cb-count'>21</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-11-26 18:00</div></div><div class='cb-card'><div class='cb-name'>決算・業績</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>決算・業績関連</div><div class='cb-count'>6</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-12-04 21:41</div></div><div class='cb-card'><div class='cb-name'>投資・提携</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>投資・提携関連</div><div class='cb-count'>7</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-11-17 02:41</div></div><div class='cb-card'><div class='cb-name'>製品発表</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>発表・発売関連</div><div class='cb-count'>19</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-12-02 10:19</div></div><div class='cb-card'><div class='cb-name'>市場一般</div><div style='color:var(--muted);font-size:12px;margin-bottom:8px'>市場一般</div><div class='cb-count'>12</div><div style='color:var(--muted);font-size:11px'>件の記事</div><div class='cb-recent'>最新: 2026-12-03 02:06</div></div></div>
   </div>
   
 <div class='panel'>
   <div class='filters'>
     <span class='filter-label'>市場分類:</span>
     <button class='flt-btn flt-cb-bank active' data-bank='all'>全部</button>
-    <button class='flt-btn flt-cb-bank' data-bank='価格・需給'>💹 価格・需給</button><button class='flt-btn flt-cb-bank' data-bank='決算・業績'>🧾 決算・業績</button><button class='flt-btn flt-cb-bank' data-bank='投資・提携'>🏭 投資・提携</button><button class='flt-btn flt-cb-bank' data-bank='製品発表'>🚀 製品発表</button><button class='flt-btn flt-cb-bank' data-bank='市場一般'>📈 市場一般</button>
+    <button class='flt-btn flt-cb-bank' data-bank='価格・需給'>価格・需給</button><button class='flt-btn flt-cb-bank' data-bank='決算・業績'>決算・業績</button><button class='flt-btn flt-cb-bank' data-bank='投資・提携'>投資・提携</button><button class='flt-btn flt-cb-bank' data-bank='製品発表'>製品発表</button><button class='flt-btn flt-cb-bank' data-bank='市場一般'>市場一般</button>
   </div>
   <div class='filters'>
     <span class='filter-label'>地域:</span>
-    <button class='flt-btn flt-lang-cb active' data-lang='all'>🌍 全部</button>
-    <button class='flt-btn flt-lang-cb' data-lang='ja'>🇯🇵 国内</button>
-    <button class='flt-btn flt-lang-cb' data-lang='en'>🌐 海外</button>
+    <button class='flt-btn flt-lang-cb active' data-lang='all'>全部</button>
+    <button class='flt-btn flt-lang-cb' data-lang='ja'>国内</button>
+    <button class='flt-btn flt-lang-cb' data-lang='en'>海外</button>
     <span class='filter-label'>論調:</span>
     <button class='flt-btn flt-fx-cb active' data-fx='all'>全部</button>
-    <button class='flt-btn flt-fx-cb' data-fx='bullish'>✅ 好材料</button>
-    <button class='flt-btn flt-fx-cb' data-fx='bearish'>⚠ 懸念</button>
+    <button class='flt-btn flt-fx-cb' data-fx='bullish'>好材料</button>
+    <button class='flt-btn flt-fx-cb' data-fx='bearish'>懸念</button>
     <button class='flt-btn flt-view-cb active' data-view='cards'>▦ カード</button>
     <button class='flt-btn flt-view-cb' data-view='list'>≡ リスト</button>
     <input id='searchBoxCB' class='search' placeholder='タイトル・本文を検索...'>
@@ -191,16 +194,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>NVIDIA Blog</span><span>2026-12-02 10:19</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>NVIDIA Blog</span><span>2026-12-02 10:19</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-0d4c870c73bc')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines</h3><div class='summary'>The last few technology waves were digital. The next one is physical, Rev Lebaredian, vice president of physical AI simulation at NVIDIA, said Tuesday at GTC Washington, D.C., where he announced new open models for humanoid robots and navigation, a safety-certified robot chip and a research humanoid</div></div>
 <div class='lang-pane lang-ja hidden'><h3>NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines</h3><div class='summary'>The last few technology waves were digital. The next one is physical, Rev Lebaredian, vice president of physical AI simulation at NVIDIA, said Tuesday at GTC Washington, D.C., where he announced new open models for humanoid robots and navigation, a safety-certified robot chip and a research humanoid</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -213,16 +216,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='製品発表' data-isnew='true'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 12:24</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 12:24</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-387a38c60d1f')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>AMD&#x27;s Jack Huynh reaffirms neural rendering push, says FSR 4.1 came to older Radeon GPUs &quot;for love&quot;</h3><div class='summary'>In a fireside chat with The Game Awards creator Geoff Keighley, AMD&#x27;s Jack Huynh said the company is actively developing neural rendering but offered no release window. He also framed the FSR 4.1 upgrade for older Radeon RX 6000 and RX 7000 GPUs as a thank-you to people who already own them.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>AMD&#x27;s Jack Huynh reaffirms neural rendering push, says FSR 4.1 came to older Radeon GPUs &quot;for love&quot;</h3><div class='summary'>In a fireside chat with The Game Awards creator Geoff Keighley, AMD&#x27;s Jack Huynh said the company is actively developing neural rendering but offered no release window. He also framed the FSR 4.1 upgrade for older Radeon RX 6000 and RX 7000 GPUs as a thank-you to people who already own them.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/AMD-s-Jack-Huynh-reaffirms-neural-rendering-push-says-FSR-4-1-came-to-older-Radeon-GPUs-for-love.1468847.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -235,16 +238,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='製品発表' data-isnew='true'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 10:51</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 10:51</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-60bf5cb01d59')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Premium lightweight laptop with 32 GB RAM and 16-core CPU gets teased ahead of launch</h3><div class='summary'>After being first revealed a few months ago, Colorful has once again teased its upcoming Air 14 Ultra laptop with a powerful Panther Lake CPU paired with 32 GB of RAM. The laptop also features a 120 Hz OLED display with 100% DCI-P3 coverage.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Premium lightweight laptop with 32 GB RAM and 16-core CPU gets teased ahead of launch</h3><div class='summary'>After being first revealed a few months ago, Colorful has once again teased its upcoming Air 14 Ultra laptop with a powerful Panther Lake CPU paired with 32 GB of RAM. The laptop also features a 120 Hz OLED display with 100% DCI-P3 coverage.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Premium-lightweight-laptop-with-32-GB-RAM-and-16-core-CPU-gets-teased-ahead-of-launch.1468079.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -257,16 +260,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='製品発表' data-isnew='true'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 10:01</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 10:01</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-0866923a0170')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Lenovo releases new laptops with 2.5K 120 Hz displays and over 30 hours of battery life</h3><div class='summary'>Lenovo has released the ThinkBook 14 AI and ThinkBook 16 AI in China with Intel Wildcat Lake processors, 16 GB of RAM and up to 1 TB of SSD storage. Both laptops offer optional 2.5K 120 Hz displays and battery capacities of up to 84 Wh.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Lenovo releases new laptops with 2.5K 120 Hz displays and over 30 hours of battery life</h3><div class='summary'>Lenovo has released the ThinkBook 14 AI and ThinkBook 16 AI in China with Intel Wildcat Lake processors, 16 GB of RAM and up to 1 TB of SSD storage. Both laptops offer optional 2.5K 120 Hz displays and battery capacities of up to 84 Wh.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Lenovo-releases-new-laptops-with-2-5K-120-Hz-displays-and-over-30-hours-of-battery-life.1467908.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -279,16 +282,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='製品発表' data-isnew='true'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 07:53</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 07:53</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-b138ac7a3263')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Unofficial GTA 6 PC project targets crashes on 16 GB PCs as RTX 3050 performance improves</h3><div class='summary'>Unofficial GTA 6 PC compatibility project cool_fox (VIctory) has introduced dynamic GPU memory management in version v2026.12.02.01, targeting crashes on systems with 16 GB and 24 GB of RAM. Earlier developer tests also recorded a substantial reduction in GPU processing time on a 4 GB GeForce RTX 30</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Unofficial GTA 6 PC project targets crashes on 16 GB PCs as RTX 3050 performance improves</h3><div class='summary'>Unofficial GTA 6 PC compatibility project cool_fox (VIctory) has introduced dynamic GPU memory management in version v2026.12.02.01, targeting crashes on systems with 16 GB and 24 GB of RAM. Earlier developer tests also recorded a substantial reduction in GPU processing time on a 4 GB GeForce RTX 30</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Unofficial-GTA-6-PC-project-targets-crashes-on-16-GB-PCs-as-RTX-3050-performance-improves.1467191.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -301,16 +304,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 06:10</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 06:10</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-0c049518e3c6')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Intel beats Nvidia to the punch with its first Super-branded Arc GPU</h3><div class='summary'>Intel has launched its first Super-branded Arc graphics card. The Arc Pro B65 Super retains its predecessor&#x27;s 32 GB of VRAM but comes with higher clock speeds and a significantly increased power budget.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Intel beats Nvidia to the punch with its first Super-branded Arc GPU</h3><div class='summary'>Intel has launched its first Super-branded Arc graphics card. The Arc Pro B65 Super retains its predecessor&#x27;s 32 GB of VRAM but comes with higher clock speeds and a significantly increased power budget.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Intel-beats-Nvidia-to-the-punch-with-its-first-Super-branded-Arc-GPU.1468424.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -323,16 +326,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 03:30</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 03:30</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-952ac6dd3024')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Minisforum releases new compact desktop with 192 GB RAM and cheaper pricing</h3><div class='summary'>Minisforum has updated one of its more powerful compact desktops with cheaper pricing. Still equipped with 192 GB of RAM, the MS-S1 Max-495 can now be ordered with the Ryzen AI Max+ 495 instead of the Ryzen AI Max Pro+ 495.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Minisforum releases new compact desktop with 192 GB RAM and cheaper pricing</h3><div class='summary'>Minisforum has updated one of its more powerful compact desktops with cheaper pricing. Still equipped with 192 GB of RAM, the MS-S1 Max-495 can now be ordered with the Ryzen AI Max+ 495 instead of the Ryzen AI Max Pro+ 495.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Minisforum-releases-new-compact-desktop-with-192-GB-RAM-and-cheaper-pricing.1468294.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -345,16 +348,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Windows Blog</span><span>2026-12-05 03:05</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Windows Blog</span><span>2026-12-05 03:05</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-01a8eeb58ec0')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Announcing new builds for 4 December 2026</h3><div class='summary'>Hello Windows Insiders, Today, we’re releasing new Windows 11 Insider Preview builds to the Beta and Experimental channels. New builds this week Select your channel below to view its release notes: Beta: The post Announcing new builds for 4 December 2026 appeared first on Windows Blog .</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Announcing new builds for 4 December 2026</h3><div class='summary'>Hello Windows Insiders, Today, we’re releasing new Windows 11 Insider Preview builds to the Beta and Experimental channels. New builds this week Select your channel below to view its release notes: Beta: The post Announcing new builds for 4 December 2026 appeared first on Windows Blog .</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.windows.com/windows-insider/2026/12/04/announcing-new-builds-for-4-december-2026/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -367,16 +370,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 02:43</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 02:43</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-1e26820f1914')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Budget-oriented mini PC with 16 GB RAM and dual M.2 slots gets official reveal</h3><div class='summary'>Bmax has announced a new mini PC equipped with an aging Pentium CPU, paired with 16 GB of RAM. Tagged B7 Plus, the mini PC features a decent selection of ports, including five USB ports and gigabit Ethernet.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Budget-oriented mini PC with 16 GB RAM and dual M.2 slots gets official reveal</h3><div class='summary'>Bmax has announced a new mini PC equipped with an aging Pentium CPU, paired with 16 GB of RAM. Tagged B7 Plus, the mini PC features a decent selection of ports, including five USB ports and gigabit Ethernet.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Budget-oriented-mini-PC-with-16-GB-RAM-and-dual-M-2-slots-gets-official-reveal.1467200.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -389,16 +392,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-04 23:45</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-04 23:45</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-93930971ae3f')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>AMD’s rebadged Steam Deck chip begins to appear in budget Chinese laptops</h3><div class='summary'>As Valve struggles to stock its Steam Deck due to ongoing supply chain problems, AMD has rereleased its APU as the Ryzen 5 7525U for budget laptops.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>AMD’s rebadged Steam Deck chip begins to appear in budget Chinese laptops</h3><div class='summary'>As Valve struggles to stock its Steam Deck due to ongoing supply chain problems, AMD has rereleased its APU as the Ryzen 5 7525U for budget laptops.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.tomshardware.com/laptops/amds-rebadged-steam-deck-chip-begins-to-appear-in-budget-chinese-laptops-processor-resurfaces-as-ryzen-5-7525u-cpu-for-the-budget-market' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -411,16 +414,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-04 23:44</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-04 23:44</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-9bc00ec1cb6e')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Mangmi reveals global launch date and price of new Air X Pro gaming handheld</h3><div class='summary'>The Mangmi Air X Pro now has a global launch date. Available in Retro GB and Black finishes, the Air X Pro combines a Snapdragon 865 chipset, a bright display and various upgrades over the Air X for less than $200.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Mangmi reveals global launch date and price of new Air X Pro gaming handheld</h3><div class='summary'>The Mangmi Air X Pro now has a global launch date. Available in Retro GB and Black finishes, the Air X Pro combines a Snapdragon 865 chipset, a bright display and various upgrades over the Air X for less than $200.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Mangmi-reveals-global-launch-date-and-price-of-new-Air-X-Pro-gaming-handheld.1467994.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -433,11 +436,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 16:50</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 16:50</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a0faefd3c5b2')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>古いCD/DVD書き込みソフトのドライバでWindows 11が起動不能に</h3><div class='summary'>昔のCD/DVD書き込みソフトを入れたままにしているPCは要注意だ。Microsoftは12月2日(米国時間)、10月28日以降に配信されたWindows 11の更新プログラムを適用すると、一部の環境でWindowsが起動しなくなる問題が起きているとして、Windows release healthで告知した。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/2162097.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -450,11 +453,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 16:47</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 16:47</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-f3d8376b362b')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>NVIDIA RTX Spark搭載のミニPCがMSIから登場</h3><div class='summary'>MSIは、NVIDIA RTX Sparkを搭載したミニPC「EdgeMesa N AI+ X-017JP」、「EdgeMesa N AI+ X-018JP」を12月11日に発売する。価格はオープンプライス。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/2162041.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -467,11 +470,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 15:56</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 15:56</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-919cd83a7df0')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>8型の「GPD WIN Mini Ultra」、日本では来年2月発売</h3><div class='summary'>性能も画面もインターフェイスも大きく進化した「GPD WIN Mini」が、いよいよ日本にも上陸する。天空は12月4日、GPD製のクラムシェル型ポータブルゲーミングPC「GPD WIN Mini Ultra」を2月5日に発売すると発表した。価格は、32GBメモリと1TB SSD搭載モデルで31万8,000円。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/2162061.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -484,16 +487,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>NVIDIA Blog</span><span>2026-12-02 07:12</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>NVIDIA Blog</span><span>2026-12-02 07:12</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-e97fccb543cb')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit</h3><div class='summary'>NVIDIA will send its Vera Rubin supercomputer into orbit next year, NVIDIA’s Ian Buck said Tuesday at GTC Washington, D.C. Buck unveiled NVIDIA Kyber Galaxy, a full Vera Rubin NVL72 system redesigned with SpaceX for orbital computing, launching in 2027. Buck, vice president of hyperscale and high-pe</div></div>
 <div class='lang-pane lang-ja hidden'><h3>NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit</h3><div class='summary'>NVIDIA will send its Vera Rubin supercomputer into orbit next year, NVIDIA’s Ian Buck said Tuesday at GTC Washington, D.C. Buck unveiled NVIDIA Kyber Galaxy, a full Vera Rubin NVL72 system redesigned with SpaceX for orbital computing, launching in 2027. Buck, vice president of hyperscale and high-pe</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -506,16 +509,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Windows Blog</span><span>2026-11-21 03:05</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Windows Blog</span><span>2026-11-21 03:05</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-573c6fc83348')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Announcing new builds for 20 November 2026</h3><div class='summary'>Hello Windows Insiders, Today, we’re releasing new Windows 11 Insider Preview builds to the Beta and Experimental channels. New builds this week Select your channel below to view its release notes: Beta: The post Announcing new builds for 20 November 2026 appeared first on Windows Blog .</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Announcing new builds for 20 November 2026</h3><div class='summary'>Hello Windows Insiders, Today, we’re releasing new Windows 11 Insider Preview builds to the Beta and Experimental channels. New builds this week Select your channel below to view its release notes: Beta: The post Announcing new builds for 20 November 2026 appeared first on Windows Blog .</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.windows.com/windows-insider/2026/11/20/announcing-new-builds-for-20-november-2026/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -528,16 +531,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Windows Blog</span><span>2026-11-18 03:15</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Windows Blog</span><span>2026-11-18 03:15</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-1e0baaa47db8')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Enterprise Deployment of Governed Agents on Windows</h3><div class='summary'>As AI agents become more capable, they promise substantial productivity gains across enterprise workflows. At the same time, they can collapse familiar execution boundaries and introduce new risk paths—from agent to human, agent to agent, agent to The post Enterprise Deployment of Governed Agents on</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Enterprise Deployment of Governed Agents on Windows</h3><div class='summary'>As AI agents become more capable, they promise substantial productivity gains across enterprise workflows. At the same time, they can collapse familiar execution boundaries and introduce new risk paths—from agent to human, agent to agent, agent to The post Enterprise Deployment of Governed Agents on</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.windows.com/windowsdeveloper/2026/11/17/enterprise-deployment-of-governed-agents-on-windows/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -550,16 +553,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-04 00:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-04 00:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-c8ace0699796')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Windows 11 lockouts being caused by legacy optical disc driver, says Microsoft</h3><div class='summary'>Microsoft has updated its Release Health pages to inform users that updates delivered to Windows 11 since October can clash with older software that uses a CD/DVD burning driver from Sonic Solutions.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Windows 11 lockouts being caused by legacy optical disc driver, says Microsoft</h3><div class='summary'>Microsoft has updated its Release Health pages to inform users that updates delivered to Windows 11 since October can clash with older software that uses a CD/DVD burning driver from Sonic Solutions.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.tomshardware.com/software/windows/windows-11-lockouts-being-caused-by-legacy-optical-disc-driver-says-microsoft-recent-updates-clash-with-a-driver-used-by-old-adobe-roxio-corel-and-sonic-software' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -572,16 +575,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='製品発表' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-03 21:30</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-03 21:30</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-57081a1793e9')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Nvidia debuts new AI models at GTC Washington, including Nemotron 4 Super and Jev-like decision model</h3><div class='summary'>Nvidia made a number of open-model announcements at GTC Washington, including launching its own high-end Nemotron 4 and a new Nemotron 3.5 decision model. This comes in the wake of America shutting down routes to smuggle GPUs to China, and a subsequent fall in the rental prices of cloud-based GPUs i</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Nvidia debuts new AI models at GTC Washington, including Nemotron 4 Super and Jev-like decision model</h3><div class='summary'>Nvidia made a number of open-model announcements at GTC Washington, including launching its own high-end Nemotron 4 and a new Nemotron 3.5 decision model. This comes in the wake of America shutting down routes to smuggle GPUs to China, and a subsequent fall in the rental prices of cloud-based GPUs i</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-debuts-new-ai-models-at-gtc-washington-including-nemotron-4-super-and-jev-like-decision-model-own-your-own-intelligence-company-says-in-the-wake-of-heightened-export-controls' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -594,16 +597,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='決算・業績' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-04 21:41</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-04 21:41</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-a5f351e9555f')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Xiaomi 18 flagship shows up in benchmark leaks, first hands-on images and professional Leica portrait photos</h3><div class='summary'>Less than 24 hours after the Xiaomi 18 was officially announced, more camera samples have surfaced online. This time, two professional photographers used the new Leica camera to shoot portraits. Meanwhile, the Snapdragon 8 Elite Gen 6 flagship has appeared in leaked benchmark results and early hands</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Xiaomi 18 flagship shows up in benchmark leaks, first hands-on images and professional Leica portrait photos</h3><div class='summary'>Less than 24 hours after the Xiaomi 18 was officially announced, more camera samples have surfaced online. This time, two professional photographers used the new Leica camera to shoot portraits. Meanwhile, the Snapdragon 8 Elite Gen 6 flagship has appeared in leaked benchmark results and early hands</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Xiaomi-18-flagship-shows-up-in-benchmark-leaks-first-hands-on-images-and-professional-Leica-portrait-photos.1467928.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -616,16 +619,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='決算・業績' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-19 14:02</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-19 14:02</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-e9483081d08d')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Q2 2026/27 Key Achievements and Milestones (Infographic)</h3><div class='summary'>Lenovo reported second quarter results for fiscal year 2026/27, demonstrating strong growth, a leap forward in profitability, and structural enhancements to the Group’s business fundamentals.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Q2 2026/27 Key Achievements and Milestones (Infographic)</h3><div class='summary'>Lenovo reported second quarter results for fiscal year 2026/27, demonstrating strong growth, a leap forward in profitability, and structural enhancements to the Group’s business fundamentals.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/q2-2026-27-key-achievements-and-milestones-infographic/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -638,16 +641,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='決算・業績' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-19 14:02</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-19 14:02</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-db8a893c9e5a')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Lenovo Delivers Record Q2 Performance, Confident in Long-term Hybrid AI Opportunities</h3><div class='summary'>Lenovo today reported second quarter results for fiscal year 2026/27, demonstrating strong growth, a leap forward in profitability, and structural enhancements to the Group’s business fundamentals.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Lenovo Delivers Record Q2 Performance, Confident in Long-term Hybrid AI Opportunities</h3><div class='summary'>Lenovo today reported second quarter results for fiscal year 2026/27, demonstrating strong growth, a leap forward in profitability, and structural enhancements to the Group’s business fundamentals.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/pressroom/press-releases/q2-fy-2026-27/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -660,16 +663,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='決算・業績' data-isnew='true'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 13:40</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 13:40</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-fb3534a82716')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Leaker expects multiple Star Wars games at The Game Awards, as Jedi 3 and KOTOR Remake lurk</h3><div class='summary'>George Lucas’ space saga has often been a major attraction at The Game Awards. The 2026 show looks no different, with insiders anticipating news on several Star Wars games. Jedi 3 and the Knights of the Old Republic Remake are two titles rumored to get trailers or release date updates.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Leaker expects multiple Star Wars games at The Game Awards, as Jedi 3 and KOTOR Remake lurk</h3><div class='summary'>George Lucas’ space saga has often been a major attraction at The Game Awards. The 2026 show looks no different, with insiders anticipating news on several Star Wars games. Jedi 3 and the Knights of the Old Republic Remake are two titles rumored to get trailers or release date updates.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Leaker-expects-multiple-Star-Wars-games-at-The-Game-Awards-as-Jedi-3-and-KOTOR-Remake-lurk.1468763.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -682,16 +685,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='決算・業績' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 06:12</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 06:12</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-c0b2f2768fb1')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Winning Game of the Year award gave Clair Obscur: Expedition 33 and Astro Bot a massive sales boost, new report reveals</h3><div class='summary'>According to a new report, Clair Obscur: Expedition 33 saw a massive boost in sales after winning Game of the Year in 2025, with daily sales jumping from around 16,000 to 100,000 copies. The report also suggests that winning the award has a much greater impact on sales than simply being nominated.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Winning Game of the Year award gave Clair Obscur: Expedition 33 and Astro Bot a massive sales boost, new report reveals</h3><div class='summary'>According to a new report, Clair Obscur: Expedition 33 saw a massive boost in sales after winning Game of the Year in 2025, with daily sales jumping from around 16,000 to 100,000 copies. The report also suggests that winning the award has a much greater impact on sales than simply being nominated.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Winning-Game-of-the-Year-award-gave-Clair-Obscur-Expedition-33-and-Astro-Bot-a-massive-sales-boost-new-report-reveals.1468428.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -704,16 +707,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='決算・業績' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 00:55</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 00:55</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-5d7d91bdf518')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Wolcen 2 hits Steam early access in Q2 2027 with Act 1</h3><div class='summary'>Wolcen 2 enters Steam Early Access in Q2 2027 with all of Act 1, four new bosses, bows, axes and the Riftshard mode, after Playtest 3 adds staves plus fast travel.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Wolcen 2 hits Steam early access in Q2 2027 with Act 1</h3><div class='summary'>Wolcen 2 enters Steam Early Access in Q2 2027 with all of Act 1, four new bosses, bows, axes and the Riftshard mode, after Playtest 3 adds staves plus fast travel.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Wolcen-2-hits-Steam-early-access-in-Q2-2027-with-Act-1.1467981.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -726,16 +729,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='投資・提携' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-17 02:41</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-17 02:41</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-b1b1618656d8')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Lenovo Joins KI Park to Accelerate AI Adoption in Industry</h3><div class='summary'>Collaboration within the Smart Lower Bavaria Ecosystem to focus on physical AI and robotics.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Lenovo Joins KI Park to Accelerate AI Adoption in Industry</h3><div class='summary'>Collaboration within the Smart Lower Bavaria Ecosystem to focus on physical AI and robotics.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score4'>★4</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://news.lenovo.com/pressroom/press-releases/lenovo-joins-ki-park-to-accelerate-ai-adoption-in-industry/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -748,16 +751,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='投資・提携' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-05 00:30</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-05 00:30</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-6e9a625a8ce9')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Intel Foundry customers mulling equity investments, CFO reveals</h3><div class='summary'>Intel is set to tangibly increase CapEx spending on new production capacity as some customers are mulling to make equity investments in the company to secure production capacity in the future.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Intel Foundry customers mulling equity investments, CFO reveals</h3><div class='summary'>Intel is set to tangibly increase CapEx spending on new production capacity as some customers are mulling to make equity investments in the company to secure production capacity in the future.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.tomshardware.com/tech-industry/semiconductors/intel-foundry-customers-mulling-equity-investments-cfo-reveals-we-do-not-need-to-raise-money-company-says-prepayments-also-being-considered' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -770,16 +773,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='投資・提携' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>NVIDIA Blog</span><span>2026-12-04 08:53</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>NVIDIA Blog</span><span>2026-12-04 08:53</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-301a8f4ac467')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’</h3><div class='summary'>When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing. “I see a single unit of computing,” he said Thursday in a spotlight session at GTC W</div></div>
 <div class='lang-pane lang-ja hidden'><h3>NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’</h3><div class='summary'>When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing. “I see a single unit of computing,” he said Thursday in a spotlight session at GTC W</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -792,16 +795,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='投資・提携' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-12-03 23:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-12-03 23:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-c0bb1abf99e6')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Turning AI experimentation into measurable value: lessons from two Lenovo 360 Partners</h3><div class='summary'>Econocom and AMSYS show what&#x27;s possible when AI investment is tied to a defined outcome and delivered by a partner with the right expertise and support.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Turning AI experimentation into measurable value: lessons from two Lenovo 360 Partners</h3><div class='summary'>Econocom and AMSYS show what&#x27;s possible when AI investment is tied to a defined outcome and delivered by a partner with the right expertise and support.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/ai-experimentation-measurable-value-360-partners/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -814,16 +817,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='投資・提携' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-18 23:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-18 23:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-b59a9b4c673c')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Bring sovereign, secure AI to where your business runs</h3><div class='summary'>New Lenovo Hybrid AI Factory solutions with Microsoft enable enterprises to design, deploy, and sustain sovereign AI environments</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Bring sovereign, secure AI to where your business runs</h3><div class='summary'>New Lenovo Hybrid AI Factory solutions with Microsoft enable enterprises to design, deploy, and sustain sovereign AI environments</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/bring-sovereign-secure-ai-to-where-your-business-runs/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -836,16 +839,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='投資・提携' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>AMD Newsroom</span><span>2026-11-17 04:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>AMD Newsroom</span><span>2026-11-17 04:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-bf18f0076fcc')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>AMD-Powered Lux Supercomputer Opens to Scientific Users at Oak Ridge, Becoming First AI Factory for DOE’s Genesis Mission</h3><div class='summary'></div></div>
 <div class='lang-pane lang-ja hidden'><h3>AMD-Powered Lux Supercomputer Opens to Scientific Users at Oak Ridge, Becoming First AI Factory for DOE’s Genesis Mission</h3><div class='summary'></div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -858,16 +861,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='投資・提携' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>AMD Newsroom</span><span>2026-11-16 23:05</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>AMD Newsroom</span><span>2026-11-16 23:05</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-ca325a379ce3')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>AMD Completes Acquisition of World Labs</h3><div class='summary'></div></div>
 <div class='lang-pane lang-ja hidden'><h3>AMD Completes Acquisition of World Labs</h3><div class='summary'></div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://ir.amd.com/news-events/press-releases/detail/1306/amd-completes-acquisition-of-world-labs' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -880,16 +883,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-12-03 02:06</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-12-03 02:06</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-ae370e2aba45')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Responsible AI is becoming a customer priority. Are you ready?</h3><div class='summary'>New research from CRN, sponsored by Lenovo, shows responsible AI shapes how customers choose their technology partners. Here’s where the opportunity lies and how Lenovo 360 Circle can help you get there.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Responsible AI is becoming a customer priority. Are you ready?</h3><div class='summary'>New research from CRN, sponsored by Lenovo, shows responsible AI shapes how customers choose their technology partners. Here’s where the opportunity lies and how Lenovo 360 Circle can help you get there.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='https://news.lenovo.com/responsible-ai-customer-priority-360-circle/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -902,16 +905,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-12-04 23:55</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-12-04 23:55</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-5bf2646008f6')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Powering the tournament, transforming the broadcast: Lenovo earns two SportsPro Gold Awards</h3><div class='summary'>Lenovo was named Best Tech Company and also recognized for Best Use of AI for the Referee View at the FIFA World Cup 2026.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Powering the tournament, transforming the broadcast: Lenovo earns two SportsPro Gold Awards</h3><div class='summary'>Lenovo was named Best Tech Company and also recognized for Best Use of AI for the Referee View at the FIFA World Cup 2026.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/tournament-broadcast-sportspro-gold-awards-fifa/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -924,11 +927,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='neutral'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>窓の杜</span><span>2026-12-04 10:15</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>窓の杜</span><span>2026-12-04 10:15</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c9356b93aae2')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【窓の杜 30周年記念インタビュー】格安PDFアプリの定番は今、何を見ているか？サブスク全盛の時代に貫く「買い切り」と「低リソース」</h3><div class='summary'>「窓の杜」創刊30周年を記念し、PCソフトウェア業界の変遷とともに歩んできた企業やキーパーソンに話を聞くインタビュー企画。今回は、格安・軽量のPDF閲覧・編集ソフト「PDF-XChange Editor」の国内販売代理店を務める株式会社ジャングルに登場いただいた。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://forest.watch.impress.co.jp/docs/serial/30thinterview/2156876.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -941,11 +944,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>ITmedia ニュース速報</span><span>2026-12-03 08:30</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia ニュース速報</span><span>2026-12-03 08:30</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1f727470600d')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>「ヒューマノイドのハッキングはWebよりもシャレにならない」 日本のロボットベンチャーがわざわざ独自チップを作った理由</h3><div class='summary'>ドーナッツロボティクスが、ロボットをオフラインで自律稼働させる独自AIチップの試作品を発表した。高速化・省電力化に加え、セキュリティ耐性を高め、米中が先行するフィジカルAI市場での普及を目指す。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/03/2000003652/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -958,16 +961,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>NVIDIA Blog</span><span>2026-12-02 07:23</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>NVIDIA Blog</span><span>2026-12-02 07:23</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-379ad7e58644')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents</h3><div class='summary'>Putting agents to work requires secure, trusted infrastructure — and NVIDIA and its partners are collaborating to build these systems for every industry, shared Justin Boitano, the company’s vice president of enterprise, Tuesday at NVIDIA GTC Washington, D.C. “Agents are the new applications putting</div></div>
 <div class='lang-pane lang-ja hidden'><h3>NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents</h3><div class='summary'>Putting agents to work requires secure, trusted infrastructure — and NVIDIA and its partners are collaborating to build these systems for every industry, shared Justin Boitano, the company’s vice president of enterprise, Tuesday at NVIDIA GTC Washington, D.C. “Agents are the new applications putting</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -980,16 +983,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-12-01 01:54</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-12-01 01:54</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-9add52f79030')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Beyond Assumptions: The People and Perspectives Shaping Lenovo</h3><div class='summary'>On International Day of People with Disabilities (IDoPwD), three Lenovo employees share their experiences, the contributions they&#x27;re proud of, and why looking beyond assumptions matters.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Beyond Assumptions: The People and Perspectives Shaping Lenovo</h3><div class='summary'>On International Day of People with Disabilities (IDoPwD), three Lenovo employees share their experiences, the contributions they&#x27;re proud of, and why looking beyond assumptions matters.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/beyond-assumptions-people-perspectives-shaping-lenovo/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1002,16 +1005,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-24 18:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-24 18:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-42ce99202eea')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Lenovo reveals data behind Marc Márquez’s history-making MotoGP championship win with the Ducati Lenovo Team</h3><div class='summary'>Márquez’s resilience and determination, the expertise and teamwork of Ducati Corse engineers, and Lenovo devices and infrastructure combined to make victory possible.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Lenovo reveals data behind Marc Márquez’s history-making MotoGP championship win with the Ducati Lenovo Team</h3><div class='summary'>Márquez’s resilience and determination, the expertise and teamwork of Ducati Corse engineers, and Lenovo devices and infrastructure combined to make victory possible.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/pressroom/press-releases/data-marc-marquez-history-motogp-championship-ducati/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1024,16 +1027,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-24 02:16</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-24 02:16</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-e7482d097987')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Lenovo signs the Antalya AI Pledge at COP31</h3><div class='summary'>Lenovo joins a global pledge to make AI part of the climate solution, with a commitment to circularity by 2030.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Lenovo signs the Antalya AI Pledge at COP31</h3><div class='summary'>Lenovo joins a global pledge to make AI part of the climate solution, with a commitment to circularity by 2030.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/signs-antalya-ai-pledge-cop31/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1046,16 +1049,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-23 23:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-23 23:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-7c822bad9293')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Lenovo Named a Leader in the 2026 IDC MarketScape for Worldwide Digital Workplace Services</h3><div class='summary'>IDC MarketScape recognizes Lenovo as a Leader amid enterprise shift from reactive support models to more proactive, personalized workplace experiences tied to improved productivity and business outcomes</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Lenovo Named a Leader in the 2026 IDC MarketScape for Worldwide Digital Workplace Services</h3><div class='summary'>IDC MarketScape recognizes Lenovo as a Leader amid enterprise shift from reactive support models to more proactive, personalized workplace experiences tied to improved productivity and business outcomes</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/pressroom/press-releases/lenovo-leader-2026-idc-marketscape-dws/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1068,16 +1071,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-23 12:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-23 12:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-af980ea7de95')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Lenovo Earns Frost &amp; Sullivan’s 2026 Asia-Pacific Agentic AI Solutions Competitive Strategy Leadership Recognition</h3><div class='summary'></div></div>
 <div class='lang-pane lang-ja hidden'><h3>Lenovo Earns Frost &amp; Sullivan’s 2026 Asia-Pacific Agentic AI Solutions Competitive Strategy Leadership Recognition</h3><div class='summary'></div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/pressroom/press-releases/lenovo-earns-frost-sullivans-2026-asia-pacific-agentic-ai-solutions-competitive-strategy-leadership-recognition/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1090,16 +1093,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-04 22:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Tom&#x27;s Hardware</span><span>2026-12-04 22:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-fce4efbf15ae')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Enterprise SSD roadmaps examined: who has dated 512TB drives and 100 million IOPS</h3><div class='summary'>Where large enterprise SSD roadmaps stand on capacity and speed, from the NAND makers to DapuStor, Phison and FADU, date by date.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Enterprise SSD roadmaps examined: who has dated 512TB drives and 100 million IOPS</h3><div class='summary'>Where large enterprise SSD roadmaps stand on capacity and speed, from the NAND makers to DapuStor, Phison and FADU, date by date.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.tomshardware.com/pc-components/ssds/enterprise-ssd-roadmaps-examined-245tb-drives-shipping-now-512tb-dated-for-2027-and-the-race-to-100-million-iops-rests-on-pcie-7-0' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1112,11 +1115,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='neutral'
   data-marketgroup='市場一般' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>ITmedia ニュース速報</span><span>2026-12-03 12:35</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia ニュース速報</span><span>2026-12-03 12:35</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-043647f96c48')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>「日本こそ最良のパートナー」──クアルコムが日本にロボット開発拠点 その狙いは</h3><div class='summary'>米Qualcommの日本法人クアルコムジャパンは12月1日、ロボット開発拠点「Qualcomm Japan Robotics Center」の開所イベントを東京都内で開いた。登壇した米本社の幹部は、日本の産業界をフィジカルAIの「最良のパートナー」と位置付けた。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-neutral'>➖ その他</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/03/2000003678/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1129,16 +1132,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-26 18:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-26 18:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-34702757e467')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Built for the frontline, but failing the field? Britain’s frontline could be losing around two working weeks every year to fragile technology, new Lenovo research suggests</h3><div class='summary'>Lenovo research reveals how unreliable frontline technology in the UK can disrupt productivity and why devices need to perform in demanding real-world conditions.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Built for the frontline, but failing the field? Britain’s frontline could be losing around two working weeks every year to fragile technology, new Lenovo research suggests</h3><div class='summary'>Lenovo research reveals how unreliable frontline technology in the UK can disrupt productivity and why devices need to perform in demanding real-world conditions.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score5'>★5</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='https://news.lenovo.com/uk-frontline-technology-research/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1151,16 +1154,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-16 23:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-16 23:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-b54bb67b4107')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Harnessing AI and HPC to Push the Frontiers of Human Knowledge</h3><div class='summary'>AI is reshaping high-performance computing, opening new possibilities for researchers while creating unprecedented demands for compute performance, scalability, and efficiency. Lenovo and AMD are helping research organizations build the infrastructure to meet these demands.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Harnessing AI and HPC to Push the Frontiers of Human Knowledge</h3><div class='summary'>AI is reshaping high-performance computing, opening new possibilities for researchers while creating unprecedented demands for compute performance, scalability, and efficiency. Lenovo and AMD are helping research organizations build the infrastructure to meet these demands.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='https://news.lenovo.com/harnessing-ai-and-hpc-to-push-the-frontiers-of-human-knowledge/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1173,16 +1176,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 06:15</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 06:15</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-a26276cc2bac')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Casio launches a limited-edition G-Shock DW-5600 with a colorful gradient dial</h3><div class='summary'>Update | (Pricing, availability updated) Casio and Hong Kong streetwear label CLOT have unveiled a limited-edition G-Shock DW-5600 that features a pink-to-blue gradient around the digital display. The watch goes on sale December 4.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Casio launches a limited-edition G-Shock DW-5600 with a colorful gradient dial</h3><div class='summary'>Update | (Pricing, availability updated) Casio and Hong Kong streetwear label CLOT have unveiled a limited-edition G-Shock DW-5600 that features a pink-to-blue gradient around the digital display. The watch goes on sale December 4.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Casio-launches-a-limited-edition-G-Shock-DW-5600-with-a-colorful-gradient-dial.1465068.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1195,16 +1198,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 02:58</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 02:58</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-9d579c40e84a')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>DJI Neo 3: Pricing for new compact drone leaks with Fly More and Motion Fly Combos mooted</h3><div class='summary'>Pricing for DJI&#x27;s upcoming compact drone has leaked online. Reportedly, DJI plans to sell the Neo 3 drone in three packages, with huge price rises from the current DJI Neo 2.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>DJI Neo 3: Pricing for new compact drone leaks with Fly More and Motion Fly Combos mooted</h3><div class='summary'>Pricing for DJI&#x27;s upcoming compact drone has leaked online. Reportedly, DJI plans to sell the Neo 3 drone in three packages, with huge price rises from the current DJI Neo 2.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/DJI-Neo-3-Pricing-for-new-compact-drone-leaks-with-Fly-More-and-Motion-Fly-Combos-mooted.1467998.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1217,16 +1220,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-04 23:50</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-04 23:50</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-c8411f75427f')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Acer’s new laptop with 2.8K OLED display, 512 GB SSD, and 16-hour battery life now available in more markets</h3><div class='summary'>Acer’s new Googlebook 14 laptop is now officially available in India, starting at ₹149,999 (~$1,613). The laptop features Google’s new Googlebook OS, an Intel Core Ultra 5 processor, and a 120 Hz OLED touchscreen display. However, its Indian price is considerably higher than in the US.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Acer’s new laptop with 2.8K OLED display, 512 GB SSD, and 16-hour battery life now available in more markets</h3><div class='summary'>Acer’s new Googlebook 14 laptop is now officially available in India, starting at ₹149,999 (~$1,613). The laptop features Google’s new Googlebook OS, an Intel Core Ultra 5 processor, and a 120 Hz OLED touchscreen display. However, its Indian price is considerably higher than in the US.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Acer-s-new-laptop-with-2-8K-OLED-display-512-GB-SSD-and-16-hour-battery-life-now-available-in-more-markets.1467902.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1239,11 +1242,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 15:46</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 15:46</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-bcff68bf548d')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>ミニPCに画面もバッテリも！天空「TENKU PICO 5」登場。2in1も同時発売</h3><div class='summary'>GPDやOne-Netbook、AYANEOを取り扱っている天空から、新たなオリジナルPCが登場した。天空は、5.5型タッチディスプレイとバッテリを内蔵したミニPC「TENKU PICO 5」と、13.2型の2in1 PC「TENKU AURA 13 Pro」を2027年1月22日に発売する。価格は前者が13万6,800円、後者が14万8,000円。ハイビームのオンラインおよび実店舗では、数量限定で早期予約価格を用意し、それぞれ10万9,440円と11万8,400円で購入できる。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/2162038.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1256,11 +1259,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='health_alert'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 11:26</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 11:26</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-e3abc9490195')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>9万円引き！Ryzen 7 H255のミニPCがブラックフライデーで大幅オフ [Sponsored]</h3><div class='summary'>現在Amazonでブラックフライデーセールが開催されており、12月4日から12月7日まで、ACEMAGICのミニPCが特別価格で販売中となっている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-strong'>🧠 CPU・半導体</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-strong'>CPU・半導体</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/topic/special/2161173.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1273,11 +1276,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='training_behavior'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 11:16</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 11:16</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a7fe129802cd')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【本日みつけたお買い得品】HPの16型ノートPCが7万1,780円引き！Amazonブラックフライデーセール</h3><div class='summary'>Amazonでは、11月30日から12月7日までブラックフライデーセールを開催している。セールにおいて、HPの16型ノートPC「OmniBook 3 16-bu(DD3C9PA-AAAC)」が、直近価格から7万1,780円引きとなる13万4,800円で販売されている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-strong'>💻 PC・OS</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-strong'>PC・OS</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/todays_sales/2161871.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1290,11 +1293,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 10:37</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 10:37</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-0647715f4102')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【本日みつけたお買い得品】RTX 5070 Ti搭載ゲーミングノートが4万円引き！Amazonブラックフライデー</h3><div class='summary'>Amazonでは、11月30日から12月7日までブラックフライデーセールを開催している。セールにおいて、レノボのゲーミングノートPC「Legion Pro 7i Gen10(83F500SQJP)」が、直近価格から4万円引きとなる45万2,800円で販売されている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/todays_sales/2161844.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1307,16 +1310,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>NVIDIA Blog</span><span>2026-12-04 08:41</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>NVIDIA Blog</span><span>2026-12-04 08:41</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-b7a235e5806c')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid</h3><div class='summary'>The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a dimmer, easing demand when the grid is under strain and increasing computing act</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid</h3><div class='summary'>The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a dimmer, easing demand when the grid is under strain and increasing computing act</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.nvidia.com/blog/grid-data-centers/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1329,16 +1332,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='food_recall'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>NVIDIA Blog</span><span>2026-12-04 01:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>NVIDIA Blog</span><span>2026-12-04 01:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-93689718e362')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench</h3><div class='summary'>At a time when the world is expected to face a shortage of 11 million healthcare workers by 2030, super intelligence can help deliver more care and more breakthroughs for every patient, NVIDIA’s Rory Kelleher said in a healthcare spotlight session Wednesday at NVIDIA GTC Washington, D.C. Kelleher, g</div></div>
 <div class='lang-pane lang-ja hidden'><h3>NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench</h3><div class='summary'>At a time when the world is expected to face a shortage of 11 million healthcare workers by 2030, super intelligence can help deliver more care and more breakthroughs for every patient, NVIDIA’s Rory Kelleher said in a healthcare spotlight session Wednesday at NVIDIA GTC Washington, D.C. Kelleher, g</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-usd-weak'>🎮 GPU・AI PC</span><span class='tag tag-bearish'>⚠ 懸念</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-usd-weak'>GPU・AI PC</span><span class='tag tag-bearish'>懸念</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1351,16 +1354,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>NVIDIA Blog</span><span>2026-12-01 19:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>NVIDIA Blog</span><span>2026-12-01 19:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-1201a2117f93')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies</h3><div class='summary'>Robots are expanding what American workers can accomplish, with advancements in physical AI — and a focus on safety engineered into every layer — helping these machines take on demanding work and offload dangerous tasks. For developers building robots, NVIDIA Halos is the only full-stack safety plat</div></div>
 <div class='lang-pane lang-ja hidden'><h3>From Factory Floors to Farm Fields, Robots Take On the Heavy Lifting With NVIDIA Technologies</h3><div class='summary'>Robots are expanding what American workers can accomplish, with advancements in physical AI — and a focus on safety engineered into every layer — helping these machines take on demanding work and offload dangerous tasks. For developers building robots, NVIDIA Halos is the only full-stack safety plat</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.nvidia.com/blog/america-safer-robots-grow-build-produce/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1373,16 +1376,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>NVIDIA Blog</span><span>2026-12-01 19:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>NVIDIA Blog</span><span>2026-12-01 19:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-8bfa4ea16b24')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers</h3><div class='summary'>Across the U.S., NVIDIA and its partners are expanding manufacturing capacity to meet demand for accelerated computing. In addition, NVIDIA is working with industrial software partners to help reinvent American manufacturing — from how engineers design products and factories to how workers improve p</div></div>
 <div class='lang-pane lang-ja hidden'><h3>America’s Industrial Expansion Accelerates With NVIDIA and Partners, Supporting Chip Production, Jobs and Local Suppliers</h3><div class='summary'>Across the U.S., NVIDIA and its partners are expanding manufacturing capacity to meet demand for accelerated computing. In addition, NVIDIA is working with industrial software partners to help reinvent American manufacturing — from how engineers design products and factories to how workers improve p</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>🧠 CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>🎮 GPU・AI PC</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>CPU・半導体</span><span class='tag tag-theme' style='background:#ff9f4322;border-color:#ff9f43;color:#ff9f43'>GPU・AI PC</span><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://blogs.nvidia.com/blog/america-industrial-expansion-chip-production-jobs-local-suppliers/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1395,16 +1398,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Lenovo StoryHub</span><span>2026-11-20 04:04</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Lenovo StoryHub</span><span>2026-11-20 04:04</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-19214de8a596')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>The right AI infrastructure at the right time with Lenovo AI Express</h3><div class='summary'>Lenovo offers pre-validated configurations for different requirements, from getting started with inference and assistant applications to more demanding generative and agent-based AI scenarios.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>The right AI infrastructure at the right time with Lenovo AI Express</h3><div class='summary'>Lenovo offers pre-validated configurations for different requirements, from getting started with inference and assistant applications to more demanding generative and agent-based AI scenarios.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>🪟 OS・ソフトウェア</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff6b8122;border-color:#ff6b81;color:#ff6b81'>OS・ソフトウェア</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.lenovo.com/right-ai-infrastructure-time-with-lenovo-ai-express/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1417,16 +1420,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='true'>
   <div class='card-top'>
-    <div class='card-meta'><span class='tag tag-new'>🆕 NEW</span><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-05 09:57</span></div>
+    <div class='card-meta'><span class='tag tag-new'>NEW</span><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-05 09:57</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-cea55f2a537f')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Casio brings four handsome Edifice watches with serious vintage motorsports flair to the US</h3><div class='summary'>Casio has unveiled four affordable Edifice EFR-109 watches in the US, each priced at $135 and styled after classic sports cars. All four references feature a compact 38 mm case, curved mineral crystal, and 100-meter water resistance.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Casio brings four handsome Edifice watches with serious vintage motorsports flair to the US</h3><div class='summary'>Casio has unveiled four affordable Edifice EFR-109 watches in the US, each priced at $135 and styled after classic sports cars. All four references feature a compact 38 mm case, curved mineral crystal, and 100-meter water resistance.</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Casio-brings-four-handsome-Edifice-watches-with-serious-vintage-motorsports-flair-to-the-US.1467165.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1439,16 +1442,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span>Notebookcheck News</span><span>2026-12-04 22:14</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>Notebookcheck News</span><span>2026-12-04 22:14</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-a1592a896f82')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Deal ends soon: Historical 4X strategy game hits record low of $3.60 on Steam</h3><div class='summary'>Deal | In Old World, strategic prowess on the battlefield is only half the battle. Players must also navigate political intrigue, family power struggles and the complexities of royal succession. The 4X strategy game is currently 91% off on Steam until December 6, bringing it down to its lowest price</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Deal ends soon: Historical 4X strategy game hits record low of $3.60 on Steam</h3><div class='summary'>Deal | In Old World, strategic prowess on the battlefield is only half the battle. Players must also navigate political intrigue, family power struggles and the complexities of royal succession. The 4X strategy game is currently 91% off on Steam until December 6, bringing it down to its lowest price</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>💻 ノートPC・デスクトップ</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#1dd1a122;border-color:#1dd1a1;color:#1dd1a1'>ノートPC・デスクトップ</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.notebookcheck.net/Deal-ends-soon-Historical-4X-strategy-game-hits-record-low-of-3-60-on-Steam.1467893.0.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1461,11 +1464,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 17:02</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 17:02</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-7b174ab5bcdf')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>300台限定のアルミ削り出し「HHKB Professional Elite」、先着で一般販売</h3><div class='summary'>PFUは、同社が展開するHappy Hacking Keyboardシリーズの生誕30周年を記念したモデル「HHKB Professional Elite」の一般販売を、直販サイトにて12月7日11時に開始する。直販価格は33万円。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/2162103.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1478,11 +1481,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 12:33</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 12:33</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-f473329bc1a4')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【本日みつけたお買い得品】1,319円引き！翼を授けるレッドブル24本入りがセール中！Amazonブラックフライデー</h3><div class='summary'>Amazonにおいて、11月30日から12月7日までブラックフライデーセールが開催されている。セールでは、レッドブルのエナジードリンク「レッドブル エナジードリンク 250ml×24本」が、直近価格の1,319円引きとなる3,490円で販売されている。1本あたりの価格は約145円。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/todays_sales/2161953.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1495,11 +1498,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 12:12</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 12:12</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-cb99fa735c19')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【本日みつけたお買い得品】ロジクールのラピッドトリガー対応ゲーミングマウスが6,250円引き</h3><div class='summary'>Amazonでは、11月30日から12月7日までブラックフライデーセールを開催中だ。セールでは、ロジクールのゲーミングマウス「G PRO X2 SUPERSTRIKE(G-PPD-004WL-STRKd)」が、直近価格の6,520円引きとなる1万9,980円で購入できる。セール割引で4,520円引かれているほか、12月7日まで利用可能な2,000円引きクーポンも併用することで、2万円未満の価格まで引き下げられている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/todays_sales/2161923.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1512,11 +1515,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 11:42</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 11:42</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1d2c6068acd6')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>【本日みつけたお買い得品】ロジテックの6TB外付けHDDが6,500円引き！Amazonブラックフライデー</h3><div class='summary'>Amazonでは、11月30日から12月7日にかけてブラックフライデーセールを開催中だ。このセールにおいて、ロジテックの外付けHDDの容量6TBモデル「LHD-EN60U3WRWHWH」が、直近価格の6,500円引きとなる5万6,980円で販売されている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/todays_sales/2161916.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -1529,11 +1532,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='breed_adoption'
   data-marketgroup='価格・需給' data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>窓の杜</span><span>2026-12-04 11:05</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>窓の杜</span><span>2026-12-04 11:05</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-281f8dc5a3f9')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>Microsoft、音声認識モデル「MAI Transcribe 2.5」を発表 ～1時間の音声を6秒未満で書き起こし／対応言語は65に拡大、キーワードは最大1万語まで指定可能</h3><div class='summary'>米Microsoftは12月3日（現地時間）、音声認識AIモデル「MAI Transcribe 2.5」をリリースした。9月に発表された「MAI-Transcribe-2」の後継で、処理速度や認識精度、話者分離の精度など、あらゆる面で前モデルを上回るという。価格は音声1時間あたり0.10米ドル。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>📊 市場・企業動向</span><span class='tag tag-jpy-weak'>📊 市場・企業動向</span><span class='tag tag-bullish'>✅ 好材料</span><span class='tag tag-score2'>★2</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>市場・企業動向</span><span class='tag tag-jpy-weak'>市場・企業動向</span><span class='tag tag-bullish'>好材料</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://forest.watch.impress.co.jp/docs/news/2161831.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article></div>
 </div><footer>PC Industry Suite — Generated at 2026-12-05 14:59</footer></body></html>

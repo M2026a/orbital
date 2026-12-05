@@ -6,6 +6,7 @@ extraction logic are left untouched. Safe to run repeatedly.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from html import escape
 from pathlib import Path
@@ -22,6 +23,42 @@ BLOCK_RE = re.compile(
 HEAD_CLOSE_RE = re.compile(r"</head\s*>", re.I)
 BODY_OPEN_RE = re.compile(r"<body\b[^>]*>", re.I)
 
+# Tools built from the shared news template: they get the ORBITAL news theme.
+NEWS_TOOLS = {
+    "ai_plus", "it_plus", "smart_news_viewer", "dog_information_suite", "entertainment_plus",
+    "gadget_plus", "auto_industry_suite", "memory_market_plus", "camera_industry_suite", "pc_industry_suite",
+}
+
+# Leading pictographs on buttons, tabs, badges and headings. Text symbols such as
+# ★ (U+2605), ☆ (U+2606) and ₿ are kept because they carry meaning.
+EMOJI = (
+    "[\U0001F000-\U0001FAFF\u2300-\u23FF\u2600-\u2604\u2607-\u27BF"
+    "\u2B00-\u2BFF\u2190-\u21FF\uFE0F\u200D\u20E3]"
+)
+UI_CLASSES = (
+    "flt-btn|page-lang-btn|reading-tab|tag|tag-theme|lang-badge|card-lang-btn|open-btn|theme-badge|"
+    "filter-label|count-badge|fx-tab|cb-name|rank-open|read-btn|label"
+)
+UI_EMOJI_RE = re.compile(
+    r"(<(?:button|a|span|div|label)\b[^>]*\bclass=(['\"])(?:[^'\"]*\s)?(?:" + UI_CLASSES + r")(?:\s[^'\"]*)?\2[^>]*>)"
+    r"\s*(?:" + EMOJI + r"+\s*)+"
+)
+HEADING_EMOJI_RE = re.compile(r"(<h[1-3]\b[^>]*>)\s*(?:" + EMOJI + r"+\s*)+")
+CELL_EMOJI_RE = re.compile(r"(<t[dh]\b[^>]*>(?:\s*<(?:span|a|b|strong)\b[^>]*>)?)\s*(?:" + EMOJI + r"+\s*)+")
+NAV_RE = re.compile(r"(<nav\b[^>]*\bclass=(['\"])nav\2[^>]*>)(.*?)(</nav>)", re.S)
+NAV_LINK_EMOJI_RE = re.compile(r"(<a\b[^>]*>)\s*(?:" + EMOJI + r"+\s*)+")
+
+
+def strip_ui_emoji(html: str) -> str:
+    html = UI_EMOJI_RE.sub(lambda m: m.group(1), html)
+    html = HEADING_EMOJI_RE.sub(lambda m: m.group(1), html)
+    html = CELL_EMOJI_RE.sub(lambda m: m.group(1), html)
+    html = NAV_RE.sub(
+        lambda m: m.group(1) + NAV_LINK_EMOJI_RE.sub(lambda n: n.group(1), m.group(3)) + m.group(4), html
+    )
+    return html
+
+
 MARK_SVG = (
     '<svg viewBox="-44 -44 88 88" aria-hidden="true">'
     '<ellipse rx="38" ry="14" transform="rotate(-28)" fill="none" stroke="#7aa8ff" stroke-width="6"/>'
@@ -31,17 +68,33 @@ MARK_SVG = (
 )
 
 
+def asset_url(prefix: str, name: str) -> str:
+    """Asset URL with a content hash, so browsers fetch a fresh copy after a change."""
+    digest = hashlib.sha1((ROOT_DIR / "assets" / name).read_bytes()).hexdigest()[:8]
+    return f"{prefix}assets/{name}?v={digest}"
+
+
 def tool_dir(item: Dict[str, Any]) -> str:
     return item["href"].split("/", 1)[0]
 
 
-def build_head(prefix: str) -> str:
+def build_head(prefix: str, accent: str, news: bool) -> str:
+    news_links = ""
+    if news:
+        css_url = asset_url(prefix, "orbital-news.css")
+        js_url = asset_url(prefix, "orbital-news.js")
+        news_links = (
+            f'<link rel="stylesheet" href="{css_url}">\n'
+            f'<script src="{js_url}" defer></script>\n'
+        )
+    shell_css_url = asset_url(prefix, "orbital-shell.css")
     return f"""{HEAD_START}
+<style>:root{{--orb-accent:{accent}}}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
-<link rel="stylesheet" href="{prefix}assets/orbital-shell.css">
-{HEAD_END}"""
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="{shell_css_url}">
+{news_links}{HEAD_END}"""
 
 
 def build_body(prefix: str, groups: List[Dict[str, Any]], current: Tuple[Dict[str, Any], Dict[str, Any]]) -> str:
@@ -86,17 +139,20 @@ def apply(html: str, head: str, body: str) -> Optional[str]:
 
 def main() -> None:
     groups = get_groups()
-    head = build_head("../../")
     done = skipped = 0
     for group in groups:
         for item in group["items"]:
             out_dir = ROOT_DIR / tool_dir(item) / "output"
             if not out_dir.is_dir():
                 continue
+            news = tool_dir(item) in NEWS_TOOLS
+            head = build_head("../../", group["accent"], news)
             body = build_body("../../", groups, (group, item))
             for page in sorted(out_dir.glob("*.html")):
                 text = page.read_text(encoding="utf-8")
                 new = apply(text, head, body)
+                if new is not None and news:
+                    new = strip_ui_emoji(new)
                 if new is None:
                     skipped += 1
                     print(f"skip (no <head>/<body>): {page.relative_to(ROOT_DIR)}")

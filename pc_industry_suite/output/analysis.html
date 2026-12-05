@@ -94,10 +94,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 }
 </style>
 <!-- ORBITAL-SHELL-HEAD:START -->
+<style>:root{--orb-accent:#4fd1c5}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/orbital-shell.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/orbital-shell.css?v=2f341c2b">
+<link rel="stylesheet" href="../../assets/orbital-news.css?v=0036cdd8">
+<script src="../../assets/orbital-news.js?v=b7a6d8ab" defer></script>
 <!-- ORBITAL-SHELL-HEAD:END -->
 </head>
 <body>
@@ -117,22 +120,22 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='wrap'>
   <div class='top'>
     <div class='title'>
-      <h1>💻 PC Industry Suite <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ PC・半導体・GPU・OS・市場動向を収集</span></h1>
+      <h1>PC Industry Suite <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ PC・半導体・GPU・OS・市場動向を収集</span></h1>
       <div class='sub'>更新日時：2026-12-05 14:59</div>
     </div>
     <div class='right-controls'>
-      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
-      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">日本語表示</button>
     </div>
   </div>
-  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="pickup.html" class="">⭐ 注目記事</a><a href="categories.html" class="">🧩 カテゴリ別</a><a href="brands.html" class="">🏷 ブランド別</a><a href="market.html" class="">📈 市場動向</a><a href="analysis.html" class="active">📊 分析</a></nav>
+  <nav class='nav'><a href="index.html" class="">メイン</a><a href="pickup.html" class="">注目記事</a><a href="categories.html" class="">カテゴリ別</a><a href="brands.html" class="">ブランド別</a><a href="market.html" class="">市場動向</a><a href="analysis.html" class="active">分析</a></nav>
 </div>
 </header>
 <style>.table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.table th,.table td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}.table th{background:var(--panel2);font-size:13px;color:var(--muted)}.table tr:last-child td{border-bottom:none}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}@media(max-width:900px){.two-col,.three-col{grid-template-columns:1fr}}</style>
 <div class='main'>
   
 <div class='panel' style='margin-bottom:16px'>
-  <h2 style='margin:0 0 14px;font-size:16px'>📊 論調・分類サマリー</h2>
+  <h2 style='margin:0 0 14px;font-size:16px'>論調・分類サマリー</h2>
   <div class='three-col'>
     <div>
       <div style='font-size:13px;color:var(--muted);margin-bottom:10px'>総合方向</div>
@@ -165,12 +168,12 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 </div>
   <div class='two-col'>
     <div class='panel'>
-      <h2 style='margin:0 0 14px;font-size:16px'>📡 ソース別記事数</h2>
-      <table class='table'><thead><tr><th>ソース</th><th>地域</th><th>種別</th><th>件数</th></tr></thead><tbody><tr><td>Notebookcheck News</td><td>🌐 海外</td><td></td><td style='font-weight:800'>48</td></tr><tr><td>Tom&#x27;s Hardware</td><td>🌐 海外</td><td></td><td style='font-weight:800'>28</td></tr><tr><td>Lenovo StoryHub</td><td>🌐 海外</td><td>🏛 公式</td><td style='font-weight:800'>18</td></tr><tr><td>NVIDIA Blog</td><td>🌐 海外</td><td>🏛 公式</td><td style='font-weight:800'>18</td></tr><tr><td>ITmedia ニュース速報</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>17</td></tr><tr><td>ITmedia PC USER</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>16</td></tr><tr><td>PC Watch</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>16</td></tr><tr><td>窓の杜</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>16</td></tr><tr><td>Windows Blog</td><td>🌐 海外</td><td>🏛 公式</td><td style='font-weight:800'>10</td></tr><tr><td>Ars Technica</td><td>🌐 海外</td><td></td><td style='font-weight:800'>10</td></tr><tr><td>ASCII.jp</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>5</td></tr><tr><td>AMD Newsroom</td><td>🌐 海外</td><td>🏛 公式</td><td style='font-weight:800'>3</td></tr></tbody></table>
+      <h2 style='margin:0 0 14px;font-size:16px'>ソース別記事数</h2>
+      <table class='table'><thead><tr><th>ソース</th><th>地域</th><th>種別</th><th>件数</th></tr></thead><tbody><tr><td>Notebookcheck News</td><td>海外</td><td></td><td style='font-weight:800'>48</td></tr><tr><td>Tom&#x27;s Hardware</td><td>海外</td><td></td><td style='font-weight:800'>28</td></tr><tr><td>Lenovo StoryHub</td><td>海外</td><td>公式</td><td style='font-weight:800'>18</td></tr><tr><td>NVIDIA Blog</td><td>海外</td><td>公式</td><td style='font-weight:800'>18</td></tr><tr><td>ITmedia ニュース速報</td><td>国内</td><td></td><td style='font-weight:800'>17</td></tr><tr><td>ITmedia PC USER</td><td>国内</td><td></td><td style='font-weight:800'>16</td></tr><tr><td>PC Watch</td><td>国内</td><td></td><td style='font-weight:800'>16</td></tr><tr><td>窓の杜</td><td>国内</td><td></td><td style='font-weight:800'>16</td></tr><tr><td>Windows Blog</td><td>海外</td><td>公式</td><td style='font-weight:800'>10</td></tr><tr><td>Ars Technica</td><td>海外</td><td></td><td style='font-weight:800'>10</td></tr><tr><td>ASCII.jp</td><td>国内</td><td></td><td style='font-weight:800'>5</td></tr><tr><td>AMD Newsroom</td><td>海外</td><td>公式</td><td style='font-weight:800'>3</td></tr></tbody></table>
     </div>
     <div class='panel'>
-      <h2 style='margin:0 0 14px;font-size:16px'>🏷 テーマ別記事数</h2>
-      <table class='table'><thead><tr><th>テーマ</th><th>件数</th></tr></thead><tbody><tr><td><span style='color:#1dd1a1'>💻 ノートPC・デスクトップ</span></td><td style='font-weight:800'>92</td></tr><tr><td><span style='color:#ff6b81'>🪟 OS・ソフトウェア</span></td><td style='font-weight:800'>73</td></tr><tr><td><span style='color:#4ea1ff'>🧠 CPU・半導体</span></td><td style='font-weight:800'>45</td></tr><tr><td><span style='color:#a29bfe'>📊 市場・企業動向</span></td><td style='font-weight:800'>40</td></tr><tr><td><span style='color:#ff9f43'>🎮 GPU・AI PC</span></td><td style='font-weight:800'>33</td></tr><tr><td><span style='color:#636e72'> その他</span></td><td style='font-weight:800'>9</td></tr></tbody></table>
+      <h2 style='margin:0 0 14px;font-size:16px'>テーマ別記事数</h2>
+      <table class='table'><thead><tr><th>テーマ</th><th>件数</th></tr></thead><tbody><tr><td><span style='color:#1dd1a1'>ノートPC・デスクトップ</span></td><td style='font-weight:800'>92</td></tr><tr><td><span style='color:#ff6b81'>OS・ソフトウェア</span></td><td style='font-weight:800'>73</td></tr><tr><td><span style='color:#4ea1ff'>CPU・半導体</span></td><td style='font-weight:800'>45</td></tr><tr><td><span style='color:#a29bfe'>市場・企業動向</span></td><td style='font-weight:800'>40</td></tr><tr><td><span style='color:#ff9f43'>GPU・AI PC</span></td><td style='font-weight:800'>33</td></tr><tr><td><span style='color:#636e72'> その他</span></td><td style='font-weight:800'>9</td></tr></tbody></table>
     </div>
   </div>
 </div><footer>PC Industry Suite — Generated at 2026-12-05 14:59</footer></body></html>

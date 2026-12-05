@@ -96,10 +96,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 }
 </style>
 <!-- ORBITAL-SHELL-HEAD:START -->
+<style>:root{--orb-accent:#ffb547}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/orbital-shell.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/orbital-shell.css?v=2f341c2b">
+<link rel="stylesheet" href="../../assets/orbital-news.css?v=0036cdd8">
+<script src="../../assets/orbital-news.js?v=b7a6d8ab" defer></script>
 <!-- ORBITAL-SHELL-HEAD:END -->
 </head>
 <body>
@@ -119,22 +122,22 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='wrap'>
   <div class='top'>
     <div class='title'>
-      <h1>🐶 Dog Information Suite <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 犬の健康・お出かけ・グッズ・譲渡情報を収集</span></h1>
+      <h1>Dog Information Suite <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 犬の健康・お出かけ・グッズ・譲渡情報を収集</span></h1>
       <div class='sub'>更新日時：2026-12-05 21:15</div>
     </div>
     <div class='right-controls'>
-      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
-      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">日本語表示</button>
     </div>
   </div>
-  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="pickup.html" class="">⭐ 注目記事</a><a href="focus.html" class="">🦴 重要タグ</a><a href="themes.html" class="">🏷 テーマ別</a><a href="sources.html" class="">🩺 注目ソース</a><a href="analysis.html" class="active">📊 分析</a></nav>
+  <nav class='nav'><a href="index.html" class="">メイン</a><a href="pickup.html" class="">注目記事</a><a href="focus.html" class="">重要タグ</a><a href="themes.html" class="">テーマ別</a><a href="sources.html" class="">注目ソース</a><a href="analysis.html" class="active">分析</a></nav>
 </div>
 </header>
 <style>.table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.table th,.table td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}.table th{background:var(--panel2);font-size:13px;color:var(--muted)}.table tr:last-child td{border-bottom:none}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}@media(max-width:900px){.two-col,.three-col{grid-template-columns:1fr}}</style>
 <div class='main'>
   
 <div class='panel' style='margin-bottom:16px'>
-  <h2 style='margin:0 0 14px;font-size:16px'>📊 参考度・重要タグサマリー</h2>
+  <h2 style='margin:0 0 14px;font-size:16px'>参考度・重要タグサマリー</h2>
   <div class='two-col'>
     <div>
       <div style='font-size:13px;color:var(--muted);margin-bottom:10px'>参考度</div>
@@ -157,12 +160,12 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 </div>
   <div class='two-col'>
     <div class='panel'>
-      <h2 style='margin:0 0 14px;font-size:16px'>📡 ソース別記事数</h2>
-      <table class='table'><thead><tr><th>ソース</th><th>地域</th><th>種別</th><th>件数</th></tr></thead><tbody><tr><td>Google News JP - 譲渡会・保護</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>39</td></tr><tr><td>Google News EN - Dog Rescue Adoption</td><td>🌐 海外</td><td></td><td style='font-weight:800'>37</td></tr><tr><td>Google News JP - 犬 子犬</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>36</td></tr><tr><td>Google News EN - Dog Goods</td><td>🌐 海外</td><td></td><td style='font-weight:800'>20</td></tr><tr><td>Google News JP - 犬 しつけ</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>19</td></tr><tr><td>Google News JP - 犬 健康</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>12</td></tr><tr><td>Google News EN - Dog Health</td><td>🌐 海外</td><td></td><td style='font-weight:800'>9</td></tr><tr><td>Google News JP - 犬 グッズ</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>8</td></tr><tr><td>Google News JP - 犬 フード</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>7</td></tr><tr><td>Google News JP - 犬 お出かけ</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>7</td></tr><tr><td>Google News EN - Dog Training</td><td>🌐 海外</td><td></td><td style='font-weight:800'>3</td></tr><tr><td>Google News JP - 犬 総合</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>3</td></tr><tr><td>Google News - FDA Pet Food Recall</td><td>🌐 海外</td><td>🏛 公式</td><td style='font-weight:800'>3</td></tr><tr><td>Google News - AVMA Dog</td><td>🌐 海外</td><td>🏛 公式</td><td style='font-weight:800'>2</td></tr><tr><td>Google News JP - ペット制度・マナー</td><td>🇯🇵 国内</td><td></td><td style='font-weight:800'>2</td></tr><tr><td>Google News EN - Dog Food Recall</td><td>🌐 海外</td><td></td><td style='font-weight:800'>2</td></tr><tr><td>Google News - AKC Dog News</td><td>🌐 海外</td><td>🏛 公式</td><td style='font-weight:800'>2</td></tr><tr><td>Google News EN - Dog Outing Travel</td><td>🌐 海外</td><td></td><td style='font-weight:800'>1</td></tr></tbody></table>
+      <h2 style='margin:0 0 14px;font-size:16px'>ソース別記事数</h2>
+      <table class='table'><thead><tr><th>ソース</th><th>地域</th><th>種別</th><th>件数</th></tr></thead><tbody><tr><td>Google News JP - 譲渡会・保護</td><td>国内</td><td></td><td style='font-weight:800'>39</td></tr><tr><td>Google News EN - Dog Rescue Adoption</td><td>海外</td><td></td><td style='font-weight:800'>37</td></tr><tr><td>Google News JP - 犬 子犬</td><td>国内</td><td></td><td style='font-weight:800'>36</td></tr><tr><td>Google News EN - Dog Goods</td><td>海外</td><td></td><td style='font-weight:800'>20</td></tr><tr><td>Google News JP - 犬 しつけ</td><td>国内</td><td></td><td style='font-weight:800'>19</td></tr><tr><td>Google News JP - 犬 健康</td><td>国内</td><td></td><td style='font-weight:800'>12</td></tr><tr><td>Google News EN - Dog Health</td><td>海外</td><td></td><td style='font-weight:800'>9</td></tr><tr><td>Google News JP - 犬 グッズ</td><td>国内</td><td></td><td style='font-weight:800'>8</td></tr><tr><td>Google News JP - 犬 フード</td><td>国内</td><td></td><td style='font-weight:800'>7</td></tr><tr><td>Google News JP - 犬 お出かけ</td><td>国内</td><td></td><td style='font-weight:800'>7</td></tr><tr><td>Google News EN - Dog Training</td><td>海外</td><td></td><td style='font-weight:800'>3</td></tr><tr><td>Google News JP - 犬 総合</td><td>国内</td><td></td><td style='font-weight:800'>3</td></tr><tr><td>Google News - FDA Pet Food Recall</td><td>海外</td><td>公式</td><td style='font-weight:800'>3</td></tr><tr><td>Google News - AVMA Dog</td><td>海外</td><td>公式</td><td style='font-weight:800'>2</td></tr><tr><td>Google News JP - ペット制度・マナー</td><td>国内</td><td></td><td style='font-weight:800'>2</td></tr><tr><td>Google News EN - Dog Food Recall</td><td>海外</td><td></td><td style='font-weight:800'>2</td></tr><tr><td>Google News - AKC Dog News</td><td>海外</td><td>公式</td><td style='font-weight:800'>2</td></tr><tr><td>Google News EN - Dog Outing Travel</td><td>海外</td><td></td><td style='font-weight:800'>1</td></tr></tbody></table>
     </div>
     <div class='panel'>
-      <h2 style='margin:0 0 14px;font-size:16px'>🏷 テーマ別記事数</h2>
-      <table class='table'><thead><tr><th>テーマ</th><th>件数</th></tr></thead><tbody><tr><td><span style='color:#a29bfe'>🐾 犬種・子犬</span></td><td style='font-weight:800'>183</td></tr><tr><td><span style='color:#ff6b81'>🏠 保護・暮らし</span></td><td style='font-weight:800'>105</td></tr><tr><td><span style='color:#ff7675'>🤝 譲渡会・保護活動</span></td><td style='font-weight:800'>78</td></tr><tr><td><span style='color:#4ea1ff'>🩺 健康・病気</span></td><td style='font-weight:800'>29</td></tr><tr><td><span style='color:#1dd1a1'>🎓 しつけ・行動</span></td><td style='font-weight:800'>24</td></tr><tr><td><span style='color:#fdcb6e'>🛍️ グッズ・用品</span></td><td style='font-weight:800'>23</td></tr><tr><td><span style='color:#ff9f43'>🍖 フード・栄養</span></td><td style='font-weight:800'>13</td></tr><tr><td><span style='color:#00b894'>🌳 お出かけ・スポット</span></td><td style='font-weight:800'>13</td></tr><tr><td><span style='color:#74b9ff'>📘 ペット制度・マナー</span></td><td style='font-weight:800'>4</td></tr></tbody></table>
+      <h2 style='margin:0 0 14px;font-size:16px'>テーマ別記事数</h2>
+      <table class='table'><thead><tr><th>テーマ</th><th>件数</th></tr></thead><tbody><tr><td><span style='color:#a29bfe'>犬種・子犬</span></td><td style='font-weight:800'>183</td></tr><tr><td><span style='color:#ff6b81'>保護・暮らし</span></td><td style='font-weight:800'>105</td></tr><tr><td><span style='color:#ff7675'>譲渡会・保護活動</span></td><td style='font-weight:800'>78</td></tr><tr><td><span style='color:#4ea1ff'>健康・病気</span></td><td style='font-weight:800'>29</td></tr><tr><td><span style='color:#1dd1a1'>しつけ・行動</span></td><td style='font-weight:800'>24</td></tr><tr><td><span style='color:#fdcb6e'>グッズ・用品</span></td><td style='font-weight:800'>23</td></tr><tr><td><span style='color:#ff9f43'>フード・栄養</span></td><td style='font-weight:800'>13</td></tr><tr><td><span style='color:#00b894'>お出かけ・スポット</span></td><td style='font-weight:800'>13</td></tr><tr><td><span style='color:#74b9ff'>ペット制度・マナー</span></td><td style='font-weight:800'>4</td></tr></tbody></table>
     </div>
   </div>
 </div><footer>Dog Information Suite — Generated at 2026-12-05 21:15</footer></body></html>

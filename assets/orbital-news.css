@@ -1,0 +1,140 @@
+/* ORBITAL theme for the news-family tools (ai_plus, it_plus, ...).
+   Loaded after each page's own <style>, so equal-specificity rules win.
+   Layout and behaviour of the tools are kept; only the look changes. */
+:root {
+  --bg: #07090f;
+  --panel: #0f1420;
+  --panel2: #131a28;
+  --line: #1f2838;
+  --text: #eef3ff;
+  --muted: #8b96ad;
+  --accent: var(--orb-accent, #7aa8ff);
+  --accent2: color-mix(in srgb, var(--orb-accent, #7aa8ff) 16%, #0f1420);
+  --orb-accent-line: color-mix(in srgb, var(--orb-accent, #7aa8ff) 55%, transparent);
+}
+body {
+  background: var(--bg);
+  font-family: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body > .orb-shell { margin: 12px auto 0; max-width: 1440px; width: calc(100% - 40px); }
+
+/* ---------- header ---------- */
+header { background: rgba(7, 9, 15, .92); border-bottom: 1px solid var(--line); }
+.title h1 { font-size: 22px; font-weight: 500; letter-spacing: .02em; }
+.title .sub { font-size: 12px; color: var(--muted); }
+.page-lang-btn {
+  border-radius: 999px; padding: 7px 14px; font-size: 12.5px; background: transparent; border-color: var(--line); color: var(--muted);
+}
+.page-lang-btn:hover { color: var(--text); border-color: var(--orb-accent-line); }
+.page-lang-btn.active { background: var(--accent2); border-color: var(--orb-accent-line); color: var(--text); }
+
+.nav { gap: 4px; margin-top: 12px; }
+.nav a {
+  background: transparent; border: 1px solid transparent; color: var(--muted);
+  padding: 8px 14px; font-weight: 500; font-size: 13.5px; border-radius: 10px; box-shadow: none;
+}
+.nav a:hover { background: var(--panel); border-color: var(--line); color: var(--text); }
+.nav a.active { background: var(--accent2); border-color: var(--orb-accent-line); color: var(--text); box-shadow: none; }
+
+/* ---------- stats ---------- */
+.stat-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { padding: 14px 16px; border-radius: 14px; background: var(--panel); }
+.stat .icon { display: none; }
+.stat .num { font-family: Oswald, "Segoe UI", sans-serif; font-size: 30px; font-weight: 300; line-height: 1.15; margin: 0 0 2px; font-variant-numeric: tabular-nums; }
+.stat .label { font-size: 12px; letter-spacing: .02em; }
+
+/* ---------- filters ---------- */
+.panel { border-radius: 16px; padding: 16px; background: var(--panel); }
+.filters { gap: 6px; }
+.filter-label { font-size: 12px; margin: 0 2px 0 6px; }
+.filters .filter-label:first-child { margin-left: 0; }
+.flt-btn {
+  border-radius: 999px; padding: 6px 12px; font-size: 12.5px; background: transparent; border-color: var(--line); color: #c7d0e3;
+}
+.flt-btn:hover { border-color: var(--orb-accent-line); color: var(--text); }
+.flt-btn.active { background: var(--accent2); border-color: var(--orb-accent-line); color: var(--text); }
+.search {
+  border-radius: 12px; height: 40px; padding: 0 14px; font-size: 14px; background: var(--bg); border-color: var(--line);
+}
+.search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--orb-accent, #7aa8ff) 15%, transparent); }
+
+/* filter organiser added by orbital-news.js */
+.orb-fbar { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.orb-fbar .search { flex: 1; min-width: 0; width: auto; }
+.orb-more-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 12px; background: transparent; color: #c7d0e3; font: inherit; font-size: 13px; cursor: pointer;
+}
+.orb-more-btn:hover, .orb-more-btn[aria-expanded="true"] { border-color: var(--orb-accent-line); color: var(--text); }
+.orb-more-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.orb-more-count {
+  display: none; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--bg);
+  font-family: Oswald, "Segoe UI", sans-serif; font-size: 12px; line-height: 20px; text-align: center;
+}
+.orb-more-count.is-on { display: inline-block; }
+.orb-more { margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; flex-direction: column; gap: 8px; }
+.orb-more[hidden] { display: none; }
+.orb-more .filters { margin-bottom: 0; }
+
+/* ---------- cards ---------- */
+.grid { gap: 12px; }
+.card, .item-card {
+  background: var(--panel); border-color: var(--line); border-radius: 14px; padding: 16px;
+  transition: border-color .18s, transform .18s, opacity .18s;
+}
+.card:hover { border-color: var(--orb-accent-line); transform: translateY(-1px); }
+.card h3 { font-size: 15.5px; font-weight: 500; line-height: 1.6; letter-spacing: .01em; }
+.summary { color: #b9c3d6; font-size: 13.5px; line-height: 1.75; }
+.card-meta { font-size: 12px; }
+.card-lang-btn, .read-btn { border-radius: 999px; padding: 3px 10px; background: transparent; }
+.card-lang-btn.active { background: var(--accent2); border-color: var(--orb-accent-line); }
+.open-btn {
+  align-self: flex-start; background: transparent; border-color: var(--orb-accent-line); color: var(--text);
+  border-radius: 999px; padding: 8px 16px; font-weight: 500;
+}
+.open-btn:hover { background: var(--accent2); }
+
+.tag, .tag-theme { font-weight: 500; padding: 2px 9px; }
+.tag-new { animation: none; }
+.lang-badge { border-radius: 999px; padding: 2px 8px; }
+
+/* ---------- section headers & pickup ---------- */
+.theme-header h2, .sec-hdr h2 { font-size: 18px; font-weight: 500; letter-spacing: .02em; }
+.ranking-hdr h3 { font-weight: 500; }
+.count-badge { background: transparent; border-color: var(--orb-accent-line); color: var(--text); font-family: Oswald, "Segoe UI", sans-serif; font-weight: 400; }
+.theme-badge { font-weight: 500; }
+.reading-tab { font-weight: 500; background: transparent; color: var(--muted); }
+.reading-tab:hover { color: var(--text); border-color: var(--orb-accent-line); }
+.reading-tab.active { background: var(--accent2); border-color: var(--orb-accent-line); color: var(--text); box-shadow: none; }
+.top3-card { background: var(--panel); border-radius: 16px; }
+.top3-card:hover, .rank-card:hover { border-color: var(--orb-accent-line); }
+.top3-title { font-weight: 500; font-size: 16px; line-height: 1.6; }
+.top3-rank { font-family: Oswald, "Segoe UI", sans-serif; font-weight: 400; }
+.rank-title { font-weight: 500; }
+.rank-num { font-family: Oswald, "Segoe UI", sans-serif; font-weight: 400; }
+.cb-card { background: var(--panel); border-radius: 14px; }
+.cb-card .cb-name { font-weight: 500; }
+.cb-card .cb-count, .fx-num { font-family: Oswald, "Segoe UI", sans-serif; font-weight: 300; }
+.fx-tab { font-weight: 500; }
+.table th { font-weight: 500; }
+footer { color: var(--muted); }
+
+@media (max-width: 700px) {
+  body > .orb-shell { width: calc(100% - 24px); }
+  .stat-grid { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 12px; scroll-snap-type: x proximity; }
+  .stat-grid::-webkit-scrollbar { display: none; }
+  .stat { flex: 0 0 auto; min-width: 104px; padding: 10px 14px; scroll-snap-align: start; }
+  .stat .num { font-size: 24px; }
+  .stat .label { white-space: nowrap; }
+  .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 12px; }
+  .nav::-webkit-scrollbar { display: none; }
+  .card h3 { font-size: 16px; }
+  .summary { font-size: 14.5px; }
+  .orb-more-btn .orb-more-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}

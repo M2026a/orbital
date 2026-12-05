@@ -94,10 +94,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 }
 </style>
 <!-- ORBITAL-SHELL-HEAD:START -->
+<style>:root{--orb-accent:#4fd1c5}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/orbital-shell.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/orbital-shell.css?v=2f341c2b">
+<link rel="stylesheet" href="../../assets/orbital-news.css?v=0036cdd8">
+<script src="../../assets/orbital-news.js?v=b7a6d8ab" defer></script>
 <!-- ORBITAL-SHELL-HEAD:END -->
 </head>
 <body>
@@ -117,15 +120,15 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='wrap'>
   <div class='top'>
     <div class='title'>
-      <h1>💾 Memory Market + <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ メモリー・SSD・HBMの需給と価格動向</span></h1>
+      <h1>Memory Market + <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ メモリー・SSD・HBMの需給と価格動向</span></h1>
       <div class='sub'>更新日時：2026-12-05 21:14</div>
     </div>
     <div class='right-controls'>
-      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">🌐 English</button>
-      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">🇯🇵 日本語表示</button>
+      <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">English</button>
+      <button class='page-lang-btn' id='btnPageJA' onclick="setPageLang('ja')">日本語表示</button>
     </div>
   </div>
-  <nav class='nav'><a href="index.html" class="">📋 メイン</a><a href="pickup.html" class="">⭐ 注目記事</a><a href="focus.html" class="active">🏷 需給タグ</a><a href="themes.html" class="">🏷 テーマ別</a><a href="sources.html" class="">🏛 公式ソース</a><a href="analysis.html" class="">📊 分析</a></nav>
+  <nav class='nav'><a href="index.html" class="">メイン</a><a href="pickup.html" class="">注目記事</a><a href="focus.html" class="active">需給タグ</a><a href="themes.html" class="">テーマ別</a><a href="sources.html" class="">公式ソース</a><a href="analysis.html" class="">分析</a></nav>
 </div>
 </header>
 
@@ -176,13 +179,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='panel'>
     <div class='filters'>
       <span class='filter-label'>地域:</span>
-      <button class='flt-btn flt-imp-lang active' data-lang='all'>🌍 全部</button>
-      <button class='flt-btn flt-imp-lang' data-lang='ja'>🇯🇵 国内</button>
-      <button class='flt-btn flt-imp-lang' data-lang='en'>🌐 海外</button>
+      <button class='flt-btn flt-imp-lang active' data-lang='all'>全部</button>
+      <button class='flt-btn flt-imp-lang' data-lang='ja'>国内</button>
+      <button class='flt-btn flt-imp-lang' data-lang='en'>海外</button>
       <input id='searchBoxImportance' class='search' placeholder='タイトル・本文を検索...'>
     </div>
   </div>
-  <div class='fx-tabs'><button class='fx-tab active' data-key='price_up' style='background:#0d1e35;border-color:#4ea1ff;color:#fff' onclick="switchFxTab('price_up',this)">📈 価格上昇 (10)</button><button class='fx-tab ' data-key='price_down' style='' onclick="switchFxTab('price_down',this)">📉 価格下落 (0)</button><button class='fx-tab ' data-key='demand_up' style='' onclick="switchFxTab('demand_up',this)">📦 需要増 (1)</button><button class='fx-tab ' data-key='supply_down' style='' onclick="switchFxTab('supply_down',this)">🛑 供給減 (2)</button></div>
+  <div class='fx-tabs'><button class='fx-tab active' data-key='price_up' style='background:#0d1e35;border-color:#4ea1ff;color:#fff' onclick="switchFxTab('price_up',this)">価格上昇 (10)</button><button class='fx-tab ' data-key='price_down' style='' onclick="switchFxTab('price_down',this)">価格下落 (0)</button><button class='fx-tab ' data-key='demand_up' style='' onclick="switchFxTab('demand_up',this)">需要増 (1)</button><button class='fx-tab ' data-key='supply_down' style='' onclick="switchFxTab('supply_down',this)">供給減 (2)</button></div>
   <div class='fx-panel active' id='fx-price_up'><div class='grid'>
 <article class='card item-card'
   data-cardid='item-919cd83a7df0'
@@ -195,11 +198,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 15:56</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 15:56</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-919cd83a7df0')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>8型の「GPD WIN Mini Ultra」、日本では来年2月発売</h3><div class='summary'>性能も画面もインターフェイスも大きく進化した「GPD WIN Mini」が、いよいよ日本にも上陸する。天空は12月4日、GPD製のクラムシェル型ポータブルゲーミングPC「GPD WIN Mini Ultra」を2月5日に発売すると発表した。価格は、32GBメモリと1TB SSD搭載モデルで31万8,000円。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>📈 価格・市況</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🧠 DRAM・DDR</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>💽 NAND・SSD</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score4'>★4</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>価格・市況</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>DRAM・DDR</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>NAND・SSD</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/news/2162061.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -213,11 +216,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span>PC Watch</span><span>2026-12-04 06:24</span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>PC Watch</span><span>2026-12-04 06:24</span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-12e9ff7440a8')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>DDR5 48GB×2枚が2025年夏の8倍超で31万円に！メモリ高騰が秋に再燃</h3><div class='summary'>2025年後半からPC業界で衝撃が走っている“メモリとストレージの高騰”。2026年1月後半にはメモリの値動きが横ばいとなり、「値上がりの頂点は超えた」かに見えた。 しかし、その後にいったん落ち着いた価格は秋口から再び急騰している。 ここでは、2025年6月から2026年11月までの価格推移をまとめている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>📈 価格・市況</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>🧠 DRAM・DDR</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>💽 NAND・SSD</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score4'>★4</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>価格・市況</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>DRAM・DDR</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>NAND・SSD</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://pc.watch.impress.co.jp/docs/topic/feature/2161822.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -231,16 +234,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Samsung Global Newsroom</span><span>2026-11-26 04:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Samsung Global Newsroom</span><span>2026-11-26 04:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-251d323bc770')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>[Video] [Voices of Galaxy] Meet the Physician From Mexico Whose Galaxy Watch Helped Him Care for His Mother — and Himself - Samsung Global Newsroom</h3><div class='summary'>Voices of Galaxy is a series of real stories spotlighting Samsung Galaxy users who use the</div></div>
 <div class='lang-pane lang-ja hidden'><h3>[Video] [Voices of Galaxy] Meet the Physician From Mexico Whose Galaxy Watch Helped Him Care for His Mother — and Himself - Samsung Global Newsroom</h3><div class='summary'>Voices of Galaxy is a series of real stories spotlighting Samsung Galaxy users who use the</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>📈 価格・市況</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>価格・市況</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.samsung.com/global/video-voices-of-galaxy-meet-the-physician-from-mexico-whose-galaxy-watch-helped-him-care-for-his-mother-and-himself' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -254,16 +257,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Samsung Global Newsroom</span><span>2026-11-15 17:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Samsung Global Newsroom</span><span>2026-11-15 17:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-32d7e0d4adef')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Samsung’s Latest Products Recognized by Consumer Technology Association Ahead of CES 2027 - Samsung Global Newsroom</h3><div class='summary'>Company earns CES® 2027 Innovation Awards for its mobile, home entertainment, home applian</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Samsung’s Latest Products Recognized by Consumer Technology Association Ahead of CES 2027 - Samsung Global Newsroom</h3><div class='summary'>Company earns CES® 2027 Innovation Awards for its mobile, home entertainment, home applian</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>🛒 モジュール・チャネル</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>モジュール・チャネル</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.samsung.com/global/samsungs-latest-products-recognized-by-consumer-technology-association-ahead-of-ces-2027' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -277,16 +280,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Samsung Global Newsroom</span><span>2026-11-11 23:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Samsung Global Newsroom</span><span>2026-11-11 23:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-affe0211f93c')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Samsung and IOC Back Young Innovators at Africa’s First Olympic Games - Samsung Global Newsroom</h3><div class='summary'>Global Solve for Tomorrow ambassadors showcase innovative solutions developed to address c</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Samsung and IOC Back Young Innovators at Africa’s First Olympic Games - Samsung Global Newsroom</h3><div class='summary'>Global Solve for Tomorrow ambassadors showcase innovative solutions developed to address c</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>📈 価格・市況</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>価格・市況</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://news.samsung.com/global/samsung-and-ioc-back-young-innovators-at-africas-first-olympic-games' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -300,11 +303,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>🇯🇵 国内</span><span class='tag tag-official'>🏛 公式</span><span>CFD Corporate</span><span></span></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span class='tag tag-official'>公式</span><span>CFD Corporate</span><span></span></div>
     <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-3531e69be6b6')">既読</button></div>
   </div>
   <div class='lang-pane lang-ja'><h3>法人様 お問い合せ窓口案内 | CFD販売株式会社 CFD Sales INC.</h3><div class='summary'>CFD販売 法人関係のお問い合わせ一覧ページです。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>🛒 モジュール・チャネル</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>モジュール・チャネル</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.cfd.co.jp/biz/other/biz-inquiry-list.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -318,16 +321,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Kioxia News</span><span></span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Kioxia News</span><span></span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-66b8cf57441e')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Yokkaichi Plant Achieves Platinum Status following RBA Audit | KIOXIA Holdings Corporation</h3><div class='summary'>Kioxia Holdings Corporation, the world leader in memory solutions, today announced that its Kioxia Corporation Yokkaichi Plant has been certified as achieving ‘Platinum Status’ by the Responsible Business Alliance (RBA).</div></div>
 <div class='lang-pane lang-ja hidden'><h3>RBA監査を受けて四日市工場がプラチナステータスを獲得 |キオクシアホールディングス株式会社</h3><div class='summary'>メモリソリューションの世界的リーダーであるキオクシアホールディングス株式会社は本日、キオクシア株式会社四日市工場がResponsible Business Alliance（RBA）から「プラチナステータス」を獲得したと認定されたことを発表しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#55efc422;border-color:#55efc4;color:#55efc4'>🏭 設備投資・工場</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#55efc422;border-color:#55efc4;color:#55efc4'>設備投資・工場</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.kioxia-holdings.com/en-jp/news/2023/20230905-1.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -341,16 +344,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>ADATA Investor Financial</span><span></span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>ADATA Investor Financial</span><span></span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-6d4b5a3bd520')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Sustainable Vision | ESG</h3><div class='summary'>ADATA Technology is committed to sustainable development, leading with innovation and actively promoting net-zero carbon emissions. Based on our brand’s hummingbird spirit of &quot;Innovating the Future,&quot; ADATA has launched a brand new vision for sustainability, &quot;Innovate Today, Embrace Tomorrow.“ Throug</div></div>
 <div class='lang-pane lang-ja hidden'><h3>持続可能なビジョン | ESG</h3><div class='summary'>ADATA Technology は持続可能な開発に取り組んでおり、イノベーションを推進し、ネットゼロ炭素排出を積極的に推進しています。 ADATA は、「未来を革新する」というブランドのハチドリの精神に基づいて、持続可能性に対するまったく新しいビジョン「今日を革新し、明日を受け入れる」を立ち上げました。スルー</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>📈 価格・市況</span><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>🛒 モジュール・チャネル</span><span class='tag tag-theme' style='background:#81ecec22;border-color:#81ecec;color:#81ecec'>📑 決算・IR</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>価格・市況</span><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>モジュール・チャネル</span><span class='tag tag-theme' style='background:#81ecec22;border-color:#81ecec;color:#81ecec'>決算・IR</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://esg.adata.com/en/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -364,16 +367,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Kioxia Investor Relations</span><span></span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Kioxia Investor Relations</span><span></span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-ee5235382515')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Message from the President and CEO | KIOXIA Holdings Corporation</h3><div class='summary'>Capturing Growth Opportunities in the Era of AI to Continuously Create Value Through the Power of Memory Hiroo Ota Representative Director President and Chief Executive Officer Kioxia Holdings Corporation I assumed the role of President and Chief Executive Officer in April 2026. Since joining Toshib</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Message from the President and CEO | KIOXIA Holdings Corporation</h3><div class='summary'>Capturing Growth Opportunities in the Era of AI to Continuously Create Value Through the Power of Memory Hiroo Ota Representative Director President and Chief Executive Officer Kioxia Holdings Corporation I assumed the role of President and Chief Executive Officer in April 2026. Since joining Toshib</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>📈 価格・市況</span><span class='tag tag-theme' style='background:#55efc422;border-color:#55efc4;color:#55efc4'>🏭 設備投資・工場</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>💽 NAND・SSD</span><span class='tag tag-theme' style='background:#81ecec22;border-color:#81ecec;color:#81ecec'>📑 決算・IR</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>価格・市況</span><span class='tag tag-theme' style='background:#55efc422;border-color:#55efc4;color:#55efc4'>設備投資・工場</span><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>NAND・SSD</span><span class='tag tag-theme' style='background:#81ecec22;border-color:#81ecec;color:#81ecec'>決算・IR</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.kioxia-holdings.com/en-jp/ir/ir-message.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -387,16 +390,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='price_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>G.SKILL Press</span><span></span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>G.SKILL Press</span><span></span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-4d4f10568dd9')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Press - G.SKILL International Enterprise Co., Ltd.</h3><div class='summary'>G.SKILL Community Latest News</div></div>
 <div class='lang-pane lang-ja hidden'><h3>プレス - 株式会社G.SKILLインターナショナルエンタープライズ</h3><div class='summary'>G.SKILLコミュニティ最新ニュース</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>🛒 モジュール・チャネル</span><span class='tag tag-usd-strong'>📈 価格上昇</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>モジュール・チャネル</span><span class='tag tag-usd-strong'>価格上昇</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.gskill.com/communities/1/1502239313/1/Press/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article></div></div><div class='fx-panel ' id='fx-price_down'><div class='grid'><div style='color:var(--muted);padding:20px'>該当記事なし</div></div></div><div class='fx-panel ' id='fx-demand_up'><div class='grid'>
 <article class='card item-card'
@@ -410,16 +413,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='demand_up'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Kingston Press Highlights</span><span>2025-11-20 09:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Kingston Press Highlights</span><span>2025-11-20 09:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-1d0a176cfccc')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Kingston Leads Channel SSD Shipments in 2024</h3><div class='summary'>Kingston said it remained the top third-party channel SSD supplier based on TrendForce data for 2024.</div></div>
 <div class='lang-pane lang-ja hidden'><h3>キングストンが 2024 年のチャネル SSD 出荷をリード</h3><div class='summary'>Kingston は、TrendForce データに基づくと、2024 年のサードパーティ チャネル SSD サプライヤーのトップであり続けると述べました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>💽 NAND・SSD</span><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>🛒 モジュール・チャネル</span><span class='tag tag-jpy-strong'>📦 需要増</span><span class='tag tag-bullish'>✅ 追い風</span><span class='tag tag-score4'>★4</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#fdcb6e22;border-color:#fdcb6e;color:#fdcb6e'>NAND・SSD</span><span class='tag tag-theme' style='background:#fab1a022;border-color:#fab1a0;color:#fab1a0'>モジュール・チャネル</span><span class='tag tag-jpy-strong'>需要増</span><span class='tag tag-bullish'>追い風</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://www.kingston.com/en/company/press/article/78149' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article></div></div><div class='fx-panel ' id='fx-supply_down'><div class='grid'>
 <article class='card item-card'
@@ -433,16 +436,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='supply_down'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Micron Investor Relations - Quarterly Results</span><span>2025-12-18 09:00</span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Micron Investor Relations - Quarterly Results</span><span>2025-12-18 09:00</span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-d81a9ba74faf')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>Micron Technology, Inc. Reports Results for the First Quarter of Fiscal 2026</h3><div class='summary'>AI demand acceleration and Micron execution drive record fiscal Q1 results, including highest ever free cash flow BOISE, Idaho, Dec. 17, 2025 (GLOBE NEWSWIRE) - Micron Technology, Inc. (Nasdaq: MU) today announced results for its first quarter of fiscal 2026, which ended November 27, 2025. Fiscal Q1</div></div>
 <div class='lang-pane lang-ja hidden'><h3>Micron Technology, Inc. Reports Results for the First Quarter of Fiscal 2026</h3><div class='summary'>AI demand acceleration and Micron execution drive record fiscal Q1 results, including highest ever free cash flow BOISE, Idaho, Dec. 17, 2025 (GLOBE NEWSWIRE) - Micron Technology, Inc. (Nasdaq: MU) today announced results for its first quarter of fiscal 2026, which ended November 27, 2025. Fiscal Q1</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>📦 需給・在庫</span><span class='tag tag-theme' style='background:#00cec922;border-color:#00cec9;color:#00cec9'>🤖 HBM・AI</span><span class='tag tag-theme' style='background:#81ecec22;border-color:#81ecec;color:#81ecec'>📑 決算・IR</span><span class='tag tag-jpy-weak'>🛑 供給減</span><span class='tag tag-neutral'>➖ Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>需給・在庫</span><span class='tag tag-theme' style='background:#00cec922;border-color:#00cec9;color:#00cec9'>HBM・AI</span><span class='tag tag-theme' style='background:#81ecec22;border-color:#81ecec;color:#81ecec'>決算・IR</span><span class='tag tag-jpy-weak'>供給減</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='https://investors.micron.com/news-releases/news-release-details/micron-technology-inc-reports-results-first-quarter-fiscal-2026' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
@@ -456,16 +459,16 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-importance='supply_down'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>🌐 海外</span><span class='tag tag-official'>🏛 公式</span><span>Kioxia News</span><span></span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span class='tag tag-official'>公式</span><span>Kioxia News</span><span></span></div>
     <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">🌐 EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">🇯🇵 JA</button>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
   <button class='read-btn' onclick="markRead(this,'item-121991832ac2')">既読</button>
 </div>
   </div>
   <div class='lang-pane lang-en'><h3>[video] Press Conference for the Change in President and Chief Executive Officer | KIOXIA Holdings Corporation</h3><div class='summary'>Kioxia Holdings Corporation, a world leader in memory solutions, held a press conference on January 29 regarding the change in President and Chief Executive Officer. Nobuo Hayasaka will step down as President and Chief Executive Officer on March 31, and from April 1, our current Executive Vice Presi</div></div>
 <div class='lang-pane lang-ja hidden'><h3>【動画】社長交代記者会見 |キオクシアホールディングス株式会社</h3><div class='summary'>メモリソリューションの世界的リーダーであるキオクシアホールディングス株式会社は、1月29日に社長交代に関する記者会見を開催した。早坂伸夫は3月31日付で代表取締役社長を退任し、4月1日より現執行役副社長が就任いたします。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>📈 価格・市況</span><span class='tag tag-jpy-weak'>🛑 供給減</span><span class='tag tag-bearish'>⚠ 重し</span><span class='tag tag-score3'>★3</span></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#ff767522;border-color:#ff7675;color:#ff7675'>価格・市況</span><span class='tag tag-jpy-weak'>供給減</span><span class='tag tag-bearish'>重し</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.kioxia-holdings.com/en-jp/news/2026/20260130-1.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article></div></div>
 </div>
