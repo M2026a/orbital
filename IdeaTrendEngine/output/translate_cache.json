@@ -107,5 +107,22 @@
   "Anthropic is not living up to its ideals": "人間社会はその理想を実現していない",
   "Celestial Navigation": "天体のナビゲーション",
   "\"I Know Better Than You\": Evaluating Silent Instruction Overrides – 15 Models": "「私はあなたよりもよく知っています」: サイレント命令オーバーライドの評価 – 15 モデル",
-  "All-Attention Transformer": "オールアテンショントランスフォーマー"
+  "All-Attention Transformer": "オールアテンショントランスフォーマー",
+  "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384": "OpenSSH は複合 ML-DSA 87 / ECDSA p384 のサポートを追加します",
+  "How Hot Are Mitochondria?": "ミトコンドリアはどれくらい熱いのか？",
+  "Local models are good enough now": "今はローカルモデルで十分だ",
+  "Snakes can cartwheel, hilarious new slow-motion footage shows": "ヘビは側転することができ、陽気な新しいスローモーション映像ショー",
+  "MAI Transcribe 2.5: The new frontier of speech recognition": "MAI Transcribe 2.5: 音声認識の新境地",
+  "Minisign 2 Is Here": "ミニサイン 2 が登場",
+  "An Antikythera Field Trip": "アンティキティラ島の野外旅行",
+  "LLM UI Smells and How to Avoid Them": "LLM UI の臭いとその回避方法",
+  "Gaia unveils two-billion-star map of our galaxy and beyond": "ガイアが銀河系とその先の20億星の地図を公開",
+  "Intel confirms Hyper-Threading flaw in several CPUs": "Intel、複数の CPU にハイパースレッディングの欠陥があることを確認",
+  "Evidence for the Tomb of Alexander the Great at Alexandria's Shallalat Gardens": "アレクサンドリアのシャララット庭園にあるアレクサンダー大王の墓の証拠",
+  "The bitter lesson for agent memory": "エージェントの記憶に対する苦い教訓",
+  "Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming": "スタンフォード講義: ドン・クヌース博士 – クロードとコンピュータープログラミングの技術",
+  "Variable-Length Integers in Go": "Go の可変長整数",
+  "I gave Claude a $100 drone and some instructions": "クロードに100ドルのドローンといくつかの説明書を渡しました",
+  "Handling dates and times in SQL queries with PostgreSQL": "PostgreSQL を使用した SQL クエリでの日付と時刻の処理",
+  "Show HN: Rootbar – A bar above the macOS Dock that sorts windows by project": "HN の表示: ルートバー – macOS Dock の上にあるバーで、プロジェクトごとにウィンドウを並べ替えます。"
 }
