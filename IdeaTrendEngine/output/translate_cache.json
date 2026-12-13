@@ -471,5 +471,15 @@
   "BMDS – Bare Metal Do Stuff": "BMDS – ベアメタルの作業",
   "Seagate has sold out all of next years HDD supply, raising prices to test demand": "Seagateは来年のHDD供給をすべて完売し、需要を試すために価格を引き上げた",
   "A Brain Tumor Patient's Journey": "脳腫瘍患者の旅",
-  "Play accordion on your laptop keyboard": "ラップトップのキーボードでアコーディオンを演奏する"
+  "Play accordion on your laptop keyboard": "ラップトップのキーボードでアコーディオンを演奏する",
+  "Memory safe C and C++, checked at compile time": "メモリセーフな C および C++、コンパイル時にチェックされる",
+  "Ask HN: What are you optimistic about?": "HN に質問してください: あなたは何について楽観的ですか?",
+  "Extracting Smart Home Device Firmware with Electromagnetic Fault Injection": "電磁障害注入によるスマート ホーム デバイスのファームウェアの抽出",
+  "Oxford Handbooks": "オックスフォードハンドブック",
+  "Ace Music V1 Flash: Local open weight text to song": "Ace Music V1 Flash: ローカル オープン ウェイト テキストから曲へ",
+  "The extended Riemann hypothesis": "拡張リーマン予想",
+  "RScode: A VSCode Clone in Rust": "RScode: Rust の VSCode クローン",
+  "Tracing PostgreSQL Production Builds with eBPF and Dwarf": "eBPF と Dwarf を使用した PostgreSQL 本番ビルドのトレース",
+  "OriDomi – fold the DOM like paper": "OriDomi – DOM を紙のように折ります",
+  "The CertiRocq Verified Compiler": "CertiRocq 検証済みコンパイラー"
 }
