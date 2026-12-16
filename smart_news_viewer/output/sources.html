@@ -121,7 +121,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='top'>
     <div class='title'>
       <h1>Smart News Viewer <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 国内外ニュースを横断収集し、重要トピックを一目で把握</span></h1>
-      <div class='sub'>更新日時：2026-12-16 11:10</div>
+      <div class='sub'>更新日時：2026-12-16 14:33</div>
     </div>
     <div class='right-controls'>
       <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">English</button>
@@ -145,21 +145,21 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='cb-card'>
   <div class='cb-name'>BBC Global</div>
   <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>海外総合ニュース</div>
-  <div class='cb-count'>29</div>
+  <div class='cb-count'>31</div>
   <div style='color:var(--muted);font-size:11px'>件の記事</div>
   <div class='cb-recent'>最新: </div>
 </div>
 <div class='cb-card'>
   <div class='cb-name'>NHK</div>
   <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>国内総合ニュース</div>
-  <div class='cb-count'>5</div>
+  <div class='cb-count'>7</div>
   <div style='color:var(--muted);font-size:11px'>件の記事</div>
   <div class='cb-recent'>最新: </div>
 </div>
 <div class='cb-card'>
   <div class='cb-name'>NHK 政治</div>
   <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>国内の政治・政策</div>
-  <div class='cb-count'>23</div>
+  <div class='cb-count'>57</div>
   <div style='color:var(--muted);font-size:11px'>件の記事</div>
   <div class='cb-recent'>最新: </div>
 </div>
@@ -267,8 +267,30 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   if(sb) sb.addEventListener('input',function(){search=this.value; apply();});
 })();
 </script>
-  <div style='margin-bottom:12px;font-weight:700;font-size:15px'>注目ソース関連記事（<span id='cbCount'>197</span>件）</div>
+  <div style='margin-bottom:12px;font-weight:700;font-size:15px'>注目ソース関連記事（<span id='cbCount'>235</span>件）</div>
   <div class='grid' id='cbGrid'>
+<article class='card item-card'
+  data-cardid='item-effd01119a75'
+  data-themes='総合・国際|政治・政策|テクノロジー'
+  data-lang='en'
+  data-score='5'
+  data-source='BBC World'
+  data-sentiment='bearish'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-effd01119a75')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Trump closes G20 summit saying Putin wants a deal, but Zelensky does not</h3><div class='summary'>The two-day summit hosted at Trump&#x27;s golf resort in Miami ends with the war in Ukraine dominating discussions, while yielding little progress on AI regulation.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Trump closes G20 summit saying Putin wants a deal, but Zelensky does not</h3><div class='summary'>The two-day summit hosted at Trump&#x27;s golf resort in Miami ends with the war in Ukraine dominating discussions, while yielding little progress on AI regulation.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cqkgr5yeze9po?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
 <article class='card item-card'
   data-cardid='item-3fd50dbe39f6'
   data-themes='総合・国際|テクノロジー|文化・エンタメ'
@@ -512,94 +534,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-f8285d078e11'
-  data-themes='総合・国際|テクノロジー'
-  data-lang='en'
-  data-score='5'
-  data-source='TechCrunch'
-  data-sentiment='bearish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-f8285d078e11')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Neuralwatt says it can double inference capacity without new power plants — here’s how</h3><div class='summary'>Neuralwatt has built software that it says can let today&#x27;s data centers handle twice as much inference without needing additional power.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Neuralwatt は、新しい発電所なしで推論能力を 2 倍にできると述べています - その方法は次のとおりです</h3><div class='summary'>Neuralwatt は、追加の電力を必要とせずに今日のデータセンターで 2 倍の推論を処理できるソフトウェアを構築しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-c5ae851c4c01'
-  data-themes='総合・国際|テクノロジー|科学'
-  data-lang='en'
-  data-score='5'
-  data-source='NASA News'
-  data-sentiment='bearish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-c5ae851c4c01')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Making an Impact: Johnson Recognizes Fall 2026 Interns and Mentors</h3><div class='summary'>Through NASA’s Office of STEM Engagement, interns contribute to agency projects while learning from NASA mentors and gaining the technical skills and hands-on experience needed to pursue careers in space exploration. The JSC Intern Impact Award and Inspiring Mentor Award recognizes interns who demon</div></div>
-<div class='lang-pane lang-ja hidden'><h3>影響を与える: ジョンソン、2026 年秋のインターンとメンターを表彰</h3><div class='summary'>NASA の STEM エンゲージメント室を通じて、インターンは NASA のメンターから学び、宇宙探査でのキャリアを追求するために必要な技術スキルと実践経験を積みながら、政府機関のプロジェクトに貢献します。 JSC インターン インパクト アワードとインスピレーション メンター アワードは、悪を働くインターンを表彰します。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-43c183a9d905'
-  data-themes='総合・国際|テクノロジー|科学'
-  data-lang='en'
-  data-score='5'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-43c183a9d905')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>NASA Invites Media to Boeing’s Starliner Launch</h3><div class='summary'>Media accreditation now is open for the launch of NASA’s Boeing Starliner-1 mission to the International Space Station. NASA and Boeing are preparing to fly an uncrewed CST-100 Starliner spacecraft as early as January 2027 on an engineering mission called Starliner-1. The mission will evaluate the s</div></div>
-<div class='lang-pane lang-ja hidden'><h3>NASA、ボーイングのスターライナー打ち上げにメディアを招待</h3><div class='summary'>NASA のボーイング スターライナー 1 号による国際宇宙ステーションへのミッションの打ち上げに向けたメディア認定が開始されました。 NASAとボーイングは、早ければ2027年1月にもStarliner-1と呼ばれるエンジニアリングミッションで無人宇宙船CST-100スターライナーを飛行させる準備を進めている。ミッションは を評価します。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-a3bd81977ae8'
-  data-themes='テクノロジー|科学|文化・エンタメ'
-  data-lang='en'
-  data-score='5'
-  data-source='NASA News'
-  data-sentiment='bullish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-a3bd81977ae8')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>NASA Data to Discovery Challenge</h3><div class='summary'>The NASA Data to Discovery Challenge invites researchers to mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars missions.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>NASA データ発見チャレンジ</h3><div class='summary'>NASA Data to Discovery Challenge では、既存の OSDR データを採掘、統合、解釈して、乗組員の健康を保護し、アルテミスと将来の月や火星のミッションで食料システムを維持するのに役立つ新しい公開可能な発見を生み出すよう研究者を招待します。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-b94c1af25888'
   data-themes='総合・国際|テクノロジー'
   data-lang='en'
@@ -798,6 +732,72 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/videos/cvrlg6x26gwdo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-c5ae851c4c01'
+  data-themes='総合・国際|テクノロジー|科学'
+  data-lang='en'
+  data-score='5'
+  data-source='NASA News'
+  data-sentiment='bearish'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-c5ae851c4c01')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Making an Impact: Johnson Recognizes Fall 2026 Interns and Mentors</h3><div class='summary'>Through NASA’s Office of STEM Engagement, interns contribute to agency projects while learning from NASA mentors and gaining the technical skills and hands-on experience needed to pursue careers in space exploration. The JSC Intern Impact Award and Inspiring Mentor Award recognizes interns who demon</div></div>
+<div class='lang-pane lang-ja hidden'><h3>影響を与える: ジョンソン、2026 年秋のインターンとメンターを表彰</h3><div class='summary'>NASA の STEM エンゲージメント室を通じて、インターンは NASA のメンターから学び、宇宙探査でのキャリアを追求するために必要な技術スキルと実践経験を積みながら、政府機関のプロジェクトに貢献します。 JSC インターン インパクト アワードとインスピレーション メンター アワードは、悪を働くインターンを表彰します。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-43c183a9d905'
+  data-themes='総合・国際|テクノロジー|科学'
+  data-lang='en'
+  data-score='5'
+  data-source='NASA News'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-43c183a9d905')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>NASA Invites Media to Boeing’s Starliner Launch</h3><div class='summary'>Media accreditation now is open for the launch of NASA’s Boeing Starliner-1 mission to the International Space Station. NASA and Boeing are preparing to fly an uncrewed CST-100 Starliner spacecraft as early as January 2027 on an engineering mission called Starliner-1. The mission will evaluate the s</div></div>
+<div class='lang-pane lang-ja hidden'><h3>NASA、ボーイングのスターライナー打ち上げにメディアを招待</h3><div class='summary'>NASA のボーイング スターライナー 1 号による国際宇宙ステーションへのミッションの打ち上げに向けたメディア認定が開始されました。 NASAとボーイングは、早ければ2027年1月にもStarliner-1と呼ばれるエンジニアリングミッションで無人宇宙船CST-100スターライナーを飛行させる準備を進めている。ミッションは を評価します。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-a3bd81977ae8'
+  data-themes='テクノロジー|科学|文化・エンタメ'
+  data-lang='en'
+  data-score='5'
+  data-source='NASA News'
+  data-sentiment='bullish'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-a3bd81977ae8')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>NASA Data to Discovery Challenge</h3><div class='summary'>The NASA Data to Discovery Challenge invites researchers to mine, integrate, and interpret existing OSDR data to produce new, publishable findings that help protect crew health and sustain food systems for Artemis and future lunar and Mars missions.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>NASA データ発見チャレンジ</h3><div class='summary'>NASA Data to Discovery Challenge では、既存の OSDR データを採掘、統合、解釈して、乗組員の健康を保護し、アルテミスと将来の月や火星のミッションで食料システムを維持するのに役立つ新しい公開可能な発見を生み出すよう研究者を招待します。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-edb6ac16f705'
   data-themes='市場・ビジネス'
   data-lang='ja'
@@ -866,6 +866,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195931000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-8f94a7de516f'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='5'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8f94a7de516f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「まんじゅうや」の票は有効？ 茨城 神栖市長選の裁判始まる</h3><div class='summary'>茨城県神栖市の市長選挙で、「まんじゅうや」などと書かれた票が有効と認められず、当選を無効とする裁決を受けた木内敏之市長が、県選挙管理委員会に対して取り消しを求めている裁判が始まり、県側は「本名に代わる通称とは認められない」として争う姿勢を示しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015196001000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-627182c9e4f1'
   data-themes='総合・国際|政治・政策'
   data-lang='ja'
@@ -881,6 +898,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>激動の政治・外交 記者たちが見た舞台裏</h3><div class='summary'>衆議院選挙、中道改革連合の結成、日米首脳会談など、ことしに入って政治や外交の動きが激しさを増しました。激動のことし前半の政治を、担当記者たちが振り返ります。（ニュースーン 8月3日(月)放送）</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015192911000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-3bc9617bbbd7'
+  data-themes='市場・ビジネス|テクノロジー|科学'
+  data-lang='ja'
+  data-score='5'
+  data-source='ITmedia NEWS'
+  data-sentiment='bullish'
+  data-importance='food_recall'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-3bc9617bbbd7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>AIに実際に“起業”させてみた??7体のAIエージェントが実社会で会社経営 支出は1社平均80万円弱、利益は？</h3><div class='summary'>米国ニューヨークを拠点とするAIスタートアップ・The General Intelligence Company of New Yorkに所属する研究者らが発表した論文「Make no mistakes: Autonomous companies in the wild」は、AIエージェントが現実の市場で自律的に会社を立ち上げ運営し、利益を出せるのかを検証した研究報告だ。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/16/2000003915/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-9c9a8bd4780f'
@@ -968,23 +1002,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/13/2000003981/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-752b61f5f3ad'
-  data-themes='テクノロジー|科学'
-  data-lang='ja'
-  data-score='5'
-  data-source='ITmedia NEWS'
-  data-sentiment='bullish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-752b61f5f3ad')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>AI活用で浮いた時間、休憩・余暇に回らず 85％が別の仕事に デンマーク2.5万人対象、2025年の調査</h3><div class='summary'>米シカゴ大学とデンマークのコペンハーゲン大学に所属する研究者らが2025年5月に発表した論文「Still Waters, Rapid Currents: Early Labor Market Transformation Under Generative AI」は、生成AIの普及が労働者の賃金や労働時間、業務内容に与える影響を検証した研究報告だ。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/11/2000003900/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-d83a7b8ad567'
   data-themes='市場・ビジネス'
   data-lang='en'
@@ -1005,6 +1022,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>「その中には私が気に入らない人もいる」：トランプ大統領、G20首脳について語る</h3><div class='summary'>ドナルド・トランプ大統領は月曜夜、フロリダ州パームビーチのマール・ア・ラーゴで晩餐会を主催し、G20首脳や著名なビジネスリーダーらが出席した。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/news/videos/crjwjed5jn2vo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-dde77097629d'
+  data-themes='テクノロジー'
+  data-lang='en'
+  data-score='4'
+  data-source='TechCrunch'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-dde77097629d')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Meta brings Muse to India after forcing Instinct off WhatsApp</h3><div class='summary'>Muse app will be available only on iOS in India at launch</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Meta brings Muse to India after forcing Instinct off WhatsApp</h3><div class='summary'>Muse app will be available only on iOS in India at launch</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-b27a0f624996'
@@ -1090,6 +1129,40 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015199831000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-ea77df4088e4'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='4'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-ea77df4088e4')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>子どもSNS利用規制 法案提出に向け年末めどに方針を 高市首相</h3><div class='summary'>子どものSNS利用をめぐって規制に向けた動きが各国で広がる中、高市総理大臣は黄川田こども政策担当大臣に対し、来年の通常国会に必要な法案を提出するため、年末をめどに方針をまとめるよう指示しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199571000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-00c9357792ae'
+  data-themes='政治・政策|市場・ビジネス'
+  data-lang='ja'
+  data-score='4'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='food_recall'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-00c9357792ae')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>将来的な外国人受け入れあり方を議論 政府の有識者会議初会合</h3><div class='summary'>外国人の受け入れのあり方を検討する有識者会議が初めて開かれ、政府が今年度中にまとめる基本方針に反映させるため、在留外国人の増加が経済や社会保障制度に与える影響などを議論していくことになりました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199421000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-af3e822839c7'
   data-themes='政治・政策|市場・ビジネス'
   data-lang='ja'
@@ -1139,23 +1212,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>AIとの付き合い方を学ぶ「サイエンスカフェ」 専門家が講演、大阪科学技術センターで</h3><div class='summary'>大阪科学技術センターで12月5日に開かれた「サイエンスカフェ」で、同志社大の土屋誠司教授と大阪国際工科専門職大の中川悠准教授が講演し、AIの歴史や仕組み、誤情報の拡散などの危険性を伝えた。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/14/2000003996/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-989a6e2c5c8f'
-  data-themes='市場・ビジネス|テクノロジー'
-  data-lang='ja'
-  data-score='4'
-  data-source='ITmedia NEWS'
-  data-sentiment='bullish'
-  data-importance='food_recall'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-989a6e2c5c8f')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>Meta、AIエージェント「Muse」でAdobeと連携 PhotoshopやAcrobatの機能を呼び出し可能に（まずは米国で）</h3><div class='summary'>Metaは、中小企業向けAI機能「Muse for Small Business」にAdobeなど7社のサービスと連携するコネクタを発表した。Adobeは米国を皮切りに「Adobe for Muse」を提供し、PhotoshopやAcrobatなどをMuseから呼び出せるようにする。同社はClaude向け画像編集やCopilot向け連携も拡充した。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/11/2000003946/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-ff8797487e19'
@@ -1222,6 +1278,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>最高裁判所、エア・インディアの事故報告書を極秘に提出するよう求める</h3><div class='summary'>航空機事故調査に関する世界基準では、各国が報告書を公表することが求められている。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cm8x0zjr92eeo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c1199073b7c2'
+  data-themes='市場・ビジネス'
+  data-lang='en'
+  data-score='3'
+  data-source='BBC World'
+  data-sentiment='neutral'
+  data-importance='food_recall'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-c1199073b7c2')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Will the Nvidia scandal help rival chip makers?</h3><div class='summary'>With Nvidia&#x27;s CEO caught in a scandal, can rival chip makers take a bite from its market share?</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Nvidiaのスキャンダルはライバルのチップメーカーを助けることになるだろうか?</h3><div class='summary'>NvidiaのCEOがスキャンダルに巻き込まれたことで、ライバルのチップメーカーはNVIDIAの市場シェアを奪うことができるだろうか？</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cr8682j969d2o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-72b30ea2f630'
@@ -1354,72 +1432,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>Freebuff が無料 AI ツールの代金を広告で支払えることに賭けて 1,500 万ドルを調達</h3><div class='summary'>Y Combinator が支援するこのスタートアップは、ユーザー数が 100 万人、年間実行率が 750 万ドルであると述べています。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-394e43cafbcd'
-  data-themes='総合・国際|科学'
-  data-lang='en'
-  data-score='3'
-  data-source='NASA News'
-  data-sentiment='bearish'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-394e43cafbcd')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>NASA Sets Coverage for Crew-13 Dragon Space Station Relocation</h3><div class='summary'>Editor’s note: This advisory was updated on Dec. 15, 2026, to correct the number of Dragon port relocations at the International Space Station. Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the </div></div>
-<div class='lang-pane lang-ja hidden'><h3>NASA、Crew-13ドラゴン宇宙ステーション移転の補償範囲を設定</h3><div class='summary'>編集者注: この勧告は、国際宇宙ステーションにおけるドラゴンポートの移転数を修正するために、2026 年 12 月 15 日に更新されました。国際宇宙ステーションの乗組員4名は、12月21日月曜日にドラゴン宇宙船を別のドッキングポートに移設し、問題を解決します。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-bef7501bd47d'
-  data-themes='テクノロジー|科学|文化・エンタメ'
-  data-lang='en'
-  data-score='3'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-bef7501bd47d')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Multimedia: NASA Finds New Structures at Solar System’s Edge</h3><div class='summary'>During the first six months of its mission, NASA’s IMAP (Interstellar Mapping and Acceleration Probe) found new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from the dangerous DNA-damaging radiation an</div></div>
-<div class='lang-pane lang-ja hidden'><h3>マルチメディア: NASA が太陽系の端で新しい構造を発見</h3><div class='summary'>NASA の IMAP (星間マッピングおよび加速探査機) は、そのミッションの最初の 6 か月間で、太陽圏の形状に関する新しい構造と詳細を発見しました。太陽圏とは、太陽によって作られ、DNA に損傷を与える危険な放射線から太陽系を守る、吹き流しの形をした巨大な泡のことです。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-7d330adf18ad'
-  data-themes='科学'
-  data-lang='en'
-  data-score='3'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-7d330adf18ad')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>APOD: 2026 December 15 – Filaments on the Rotating Sun</h3><div class='summary'>APOD Science APOD APOD: 2026 December 15 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation writt</div></div>
-<div class='lang-pane lang-ja hidden'><h3>エイポッド: 2026 年 12 月 15 日 – 回転する太陽上のフィラメント</h3><div class='summary'>APOD 科学 APOD APOD: 2026 年 12 月 15 日 –… 今日の APOD アーカイブ 投稿 インデックス 検索 カレンダー RSS 教育 APOD について話し合う 天文学 今日の写真 宇宙を発見しましょう!毎日、私たちの魅力的な宇宙の異なる画像や写真が、簡単な説明とともに紹介されます。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-e4d037bba984'
@@ -1708,6 +1720,89 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/american-football/articles/cm0ev1d54n52o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-394e43cafbcd'
+  data-themes='総合・国際|科学'
+  data-lang='en'
+  data-score='3'
+  data-source='NASA News'
+  data-sentiment='bearish'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-394e43cafbcd')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>NASA Sets Coverage for Crew-13 Dragon Space Station Relocation</h3><div class='summary'>Editor’s note: This advisory was updated on Dec. 15, 2026, to correct the number of Dragon port relocations at the International Space Station. Four crew members aboard the International Space Station will relocate their Dragon spacecraft to a different docking port on Monday, Dec. 21, clearing the </div></div>
+<div class='lang-pane lang-ja hidden'><h3>NASA、Crew-13ドラゴン宇宙ステーション移転の補償範囲を設定</h3><div class='summary'>編集者注: この勧告は、国際宇宙ステーションにおけるドラゴンポートの移転数を修正するために、2026 年 12 月 15 日に更新されました。国際宇宙ステーションの乗組員4名は、12月21日月曜日にドラゴン宇宙船を別のドッキングポートに移設し、問題を解決します。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-bef7501bd47d'
+  data-themes='テクノロジー|科学|文化・エンタメ'
+  data-lang='en'
+  data-score='3'
+  data-source='NASA News'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-bef7501bd47d')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Multimedia: NASA Finds New Structures at Solar System’s Edge</h3><div class='summary'>During the first six months of its mission, NASA’s IMAP (Interstellar Mapping and Acceleration Probe) found new structures and details about the shape of the heliosphere — the giant, windsock-shaped bubble created by the Sun that protects our solar system from the dangerous DNA-damaging radiation an</div></div>
+<div class='lang-pane lang-ja hidden'><h3>マルチメディア: NASA が太陽系の端で新しい構造を発見</h3><div class='summary'>NASA の IMAP (星間マッピングおよび加速探査機) は、そのミッションの最初の 6 か月間で、太陽圏の形状に関する新しい構造と詳細を発見しました。太陽圏とは、太陽によって作られ、DNA に損傷を与える危険な放射線から太陽系を守る、吹き流しの形をした巨大な泡のことです。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-7d330adf18ad'
+  data-themes='科学'
+  data-lang='en'
+  data-score='3'
+  data-source='NASA News'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-7d330adf18ad')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>APOD: 2026 December 15 – Filaments on the Rotating Sun</h3><div class='summary'>APOD Science APOD APOD: 2026 December 15 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation writt</div></div>
+<div class='lang-pane lang-ja hidden'><h3>エイポッド: 2026 年 12 月 15 日 – 回転する太陽上のフィラメント</h3><div class='summary'>APOD 科学 APOD APOD: 2026 年 12 月 15 日 –… 今日の APOD アーカイブ 投稿 インデックス 検索 カレンダー RSS 教育 APOD について話し合う 天文学 今日の写真 宇宙を発見しましょう!毎日、私たちの魅力的な宇宙の異なる画像や写真が、簡単な説明とともに紹介されます。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-a1a70bc5f2ad'
+  data-themes='総合・国際|スポーツ'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a1a70bc5f2ad')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「韓国サッカー協会が外国人審判員に性的接待」韓国メディア</h3><div class='summary'>韓国のサッカー協会が、代表チームの国際試合を担当した日本を含む外国の審判員などに「性的な接待を行っていた」と複数のメディアが伝え、協会は8日、組織運営に批判が高まっていることなどを含め、一連の騒動を謝罪しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015200271000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-d0c87c8aa3ba'
   data-themes='総合・国際|政治・政策'
   data-lang='ja'
@@ -1723,6 +1818,57 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>カリブ海のトリニダード・トバゴと協力推進で一致 茂木外相</h3><div class='summary'>中南米を歴訪中の茂木外務大臣は、カリブ海のトリニダード・トバゴでソバース外相と会談し、エネルギー分野を含む幅広い分野で協力を推進していくことで一致しました。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015199761000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-53aa29c6a79d'
+  data-themes='政治・政策|市場・ビジネス'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='food_recall'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-53aa29c6a79d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>熊本地震 中小企業の復旧補助など支援パッケージ急ぐ 政府</h3><div class='summary'>今回の熊本地震を受けて政府は、被災者の生活やなりわいの再建に向けた支援パッケージのとりまとめを急ぐ方針で、中小企業や小規模事業者の施設復旧にかかる費用の補助などを検討しています。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015199751000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-06458bf0b508'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-06458bf0b508')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>中道・立民・公明 防災相と面会 熊本復興支援で緊急の申し入れ</h3><div class='summary'>今回の熊本地震を受けて中道改革連合、立憲民主党、公明党の幹事長らは7日、赤間防災担当大臣と面会し、緊急の申し入れを行いました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199291000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-6e44a6bc6b61'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-6e44a6bc6b61')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>拉致問題中学生サミット 解決に向けた発信を 官房長官</h3><div class='summary'>北朝鮮による拉致問題について考える「中学生サミット」が、7日、東京都内で開かれ、木原官房長官は、問題の解決に向けて若い世代に積極的に発信してもらいたいと呼びかけました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199041000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-56bd010e9a2b'
@@ -1776,6 +1922,40 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198431000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-b8a66d5150e5'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-b8a66d5150e5')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>福岡 県議会が3年間の海外視察費用公表 23件 計2億6000万円余</h3><div class='summary'>福岡県議会は、昨年度までの3年間に議員が行った23件の海外視察の費用を公表しました。総額は2億6000万円余りで、1件当たりの費用が最も高かったのは、議員6人が参加したスイス・フランス訪問のおよそ3000万円でした。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198301000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-42f9a88534e7'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-42f9a88534e7')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>被爆者団体と面会 “原爆症認定審査の迅速化図る” 高市首相</h3><div class='summary'>高市総理大臣は、広島市で被爆者団体の代表と面会し、被爆者の高齢化を踏まえ原爆症の認定について審査の迅速化を図る考えを伝えました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198041000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-0e21c5bb16af'
   data-themes='総合・国際|政治・政策'
   data-lang='ja'
@@ -1810,6 +1990,108 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015196891000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-7c7eac8d8ce1'
+  data-themes='総合・国際|テクノロジー'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-7c7eac8d8ce1')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>防衛白書「新しい戦い方」に対応 防衛関係の産業基盤を強化</h3><div class='summary'>ことしの防衛白書はAIやドローンを活用した「新しい戦い方」に対応するため、防衛関係の生産・技術基盤を強化する重要性を強調しています。また、中国については、軍事力の質と量を急速に強化しており、日本と国際社会の深刻な懸念事項だと指摘しています。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195621000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-a47e2eaf78e9'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a47e2eaf78e9')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>熊本地震1週間 被災地は NW9広内キャスターが現地取材</h3><div class='summary'>熊本県で最大震度7の揺れを観測した地震から1週間。いまも地震活動が活発な状態が続く現地をニュースウオッチ9の広内キャスターが取材しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015196211000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-f3b5d850f75d'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-f3b5d850f75d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>愛知県大治町長が辞職へ 事務所の無断立ち入りで被害届受け</h3><div class='summary'>元衆議院議員の事務所に無断で立ち入ったとして、警察に被害届が出されていた愛知県大治町の鈴木康友町長が4日、辞職願を提出しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195961000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-20bfe17e8a4e'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='bullish'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-20bfe17e8a4e')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>国旗損壊処罰法 憲法学者のグループが廃止求める抗議声明発表</h3><div class='summary'>日本の国旗を損壊する行為を罰する法律が成立したことについて、憲法学者のグループが会見を開き、法律の廃止を求める抗議声明を発表しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015196151000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-fb2b5f3eed17'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-fb2b5f3eed17')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>熊本地震 今月末までの断水の完全解消を指示 高市首相</h3><div class='summary'>今回の地震で断水が続いていることについて高市総理大臣は今月末までの完全な解消に向けて全力で取り組むよう関係閣僚に指示しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195801000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-b8aea83a2073'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-b8aea83a2073')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>高市首相 広島 長崎での原爆の日の式典に出席へ</h3><div class='summary'>高市総理大臣は今月、広島市と長崎市でそれぞれ開かれる原爆の日の式典に出席することになりました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195741000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-4d2c32d7128f'
   data-themes='総合・国際|政治・政策'
   data-lang='ja'
@@ -1825,6 +2107,57 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>高市首相動静 8月3日</h3><div class='summary'>（高市首相動静 2026年8月3日）09:17 公邸発09:45 羽田空港着10:13 日本航空627便で同空港発11:29 熊本空港着11:35 同空港発11:39 熊本県益城町の陸上自衛隊高遊原分屯地着12:13 陸上自衛隊のヘリコプターで同所発。地震で被災した同県嘉島町の「イオンモール熊本」、同県八代市の日本製紙八代工場などを上空から視察12:55 同分屯地着。金子恭之国土交通大臣、赤間二郎防災担当大臣らと打ち合わせ13:38 同所発15:13 同県氷川町の氷川中学校着。避難所を視察15:21 氷川町の藤本一臣町長と面会。金子国土交通大臣、赤間防災担当大臣、津島淳内閣府副大臣同席（～15</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195521000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-8c25f4a6465a'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8c25f4a6465a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>熊本地震 激甚災害に指定へ あす予備費使用閣議決定 高市首相</h3><div class='summary'>今回の熊本地震について、高市総理大臣は、国が復旧にかかる費用を支援する「激甚災害」に指定する方針を明らかにしました。また4日、200億円を超える規模の今年度予算の予備費の使用を閣議決定し、必要な予算を確保する考えを示しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015194841000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-f55e48b94f8f'
+  data-themes='政治・政策|科学'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-f55e48b94f8f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>熊本地震 猛暑の中での災害関連死防ぐ対策を強化 政府</h3><div class='summary'>今回の地震で、政府は、猛暑の中での災害関連死を防ぐ対策を強化する必要があるとして、車中泊や在宅避難をしている人のもとを行政側から積極的に訪れ、医療や福祉につなげる支援などを進めることにしています。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015194451000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-72166112688a'
+  data-themes='総合・国際|政治・政策'
+  data-lang='ja'
+  data-score='3'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-72166112688a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>消費税減税 自民党執行部 今週中の意見集約目指す</h3><div class='summary'>食料品の消費税減税をめぐり、自民党執行部は、来年4月から2年間、税率を1％に引き下げるなどとした方針について、今週中にも党内の意見集約を終えたいとしています。財政への影響に対する懸念も根強い中、財源の確保に向けた道筋などを丁寧に説明し、理解を得たい考えです。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015194461000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-735601a0d860'
@@ -2012,40 +2345,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>Google、音声文字起こし特化の「Gemini Transcribe 1」発表 YouTubeの字幕も高精度に</h3><div class='summary'>Googleは、文字起こし特化型AIモデル「Gemini Transcribe 1」とリアルタイム用の「Gemini Transcribe Live 1」を発表した。精度向上とAPI料金の引き下げを実現し、開発者や企業向けに提供する。一般向けには同日からGeminiアプリとYouTubeの自動字幕に導入し、Chromeなどにも展開する。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/11/2000003953/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-6c2da3adc248'
-  data-themes='市場・ビジネス'
-  data-lang='ja'
-  data-score='3'
-  data-source='ITmedia NEWS'
-  data-sentiment='bullish'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-6c2da3adc248')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>YouTube、書籍専用ページを開設 オーディオブック市場でAudible対抗か</h3><div class='summary'>YouTubeは、書籍関連コンテンツを集約した専用ページ「youtube.com/books」を米国で開設したと発表した。公式のオーディオブックに加え、書評や読書会、作家による動画などをジャンル別に探せる。読みたい本リストへの保存や途中再開機能、YouTube Shoppingによる書籍販売リンクも備え、2027年にさらなる拡充を予定する。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/11/2000003943/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-c262ef138385'
-  data-themes='テクノロジー'
-  data-lang='ja'
-  data-score='3'
-  data-source='ITmedia NEWS'
-  data-sentiment='bearish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c262ef138385')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>「食べログ」開発環境に不正アクセス 氏名など8.5万件流出の恐れ 開発パートナー向けゲートウェイから侵入</h3><div class='summary'>攻撃者は、外部の開発パートナーが開発環境へ接続するために公開していたゲートウェイで、IPアドレスによるアクセス制限を回避して開発環境に侵入していた。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/11/2000003942/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-d72046bb1aa3'
@@ -2378,7 +2677,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/news/videos/c9143dddyrlno?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-9511acecaffa'
+  data-cardid='item-65c2aa5d043f'
   data-themes='総合・国際'
   data-lang='en'
   data-score='2'
@@ -2391,13 +2690,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-9511acecaffa')">既読</button>
+  <button class='read-btn' onclick="markRead(this,'item-65c2aa5d043f')">既読</button>
 </div>
   </div>
-  <div class='lang-pane lang-en'><h3>What&#x27;s at stake as Trump and Xi meet for the fourth time this year?</h3><div class='summary'>Their relationship faces several hurdles as they prepare to meet for the fourth and final time this year.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>トランプ大統領と習国家主席の今年4回目の会談で何が問題になっているのか？</h3><div class='summary'>二人の関係は、今年4回目で最後の再会を準備する中、いくつかのハードルに直面している。</div></div>
+  <div class='lang-pane lang-en'><h3>Doomsday for Doomsday: Critics pan Marvel&#x27;s Avengers reunion</h3><div class='summary'>Critics have questioned if Marvel&#x27;s multiverse crossover blockbuster is the worst ever film from the franchise.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Doomsday for Doomsday: Critics pan Marvel&#x27;s Avengers reunion</h3><div class='summary'>Critics have questioned if Marvel&#x27;s multiverse crossover blockbuster is the worst ever film from the franchise.</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/c6y80zv435k3o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cvkg5k91lj10o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-c1c5f81a52e7'
@@ -2618,94 +2917,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>Claude で iOS と Android でウィジェットを作成できるようになりました</h3><div class='summary'>同社によれば、ユーザーはClaudeにウィジェットについて説明するだけで、自動的にウィジェットを作成してくれるという。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-407c796561c9'
-  data-themes='科学'
-  data-lang='en'
-  data-score='2'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-407c796561c9')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Great Egret at NASA Kennedy</h3><div class='summary'>A great egret takes flight on Nov. 24, 2026, over the wetlands of the Merritt Island Wildlife Refuge. The refuge shares a border with NASA’s Kennedy Space Center in Florida. Commonly seen wading birds like the great egret, snowy egret, and herons are some of the more than 330 native and migratory bi</div></div>
-<div class='lang-pane lang-ja hidden'><h3>NASAケネディのダイサギ</h3><div class='summary'>2026年11月24日、メリット島野生動物保護区の湿地上空を飛び立つダイサギ。この避難所はフ​​ロリダ州の NASA ケネディ宇宙センターと国境を接しています。ダイサギ、シロサギ、サギなどのよく見られるシギ類は、330 羽を超える在来鳥や渡り鳥の一部です。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-78a97d01b24e'
-  data-themes='科学'
-  data-lang='en'
-  data-score='2'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-78a97d01b24e')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Hubble Reveals the Darker Side of Star Formation</h3><div class='summary'>This Hubble image features a rarely seen site of star formation, the Coalsack Nebula.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>ハッブルは星形成の暗い側面を明らかにする</h3><div class='summary'>このハッブル画像には、めったに見られない星形成の場所であるコールサック星雲が写っています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-bd77783e5d22'
-  data-themes='科学'
-  data-lang='en'
-  data-score='2'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-bd77783e5d22')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Many Shades of Lake Magadi</h3><div class='summary'>The hypersaline lake in southern Kenya displays various pinks, greens, and reds.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>さまざまな色合いのマガディ湖</h3><div class='summary'>ケニア南部の超塩分湖は、さまざまなピンク、緑、赤を見せます。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-35bf0a57a1bf'
-  data-themes='科学'
-  data-lang='en'
-  data-score='2'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-35bf0a57a1bf')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Cyclones Spinning in Opposite Directions</h3><div class='summary'>The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean. Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the i</div></div>
-<div class='lang-pane lang-ja hidden'><h3>反対方向に回転するサイクロン</h3><div class='summary'>NOAA-20 衛星の VIIRS (可視赤外線画像放射計スイート) は、2026 年 12 月 10 日にこの画像を撮影しました。その中で、2 つの熱帯低気圧がインド洋上で鏡に近い画像として並んで回転していました。赤道の北にあるカーニは反時計回りに回転し、ベルトランは赤道より南にあります。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-fc03225ac57f'
@@ -3500,6 +3711,94 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/formula1/articles/c60735md0jrpo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-407c796561c9'
+  data-themes='科学'
+  data-lang='en'
+  data-score='2'
+  data-source='NASA News'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-407c796561c9')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Great Egret at NASA Kennedy</h3><div class='summary'>A great egret takes flight on Nov. 24, 2026, over the wetlands of the Merritt Island Wildlife Refuge. The refuge shares a border with NASA’s Kennedy Space Center in Florida. Commonly seen wading birds like the great egret, snowy egret, and herons are some of the more than 330 native and migratory bi</div></div>
+<div class='lang-pane lang-ja hidden'><h3>NASAケネディのダイサギ</h3><div class='summary'>2026年11月24日、メリット島野生動物保護区の湿地上空を飛び立つダイサギ。この避難所はフ​​ロリダ州の NASA ケネディ宇宙センターと国境を接しています。ダイサギ、シロサギ、サギなどのよく見られるシギ類は、330 羽を超える在来鳥や渡り鳥の一部です。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-78a97d01b24e'
+  data-themes='科学'
+  data-lang='en'
+  data-score='2'
+  data-source='NASA News'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-78a97d01b24e')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Hubble Reveals the Darker Side of Star Formation</h3><div class='summary'>This Hubble image features a rarely seen site of star formation, the Coalsack Nebula.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>ハッブルは星形成の暗い側面を明らかにする</h3><div class='summary'>このハッブル画像には、めったに見られない星形成の場所であるコールサック星雲が写っています。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-bd77783e5d22'
+  data-themes='科学'
+  data-lang='en'
+  data-score='2'
+  data-source='NASA News'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-bd77783e5d22')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Many Shades of Lake Magadi</h3><div class='summary'>The hypersaline lake in southern Kenya displays various pinks, greens, and reds.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>さまざまな色合いのマガディ湖</h3><div class='summary'>ケニア南部の超塩分湖は、さまざまなピンク、緑、赤を見せます。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-35bf0a57a1bf'
+  data-themes='科学'
+  data-lang='en'
+  data-score='2'
+  data-source='NASA News'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-35bf0a57a1bf')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Cyclones Spinning in Opposite Directions</h3><div class='summary'>The VIIRS (Visible Infrared Imaging Radiometer Suite) on the NOAA-20 satellite captured this image on December 10, 2026. In it, two tropical cyclones churned side by side as near-mirror images over the Indian Ocean. Kaani, north of the equator, turned counterclockwise, while Bertrand, south of the i</div></div>
+<div class='lang-pane lang-ja hidden'><h3>反対方向に回転するサイクロン</h3><div class='summary'>NOAA-20 衛星の VIIRS (可視赤外線画像放射計スイート) は、2026 年 12 月 10 日にこの画像を撮影しました。その中で、2 つの熱帯低気圧がインド洋上で鏡に近い画像として並んで回転していました。赤道の北にあるカーニは反時計回りに回転し、ベルトランは赤道より南にあります。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-51d6535aaf64'
   data-themes='総合・国際'
   data-lang='ja'
@@ -3585,6 +3884,159 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015200291000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-6d17add4d2f3'
+  data-themes='スポーツ'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-6d17add4d2f3')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>イチローさん マリナーズOBのホームラン競争でファンわかせる</h3><div class='summary'>大リーグ、マリナーズなどで活躍し去年アメリカで野球殿堂入りしたイチローさんが、マリナーズの創設50周年を記念したOBによるホームラン競争に参加し、フェンスを越える当たりを連発して多くのファンをわかせました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015200331000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1aaee55d7172'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1aaee55d7172')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>国家公務員の月給 2年連続で3％超の引き上げを勧告 人事院</h3><div class='summary'>今年度の国家公務員の給与について、人事院は月給を3.51％引き上げるよう内閣と国会に勧告しました。3％を超える引き上げ率は2年連続で、若手職員に加えて中堅以上の処遇改善も求める内容となっています。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199181000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-dea6ce9b6a06'
+  data-themes='テクノロジー'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-dea6ce9b6a06')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>声も権利保護の対象に 法務省の有識者検討会の報告書まとまる</h3><div class='summary'>生成AIが普及する中、法務省の有識者検討会は、著名人の名前や写真などを無断で使われない権利「パブリシティ権」について、声も保護の対象に含まれるなどとした報告書をまとめました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199061000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-fc3ef5ca8f06'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-fc3ef5ca8f06')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>福岡県議 現職アンケート 金銭授受「うわさ聞いた」半数近く</h3><div class='summary'>福岡県議会の正副議長ポストをめぐり、金銭授受があったと指摘されている問題などについて、NHKがすべての現職の県議会議員を対象にアンケートを行った結果、金銭のやり取りについて「うわさを聞いたことがある」と答えたのは回答したうちの半数近い40人だったことが分かりました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015198861000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-ac620952c32b'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-ac620952c32b')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>熊本地震の被害を「激甚災害」に指定 自治体の復旧費用支援へ</h3><div class='summary'>熊本県で最大震度7を観測した今回の熊本地震について、政府は7日の持ち回り閣議で「激甚災害」に指定し、復旧にかかる自治体の費用について支援することを決めました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015198971000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1bc12514a191'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1bc12514a191')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>福岡 県が議員などの不当な要求から職員を守る条例案提出方針</h3><div class='summary'>福岡県で県議会と県職員の関係が問題となる中、福岡県の服部知事は、議員などから不当な要求があった場合に職員を守るための条例案を来月開会する定例議会に提出する考えを示しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199151000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-7adaac52df2d'
+  data-themes='総合・国際'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-7adaac52df2d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>広島原爆の日 被爆地の思いは NW9広内キャスター 現地から報告</h3><div class='summary'>広島に原爆が投下されてきょうで81年です。被爆者は高齢化が進み、年々減少しています。被爆の実相をどう伝え、核兵器のない世界を目指していくのか。祈りに包まれた被爆地の1日をニュースウオッチ9の広内キャスターが取材しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198471000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-79ae4c87d292'
+  data-themes='総合・国際'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-79ae4c87d292')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>広島原爆の日 被爆から81年 核兵器廃絶の訴え続く</h3><div class='summary'>広島に原爆が投下されて6日で81年です。世界で核による脅しや、核抑止力を強化しようとする動きがみられる中、被爆地・広島では、犠牲者を追悼するとともに、核兵器の廃絶を改めて国内外に訴える1日が続いています。記事の後半では、平和記念式典でのあいさつや平和への誓いのノーカット動画、全文も掲載しています。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015197811000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-a511d9973669'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a511d9973669')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>熊本地震で政府対応など聴取 衆院災害対策特別委が理事懇談会</h3><div class='summary'>今回の地震を受けて、衆議院災害対策特別委員会の理事懇談会が開かれ、政府から被害の状況やこれまでの対応などについて聴き取りました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198181000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-e9f89cf80b31'
   data-themes='政治・政策'
   data-lang='ja'
@@ -3617,6 +4069,40 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>参政 神谷代表 核兵器めぐる議論 “タブー視せずに”</h3><div class='summary'>核兵器をめぐる議論について、参政党の神谷代表は広島市で記者団に対し、国際状況が変化する中、タブー視せずに行うことが重要だという認識を示しました。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015197661000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c660f34121ab'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c660f34121ab')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>食料品消費税減税 政府が基本方針決定 来年4月から2年間1％に</h3><div class='summary'>食料品の消費税減税について、政府は、5日の臨時閣議で、来年4月から2年間、税率を1％に引き下げるなどとした基本方針を決定しました。決定された基本方針では、中低所得の人などの税や社会保険料の負担軽減を図っていく必要性などとともに、今後の減税や給付措置の進め方が明記されています。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015197191000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-6ffd0a4d5c1a'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='bullish'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-6ffd0a4d5c1a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>福岡 正副議長ポストめぐる問題 県議会が第三者委設置を決定</h3><div class='summary'>福岡県議会は、正副議長ポストをめぐり、金銭授受があったと指摘されている問題について、日本弁護士連合会のガイドラインに基づく第三者委員会を設置して事実関係を調査することを決めました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015197401000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-b88378834b76'
@@ -3670,6 +4156,74 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015196581000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-84058ef1065e'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='bullish'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-84058ef1065e')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>福岡県議会 藏内議長 第三者委員会設置し調査の意向を固める</h3><div class='summary'>福岡県議会の正副議長ポストをめぐり、金銭授受があったと指摘されている問題で、藏内勇夫議長は日本弁護士連合会のガイドラインに基づく第三者委員会を設置して事実関係を調査する意向を固め、5日、県議会の主要な会派に説明する方針です。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015196751000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-8417c61a8a39'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8417c61a8a39')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>熊本地震 7日にも「激甚災害」指定を閣議決定へ調整 政府</h3><div class='summary'>今回の熊本地震について、政府は今週7日にも「激甚災害」への指定を閣議決定する方向で調整を進めています。「激甚災害」への指定で国が復旧にかかる費用を支援することになり、政府は、被災地の迅速な復旧につなげたい考えです。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015196471000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-179e755b55f3'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-179e755b55f3')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>高市首相 “消費税減税 来月税制大綱決定し法案提出に万全を”</h3><div class='summary'>食料品の消費税減税をめぐって、高市総理大臣は、自民党の役員会で2027年4月から2年間、1％に引き下げるなどとした方針に沿って制度設計を進め、9月には税制改正大綱をとりまとめ、必要な法案の臨時国会への提出に向けて万全を期すよう指示しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195701000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-4fa918503abd'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4fa918503abd')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>外国人の永住許可 世帯年収が日本人の平均上回る水準かを考慮</h3><div class='summary'>政府は外国人の永住許可の判断を適切に行っていくため、審査の要件を具体化するガイドラインの改定案をまとめました。収入については世帯年収が日本人の平均を上回る水準に継続して達しているかを考慮するなどとしています。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195731000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-9777abcb79d1'
   data-themes='政治・政策'
   data-lang='ja'
@@ -3704,6 +4258,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195671000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-a33678273f68'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a33678273f68')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>熊本地震 プッシュ型支援進める 予備費で予算確保も 政府</h3><div class='summary'>今回の地震は4日で発生から1週間となります。政府は猛暑の中、避難生活の長期化も見込まれるとして、引き続きプッシュ型で飲料水や簡易型のクーラーなどの物資を被災地に届けるとともに、4日に今年度予算の予備費の使用を決定し、必要な予算を確保することにしています。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195331000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-bc21116339a1'
   data-themes='政治・政策'
   data-lang='ja'
@@ -3719,6 +4290,142 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>食料品の消費税減税 5日にも閣議決定したい考え 政府</h3><div class='summary'>食料品の消費税率を来年4月から2年間、1％に引き下げるなどとした政府の基本方針案について、自民党の合同会議は対応を小野寺税制調査会長に一任しました。政府は5日にも閣議で決定したい考えで、減税の具体的な制度設計を急ぐ方針です。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195321000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c2d79e1e407b'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='neutral'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c2d79e1e407b')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>福岡 自民党県議団会長 パーティーめぐる発言で会長辞任の意向</h3><div class='summary'>今回の熊本地震が発生した直後の先月28日の夜に、政治資金パーティーを開催し、その後「やってよかった」などと発言した、福岡県議会の最大会派、自民党県議団の松尾統章会長は「私の発言で多くの方に不快な思いをさせた」などと述べ、会長の職を辞任する意向を明らかにしました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015195271000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-0aef55d9c2a4'
+  data-themes='政治・政策'
+  data-lang='ja'
+  data-score='2'
+  data-source='NHK 政治'
+  data-sentiment='bullish'
+  data-importance='breed_adoption'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-0aef55d9c2a4')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>消費税減税 自民合同会議 賛否両論も税調会長に対応一任</h3><div class='summary'>食料品の消費税減税をめぐり、自民党は税制調査会などの合同会議を開き、来年4月から2年間、税率を1％に引き下げるなどとした政府の基本方針案について意見を交わしました。賛否両論が出ましたが、最終的に今後の対応を小野寺税制調査会長に一任しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015194991000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-e07492ce55f1'
+  data-themes='テクノロジー'
+  data-lang='ja'
+  data-score='2'
+  data-source='ITmedia NEWS'
+  data-sentiment='bullish'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-e07492ce55f1')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>ChatGPT Plus、AIエージェント「dot」へのメールでの仕事依頼が可能に 読み上げ音声も改善</h3><div class='summary'>OpenAIは、ChatGPTのAIエージェント「dot」のメール機能を「ChatGPT Plus」にも段階的に提供すると発表した。専用メールアドレス宛てに転送やCCで仕事を依頼でき、代理で第三者へのメール送信も可能だ。あわせて回答の「読み上げ」音声の改善も発表し、2027年1月5日に旧音声を終了する。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/16/2000004074/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-1c3ac1a36638'
+  data-themes='市場・ビジネス'
+  data-lang='ja'
+  data-score='2'
+  data-source='ITmedia NEWS'
+  data-sentiment='bullish'
+  data-importance='food_recall'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1c3ac1a36638')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>「年賀状離れ」加速か 2027年は企業の約7割が「出さない」 個人情報リスク懸念も</h3><div class='summary'>東京商工リサーチが4935社を対象に実施した調査で、2027年の年賀状を出す企業は32.6％、出さない理由は「必要性を感じないから」（54.3％）が最多だった。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/16/2000004073/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-cf1534f204a0'
+  data-themes='テクノロジー'
+  data-lang='ja'
+  data-score='2'
+  data-source='ITmedia NEWS'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-cf1534f204a0')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>プログラミング経験ゼロの税理士がAIで業務ツール自作 待っていたのは月100時間の“保守地獄” ……一体何が起きた？</h3><div class='summary'>プログラミング未経験の税理士がAIで記帳ツールを約1カ月で自作した。稼働後は不具合が相次ぎ、7月だけで修正や改善に約100時間。“保守地獄”に陥っても手入力に戻らなかった理由と立て直しの過程を聞いた。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/16/2000004051/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-0be8ff2d489d'
+  data-themes='テクノロジー'
+  data-lang='ja'
+  data-score='2'
+  data-source='ITmedia NEWS'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-0be8ff2d489d')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>セキュリティ対策で通販サイト閉店→全面刷新へ ホームセンターのDCM「現行システムは老朽化」</h3><div class='summary'>「現行システムの老朽化および将来的なセキュリティ基準のさらなる高度化に対応する」ため、新サイトに刷新する。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/16/2000004071/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-ff680a88c34f'
+  data-themes='テクノロジー'
+  data-lang='ja'
+  data-score='2'
+  data-source='ITmedia NEWS'
+  data-sentiment='bullish'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-ff680a88c34f')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>Google、Mac版「Gemini」のPC操作自動化機能「computer use」を日本でも無料提供開始</h3><div class='summary'>Googleは、デスクトップ版「Gemini」アプリの複数の新機能を発表した。Mac版ではPC操作自動化機能「computer use」を日本の無料ユーザーにも英語で開放するほか、米国向けにApple純正アプリ連携を追加。Windows版には「Alt＋G」で呼び出せるミニチャットやウィンドウ共有などを導入する。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/16/2000004070/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-a6f81372f68a'
+  data-themes='市場・ビジネス'
+  data-lang='ja'
+  data-score='2'
+  data-source='ITmedia NEWS'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a6f81372f68a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>漏えいした個人情報はどこへ？ ダークウェブで出回る日本のデータ、攻撃はより悪質に 専門家が警鐘</h3><div class='summary'>ノートンライフロックは12月15日、メディア向けセミナーを開き、漏えいした個人情報や企業の内部文書がダークウェブで出回る実態を、米国から来日した専門家のライブデモで示した。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/16/2000004069/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-b7e9a41a036f'
@@ -4161,59 +4868,8 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>「イラストAC」運営会社に不正アクセス、クリエイターの個人情報漏えい 休止1週間、再開めどたたず</h3><div class='summary'>漏洩した可能性がある情報には、イラストレーター100人のメールアドレスや、「動画AC」クリエイターの本人確認書類画像3人分などが含まれているという。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/11/2000003954/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-aac1d619265c'
-  data-themes='テクノロジー'
-  data-lang='ja'
-  data-score='2'
-  data-source='ITmedia NEWS'
-  data-sentiment='bullish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-aac1d619265c')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>グーグルマップの悪質口コミに140万円の賠償命令 投稿者特定の調査費用を全額認定</h3><div class='summary'>飼い猫の検査費に不満を抱いた母子が2023年9月にグーグルマップへ投稿した口コミを巡る訴訟で、大阪地裁は慰謝料計70万円に加え、投稿者特定の調査費用約60万円の全額を損害と認めた。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/11/2000003947/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-881ae0eb3803'
-  data-themes='テクノロジー'
-  data-lang='ja'
-  data-score='2'
-  data-source='ITmedia NEWS'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-881ae0eb3803')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>GMO系「あんしんWPサーバー」不正アクセス、顧客のデータベースなど漏えい 管理者権限奪われる</h3><div class='summary'>一部の顧客のWebサイトに不正なプログラムが設置され、サーバの管理者権限を取得されたことで、顧客情報を含むデータが外部に持ち出されたことが判明した。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/11/2000003945/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-2792799780a4'
-  data-themes='スポーツ'
-  data-lang='ja'
-  data-score='2'
-  data-source='ITmedia NEWS'
-  data-sentiment='bullish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-2792799780a4')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>サッカー協会アプリ、約250万件に漏えいのおそれ 退会者の顔写真も──JFA「保持期間は定めておらず」</h3><div class='summary'>日本サッカー協会（JFA）は12月9日、公式アプリ「JFA Passport」への不正アクセスを巡り、JFA ID会員の情報約250万件に漏えいのおそれがあると発表した。ITmedia NEWSの取材に対し、退会者の顔写真などの情報を、保持期間を定めずに残していると回答した。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/11/2000003944/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article></div>
-</div><footer>Smart News Viewer — Generated at 2026-12-16 11:10</footer></body></html>
+</div><footer>Smart News Viewer — Generated at 2026-12-16 14:33</footer></body></html>
 <script>
 var pageLang = 'en';
 function setPageLang(lang) {
