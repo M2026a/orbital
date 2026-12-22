@@ -121,7 +121,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='top'>
     <div class='title'>
       <h1>Smart News Viewer <span style='font-weight:400;color:var(--muted);font-size:16px'>｜ 国内外ニュースを横断収集し、重要トピックを一目で把握</span></h1>
-      <div class='sub'>更新日時：2026-12-22 05:46</div>
+      <div class='sub'>更新日時：2026-12-22 09:15</div>
     </div>
     <div class='right-controls'>
       <button class='page-lang-btn active' id='btnPageEN' onclick="setPageLang('en')">English</button>
@@ -145,7 +145,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='cb-card'>
   <div class='cb-name'>BBC Global</div>
   <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>海外総合ニュース</div>
-  <div class='cb-count'>35</div>
+  <div class='cb-count'>36</div>
   <div style='color:var(--muted);font-size:11px'>件の記事</div>
   <div class='cb-recent'>最新: </div>
 </div>
@@ -159,7 +159,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='cb-card'>
   <div class='cb-name'>NHK 政治</div>
   <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>国内の政治・政策</div>
-  <div class='cb-count'>64</div>
+  <div class='cb-count'>24</div>
   <div style='color:var(--muted);font-size:11px'>件の記事</div>
   <div class='cb-recent'>最新: </div>
 </div>
@@ -180,14 +180,14 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='cb-card'>
   <div class='cb-name'>NASA News</div>
   <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>科学・宇宙</div>
-  <div class='cb-count'>10</div>
+  <div class='cb-count'>0</div>
   <div style='color:var(--muted);font-size:11px'>件の記事</div>
-  <div class='cb-recent'>最新: </div>
+  <div class='cb-recent'>最新: 記事なし</div>
 </div>
 <div class='cb-card'>
   <div class='cb-name'>BBC Sport</div>
   <div style='color:var(--muted);font-size:12px;margin-bottom:8px'>スポーツ</div>
-  <div class='cb-count'>67</div>
+  <div class='cb-count'>66</div>
   <div style='color:var(--muted);font-size:11px'>件の記事</div>
   <div class='cb-recent'>最新: </div>
 </div></div>
@@ -267,30 +267,8 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   if(sb) sb.addEventListener('input',function(){search=this.value; apply();});
 })();
 </script>
-  <div style='margin-bottom:12px;font-weight:700;font-size:15px'>注目ソース関連記事（<span id='cbCount'>252</span>件）</div>
+  <div style='margin-bottom:12px;font-weight:700;font-size:15px'>注目ソース関連記事（<span id='cbCount'>202</span>件）</div>
   <div class='grid' id='cbGrid'>
-<article class='card item-card'
-  data-cardid='item-b96bf259c6a1'
-  data-themes='総合・国際|政治・政策'
-  data-lang='en'
-  data-score='5'
-  data-source='BBC World'
-  data-sentiment='bullish'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-b96bf259c6a1')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>UK warns Saudi Arabia that diplomats must obey law after report two fled country</h3><div class='summary'>The Sun on Sunday reports the two diplomats fled the UK after allegations of rape from two women in London.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>英国はサウジアラビアに対し、2人が国外逃亡したとの報告を受け、外交官は法律に従わなければならないと警告</h3><div class='summary'>サン・オン・サンデー紙は、ロンドンで女性２人から強姦された疑いを受け、外交官２人が英国から逃亡したと報じた。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cw98859qnl0do?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
 <article class='card item-card'
   data-cardid='item-90c5b0b4496a'
   data-themes='総合・国際'
@@ -356,28 +334,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>OpenAIは「複雑さ」がAIの速度制限につながる可能性があると考えている - 研究者らはいくつかの盲点に気づいている</h3><div class='summary'>Perplexity は、フロンティア AI モデルの機能を正確に測定する方法を提供しますが、それは思っているほど簡単ではありません。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-80b55bc7f09f'
-  data-themes='テクノロジー|科学'
-  data-lang='en'
-  data-score='5'
-  data-source='TechCrunch'
-  data-sentiment='bullish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-80b55bc7f09f')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?</h3><div class='summary'>Anthropic said, &quot;We expect this approach to be unpopular.&quot;</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Anthropic が AI 研究を制限しているのは安全のためでしょうか、それとも競合他社を「ひざまずく」ためなのでしょうか?</h3><div class='summary'>アンスロピック氏は、「このアプローチは不評になるだろうと予想している」と述べた。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-068e56dca005'
@@ -446,28 +402,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/videos/cvgll2n49dwyo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-751a087deb5c'
-  data-themes='総合・国際'
-  data-lang='en'
-  data-score='5'
-  data-source='BBC Sport'
-  data-sentiment='bearish'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-751a087deb5c')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Four festive derbies key for Welsh URC prospects</h3><div class='summary'>Festive derbies will go a long way towards determining United Rugby Championship targets for Cardiff, Dragons, Ospreys and Scarlets.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>ウェールズのURC候補にとって鍵となる4つのお祭りダービー</h3><div class='summary'>フェスティバルダービーは、カーディフ、ドラゴンズ、オスプレイズ、スカーレッツのユナイテッド・ラグビー・チャンピオンシップの目標を決定するのに大いに役立つだろう。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/rugby-union/articles/cknvvy535y0qo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-e8f61ca179fb'
   data-themes='政治・政策|テクノロジー'
   data-lang='en'
@@ -488,116 +422,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>Tribe は選択決定を作成しましたか? SA-イングランドの選手評価</h3><div class='summary'>アサ・トライブは南アフリカとの最初のテスト当日の朝にイングランドチームに加わったばかりだったが、2回の印象的で落ち着いたノックがスティーブン・フレミングとジョー・ルートに決断を与えたのかもしれない。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/sport/cricket/articles/cmz773q30djlo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-bad2b9c3b348'
-  data-themes='科学|スポーツ'
-  data-lang='en'
-  data-score='5'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-bad2b9c3b348')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>SpaceX Super Heavy Booster Heads to Launch Pad</h3><div class='summary'>SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The first Super Heavy booster to arrive in Florida is being moved to the pad for prelaunch testing ahead of the first Starship launch from Kennedy. Spac</div></div>
-<div class='lang-pane lang-ja hidden'><h3>SpaceXの超重量ブースターが発射台へ向かう</h3><div class='summary'>SpaceXの超重量ブースター24は、2026年12月17日木曜日、フロリダ州のNASAケネディ宇宙センターで打ち上げコンプレックス39Aへ輸送中に見られる。フロリダに到着した最初のスーパーヘビーブースターは、ケネディからの最初のスターシップ打ち上げに先立って、打ち上げ前テストのためにパッドに移動されています。スパク</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-d10e4877e4ae'
-  data-themes='総合・国際|科学'
-  data-lang='en'
-  data-score='5'
-  data-source='NASA News'
-  data-sentiment='bearish'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-d10e4877e4ae')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>NASA’s Hubble Data Helps Crack Egg-Shaped Dwarf Planet’s Interior</h3><div class='summary'>Haumea is a tough egg to crack, but data collected by Hubble is helping unscramble some of this dwarf planet’s perplexing nature.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>NASA のハッブル データが卵型の準惑星の内部を解明するのに役立つ</h3><div class='summary'>ハウメアは割るのが難しい卵ですが、ハッブルによって収集されたデータは、この準惑星の複雑な性質の一部を解明するのに役立ちます。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-c681f3ba213d'
-  data-themes='テクノロジー|科学|文化・エンタメ'
-  data-lang='en'
-  data-score='5'
-  data-source='NASA News'
-  data-sentiment='bullish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-c681f3ba213d')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Space Technology Early Stage Innovations Smallsat Technology Partnerships Released</h3><div class='summary'>The National Aeronautics and Space Administration (NASA) Headquarters has released the solicitation Early Stage Innovations – SmallSat Technology Partnerships (ESI26-STP), as an appendix to the Research and Technology Mission Directorate (RTMD) umbrella NASA Research Announcement (NRA) titled &quot;Space</div></div>
-<div class='lang-pane lang-ja hidden'><h3>宇宙技術の初期段階のイノベーション小型衛星技術パートナーシップを発表</h3><div class='summary'>アメリカ航空宇宙局 (NASA) 本部は、研究技術ミッション局 (RTMD) の傘下である NASA 研究発表 (NRA) の付録として、「宇宙」と題した募集初期段階イノベーション – SmallSat 技術パートナーシップ (ESI26-STP) を発表しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-179285670a9e'
-  data-themes='テクノロジー|科学|文化・エンタメ'
-  data-lang='en'
-  data-score='5'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-179285670a9e')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>NASA-Supported Mission to Test Cryogenic Propellant Technologies</h3><div class='summary'>An upcoming launch from New Zealand will carry a NASA-supported payload designed to advance the propulsion technologies needed for deep space exploration. Known as the Liquid Oxygen Flight Demonstration (LOXSAT), the payload will test multiple cryogenic, or super-cold, fluid management technologies </div></div>
-<div class='lang-pane lang-ja hidden'><h3>NASAが支援する極低温推進剤技術のテストミッション</h3><div class='summary'>ニュージーランドからの今後の打ち上げでは、深宇宙探査に必要な推進技術を進歩させるために設計されたNASA支援のペイロードが搭載される予定です。液体酸素飛行デモンストレーション (LOXSAT) として知られるこのペイロードは、複数の極低温または超低温の流体管理技術をテストします。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-22ff1e0b7122'
-  data-themes='総合・国際|テクノロジー|科学|文化・エンタメ'
-  data-lang='en'
-  data-score='5'
-  data-source='NASA News'
-  data-sentiment='bullish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-22ff1e0b7122')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>NASA Takes Quantum Communications to Skies</h3><div class='summary'>In a first for U.S. researchers, NASA experts sent individual particles of light between an aircraft and a ground station, advancing research aimed to help create a future of secure, quantum communications. This research, recently conducted at NASA’s Glenn Research Center in Cleveland, marks an init</div></div>
-<div class='lang-pane lang-ja hidden'><h3>NASA、量子通信を空へ</h3><div class='summary'>米国の研究者にとって初めての試みとして、NASA の専門家は航空機と地上局の間に個々の光の粒子を送り、安全な量子通信の未来を築くことを目的とした研究を進めました。この研究は、クリーブランドにある NASA のグレン研究センターで最近行われたもので、</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/aeronautics/quantum-communications-first/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-edb6ac16f705'
@@ -651,23 +475,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198101000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-580a13f529e0'
-  data-themes='政治・政策|市場・ビジネス'
-  data-lang='ja'
-  data-score='5'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='food_recall'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-580a13f529e0')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>高市首相「強い経済」実現と財政持続可能性は両立可能</h3><div class='summary'>高市総理大臣は、経団連の筒井会長と会談し、今後の経済財政政策をめぐり、国内投資の強化を通じた「強い経済」の実現と財政の持続可能性は両立できるという認識を示しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015197231000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-a909dd97e921'
   data-themes='テクノロジー'
   data-lang='ja'
@@ -685,23 +492,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195931000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-8f94a7de516f'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='5'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8f94a7de516f')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>「まんじゅうや」の票は有効？ 茨城 神栖市長選の裁判始まる</h3><div class='summary'>茨城県神栖市の市長選挙で、「まんじゅうや」などと書かれた票が有効と認められず、当選を無効とする裁決を受けた木内敏之市長が、県選挙管理委員会に対して取り消しを求めている裁判が始まり、県側は「本名に代わる通称とは認められない」として争う姿勢を示しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015196001000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-627182c9e4f1'
   data-themes='総合・国際|政治・政策'
   data-lang='ja'
@@ -717,6 +507,40 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>激動の政治・外交 記者たちが見た舞台裏</h3><div class='summary'>衆議院選挙、中道改革連合の結成、日米首脳会談など、ことしに入って政治や外交の動きが激しさを増しました。激動のことし前半の政治を、担当記者たちが振り返ります。（ニュースーン 8月3日(月)放送）</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score5'>★5</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015192911000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-32e40c307814'
+  data-themes='市場・ビジネス|テクノロジー|科学'
+  data-lang='ja'
+  data-score='5'
+  data-source='ITmedia NEWS'
+  data-sentiment='bullish'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-32e40c307814')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>OpenAI、最先端AIモデルを企業や研究機関に先行提供する「Voyager」始動 第1弾は「GPT-Ada」</h3><div class='summary'>OpenAIは、一般公開前の最先端AIモデルを企業や研究機関に先行提供し共同開発する新プログラム「OpenAI Voyager」を発表した。第1弾として、同社内で既に活用している新モデル「GPT-Ada」を提供し、GitHub Copilotでも一部法人向けに非公開プレビューを開始。AMDやShopify、マツダなどの活用事例も紹介した。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/22/2000004267/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-74d0eebed22a'
+  data-themes='市場・ビジネス|テクノロジー|科学'
+  data-lang='ja'
+  data-score='5'
+  data-source='ITmedia NEWS'
+  data-sentiment='bullish'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-74d0eebed22a')">既読</button></div>
+  </div>
+  <div class='lang-pane lang-ja'><h3>OpenAI、新AIモデル「GPT-Ada」発表 半導体設計から宇宙物理学、3Dゲーム開発まで</h3><div class='summary'>OpenAIは、「OpenAI Voyager」第1弾の新AIモデル「GPT-Ada」を発表した。半導体設計やソフト開発、ロボット制御、3Dゲーム制作、物理学研究などで高い性能を示し、複数分野で「GPT-6.3 Astra」を上回る。現時点では一般公開せず、審査を通過した企業や研究機関に限定提供する。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score5'>★5</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/22/2000004269/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-8226fd274e1a'
@@ -838,6 +662,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/18/2000004079/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-ed433e02a7e7'
+  data-themes='政治・政策|テクノロジー'
+  data-lang='en'
+  data-score='4'
+  data-source='BBC World'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-ed433e02a7e7')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>US Congress passes AI chip export restrictions in wake of Nvidia scandal</h3><div class='summary'>Lawmakers have been increasingly concerned in recent weeks about the US maintaining its edge over China in the battle for chip technology.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>US Congress passes AI chip export restrictions in wake of Nvidia scandal</h3><div class='summary'>Lawmakers have been increasingly concerned in recent weeks about the US maintaining its edge over China in the battle for chip technology.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-5915833d29a6'
   data-themes='テクノロジー'
   data-lang='en'
@@ -898,76 +744,10 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <button class='read-btn' onclick="markRead(this,'item-1afeb26de7cd')">既読</button>
 </div>
   </div>
-  <div class='lang-pane lang-en'><h3>Earendil releases Pi Roam, an open source agentic operating system</h3><div class='summary'>Earendil, the makers of the coding harness Pi, have raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>Earendil がオープンソースのエージェント オペレーティング システムである Pi Roam をリリース</h3><div class='summary'>コーディング ハーネス Pi のメーカーである Earendil は、シード資金で 2,500 万ドルを調達し、オープンソースのエージェント オペレーティング システムである Pi Roam を立ち上げました。</div></div>
+  <div class='lang-pane lang-en'><h3>Earendil releases Pi Roam, an open source agentic operating system</h3><div class='summary'>Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Earendil releases Pi Roam, an open source agentic operating system</h3><div class='summary'>Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-c75d6f11b430'
-  data-themes='市場・ビジネス|テクノロジー|スポーツ'
-  data-lang='en'
-  data-score='4'
-  data-source='TechCrunch'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-c75d6f11b430')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>TechCrunch Mobility: From a beer run to a driverless truck business</h3><div class='summary'>Welcome back to TechCrunch Mobility, your hub for the future of transportation and, now more than ever, the role AI is playing in it.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>TechCrunch モビリティ: ビール販売から無人トラック ビジネスまで</h3><div class='summary'>TechCrunch Mobility へようこそ。未来の交通機関、そしてその中で AI がこれまで以上に重要な役割を果たしているハブです。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='https://techcrunch.com/2026/12/20/techcrunch-mobility-from-a-beer-run-to-a-driverless-truck-business/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-1ff1f6219ebb'
-  data-themes='総合・国際|テクノロジー|科学|文化・エンタメ'
-  data-lang='en'
-  data-score='4'
-  data-source='TechCrunch'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-1ff1f6219ebb')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld</h3><div class='summary'>Martin Casado has gone so all-in on AI that he&#x27;s building a persistent world inspired by Westworld, and he&#x27;s turned his house over to Grokbot and letting it build a &quot;Weird Science&quot; home.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>a16z の Martin Casado は AI で大成功し、独自の Westworld を構築しています</h3><div class='summary'>Martin Casado は AI に全力を尽くし、Westworld からインスピレーションを得た永続的な世界を構築しており、自宅を Grokbot に引き渡して「奇妙な科学」の家を構築させています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-263b2e8ccf6f'
-  data-themes='市場・ビジネス|テクノロジー|文化・エンタメ'
-  data-lang='en'
-  data-score='4'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-263b2e8ccf6f')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data</h3><div class='summary'>Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data The development of a fleet of new aircraft that target the Advanced Air Mobility market is challenging from many perspectives. One of these challenges is that the existing design tools are not fully validated for multi-rotor vertical takeoff and lan</div></div>
-<div class='lang-pane lang-ja hidden'><h3>ティルトウィングテストリグテスト1 (TWTR1) パフォーマンスデータ</h3><div class='summary'>ティルトウィング テスト リグ テスト 1 (TWTR1) のパフォーマンス データ Advanced Air Mobility 市場をターゲットとした新しい航空機の開発は、多くの観点から困難です。これらの課題の 1 つは、既存の設計ツールがマルチローター垂直離陸と LAN に関して完全に検証されていないことです。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-19ceea6a7f1d'
@@ -985,40 +765,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>韓国調査船が竹島周辺EEZ内で海洋調査か 日本政府が抗議</h3><div class='summary'>島根県の竹島西方の日本の排他的経済水域内で、韓国の調査船が日本側の同意を得ずに海洋調査とみられる活動を行っていることが確認され、政府は外交ルートを通じて韓国側に強く抗議しました。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015199831000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-ea77df4088e4'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='4'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-ea77df4088e4')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>子どもSNS利用規制 法案提出に向け年末めどに方針を 高市首相</h3><div class='summary'>子どものSNS利用をめぐって規制に向けた動きが各国で広がる中、高市総理大臣は黄川田こども政策担当大臣に対し、来年の通常国会に必要な法案を提出するため、年末をめどに方針をまとめるよう指示しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199571000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-00c9357792ae'
-  data-themes='政治・政策|市場・ビジネス'
-  data-lang='ja'
-  data-score='4'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='food_recall'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-00c9357792ae')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>将来的な外国人受け入れあり方を議論 政府の有識者会議初会合</h3><div class='summary'>外国人の受け入れのあり方を検討する有識者会議が初めて開かれ、政府が今年度中にまとめる基本方針に反映させるため、在留外国人の増加が経済や社会保障制度に与える影響などを議論していくことになりました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199421000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-af3e822839c7'
@@ -1070,28 +816,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>子供のSNS、年齢制限見送り 事業者に確認義務付け 「ガチャ課金」も規制へ こども庁</h3><div class='summary'>こども家庭庁の有識者会議は12月18日、子供のSNS利用を巡り、リスク評価や安全対策の公表を運営事業者に義務付け、重大な違反には罰金などの罰則を設ける報告書案を示した。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score4'>★4</span></div>
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/18/2000004176/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-09f5498a26ef'
-  data-themes='政治・政策|テクノロジー'
-  data-lang='en'
-  data-score='3'
-  data-source='BBC World'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-09f5498a26ef')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>China vows measures against US laws to restrict AI chip exports</h3><div class='summary'>It comes after Nvidia&#x27;s Jensen Huang was grilled by Congress about whether he knew chips were being smuggled into China.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>中国、AIチップの輸出を制限する米国の法律に対抗する措置を誓約</h3><div class='summary'>これは、エヌビディアのジェンセン・ファン氏が、チップが中国に密輸されていることを知っていたかどうかについて議会から追及されたことを受けてのことだった。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-dff56b1f2913'
@@ -1226,6 +950,72 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-5224544e093a'
+  data-themes='テクノロジー'
+  data-lang='en'
+  data-score='3'
+  data-source='TechCrunch'
+  data-sentiment='bearish'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-5224544e093a')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it</h3><div class='summary'>In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it</h3><div class='summary'>In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-4ff1408e3682'
+  data-themes='テクノロジー|文化・エンタメ'
+  data-lang='en'
+  data-score='3'
+  data-source='TechCrunch'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-4ff1408e3682')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Less diligence, smaller stakes — how VC has changed in the last decade</h3><div class='summary'>VCs are moving faster and doing less homework than they did a decade ago, and they&#x27;re settling for much smaller slices of startups, though even a sliver can now be worth a fortune.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Less diligence, smaller stakes — how VC has changed in the last decade</h3><div class='summary'>VCs are moving faster and doing less homework than they did a decade ago, and they&#x27;re settling for much smaller slices of startups, though even a sliver can now be worth a fortune.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://techcrunch.com/2026/12/21/less-diligence-smaller-stakes-how-vc-has-changed-in-the-last-decade/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-b51d5f95f9fe'
+  data-themes='テクノロジー|文化・エンタメ'
+  data-lang='en'
+  data-score='3'
+  data-source='TechCrunch'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-b51d5f95f9fe')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Slate Auto starts production of its low-cost analog EV pickup truck</h3><div class='summary'>Slate Auto is zigging where many automakers have zagged, with a simple unpainted gray electric truck that lacks the technological bells and whistles common in modern vehicles.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Slate Auto starts production of its low-cost analog EV pickup truck</h3><div class='summary'>Slate Auto is zigging where many automakers have zagged, with a simple unpainted gray electric truck that lacks the technological bells and whistles common in modern vehicles.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://techcrunch.com/2026/12/21/slate-auto-starts-production-of-its-low-cost-analog-ev-pickup-truck/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-fcf6941f73a8'
   data-themes='市場・ビジネス|テクノロジー'
   data-lang='en'
@@ -1270,48 +1060,26 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-f91188f69e60'
-  data-themes='テクノロジー'
+  data-cardid='item-267b9dee91ae'
+  data-themes='テクノロジー|スポーツ'
   data-lang='en'
   data-score='3'
-  data-source='TechCrunch'
+  data-source='BBC Sport'
   data-sentiment='bearish'
   data-importance='training_behavior'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-f91188f69e60')">既読</button>
+  <button class='read-btn' onclick="markRead(this,'item-267b9dee91ae')">既読</button>
 </div>
   </div>
-  <div class='lang-pane lang-en'><h3>Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban</h3><div class='summary'>NYC passed a separate ban on December 12.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>キャシー・ホチョルの拒否権はニューヨーク市の監視価格禁止にとって朗報のようだ</h3><div class='summary'>ニューヨーク市は12月12日に別の禁止令を可決した。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-d833a9899808'
-  data-themes='テクノロジー|スポーツ|文化・エンタメ'
-  data-lang='en'
-  data-score='3'
-  data-source='TechCrunch'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-d833a9899808')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’</h3><div class='summary'>An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”</div></div>
-<div class='lang-pane lang-ja hidden'><h3>FAAの内部告発者、AIの導入により航空管制官は「混乱しイライラ」していると語る</h3><div class='summary'>米連邦航空局の航空管制官は、SMARTシステムと呼ばれるAIツールの「性急な統合」により同僚が「混乱し、不満を感じている」と述べた。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <div class='lang-pane lang-en'><h3>Man City appeal hearing concludes with outcome expected in January</h3><div class='summary'>Manchester City&#x27;s appeal hearing against an independent commission&#x27;s verdict that they breached Premier League financial rules concludes, with the outcome expected by the end of January.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Man City appeal hearing concludes with outcome expected in January</h3><div class='summary'>Manchester City&#x27;s appeal hearing against an independent commission&#x27;s verdict that they breached Premier League financial rules concludes, with the outcome expected by the end of January.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bearish'>注意</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/cwlyyn435g1xo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-f89e03343258'
@@ -1336,28 +1104,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/darts/articles/c8lyywrkxzz3o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-c94db7752f2c'
-  data-themes='総合・国際|文化・エンタメ'
-  data-lang='en'
-  data-score='3'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-c94db7752f2c')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Pizza delivery driver Gawlas makes slice of darts history</h3><div class='summary'>Part-time pizza delivery driver Adam Gawlas makes history as he becomes the first player from the Czech Republic to reach the third round of the PDC World Championship.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>ピザ配達ドライバーのガウラスがダーツの歴史に一片を刻む</h3><div class='summary'>パートタイムのピザ配達ドライバーであるアダム ガウラスは、PDC 世界選手権の第 3 ラウンドに進出した最初のチェコ共和国選手となり、歴史に名を刻みました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/darts/articles/ck4ggl3r5209o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-4357c31beb3c'
   data-themes='テクノロジー|スポーツ'
   data-lang='en'
@@ -1378,28 +1124,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>ストークスがコルカタ・ナイトライダーズのキャプテンに任命</h3><div class='summary'>コルカタ・ナイト・ライダーズは、2027年インディアン・プレミアリーグのキャプテンに元イングランド代表キャプテンのベン・ストークスを指名した。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/sport/cricket/articles/c6p99rexd8kvo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-ec3a647b6735'
-  data-themes='テクノロジー|スポーツ'
-  data-lang='en'
-  data-score='3'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-ec3a647b6735')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Sale set sail, Itoje&#x27;s retro role and a dual-sport draw - Prem talking points</h3><div class='summary'>An action-packed round of Prem Rugby has tightened up the top-four race and thrown up some stellar scores.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>セールの船出、イトジェのレトロな役割と二種目での引き分け - プレームの話のポイント</h3><div class='summary'>プレームラグビーのアクション満載のラウンドは、トップ 4 争いを緊迫させ、いくつかの輝かしいスコアを生み出しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/rugby-union/articles/c9p881lynx65o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-c6c2522a8101'
@@ -1424,26 +1148,26 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/videos/cm4ggdll5g5do?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-42cab3f194bb'
-  data-themes='総合・国際|スポーツ|文化・エンタメ'
+  data-cardid='item-ec3a647b6735'
+  data-themes='テクノロジー|スポーツ'
   data-lang='en'
   data-score='3'
   data-source='BBC Sport'
   data-sentiment='neutral'
-  data-importance='health_alert'
+  data-importance='training_behavior'
   data-isnew='false'>
   <div class='card-top'>
     <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-42cab3f194bb')">既読</button>
+  <button class='read-btn' onclick="markRead(this,'item-ec3a647b6735')">既読</button>
 </div>
   </div>
-  <div class='lang-pane lang-en'><h3>Price to sit out 2027 Premier League Darts</h3><div class='summary'>World number three Gerwyn Price rules himself out of competing in the 2027 Premier League Darts.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>欠席の代償 2027 プレミアリーグ ダーツ</h3><div class='summary'>世界ランキング3位のガーウィン・プライスは、2027年のプレミアリーグ・ダーツへの出場を辞退する。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/darts/articles/ckgjjvq7pq44o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <div class='lang-pane lang-en'><h3>Sale set sail, Itoje&#x27;s retro role and a dual-sport draw - Prem talking points</h3><div class='summary'>An action-packed round of Prem Rugby has tightened up the top-four race and thrown up some stellar scores.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>セールの船出、イトジェのレトロな役割と二種目での引き分け - プレームの話のポイント</h3><div class='summary'>プレームラグビーのアクション満載のラウンドは、トップ 4 争いを緊迫させ、いくつかの輝かしいスコアを生み出しました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/rugby-union/articles/c9p881lynx65o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-44f7a5e3e44b'
@@ -1490,6 +1214,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/videos/cqn7088ev33eo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-42cab3f194bb'
+  data-themes='総合・国際|スポーツ|文化・エンタメ'
+  data-lang='en'
+  data-score='3'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-42cab3f194bb')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Price to sit out 2027 Premier League Darts</h3><div class='summary'>World number three Gerwyn Price rules himself out of competing in the 2027 Premier League Darts.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>欠席の代償 2027 プレミアリーグ ダーツ</h3><div class='summary'>世界ランキング3位のガーウィン・プライスは、2027年のプレミアリーグ・ダーツへの出場を辞退する。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/darts/articles/ckgjjvq7pq44o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-57627b15896a'
   data-themes='スポーツ|文化・エンタメ'
   data-lang='en'
@@ -1532,28 +1278,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>「バスケットボールの試合になってしまった」－アーセナル勝利にもかかわらずアルテタは不満</h3><div class='summary'>アーセナルのミケル・アルテタ監督は、マンチェスター・ユナイテッド戦で3-2で勝利し、プレミアリーグ首位のアーセナルと6点差を回復した試合で、チームが「オープンすぎた」「大きなチャンスを逃した」と感じている。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/videos/cm0rrw1znypwo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-96503ff6ea62'
-  data-themes='総合・国際|テクノロジー'
-  data-lang='en'
-  data-score='3'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-96503ff6ea62')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Cacace overcomes spirited Ball to retain world title</h3><div class='summary'>Anthony Cacace overcomes a spirited Nick Ball to retain the WBA super-featherweight title at the O2 in Belfast.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>カカーセが元気いっぱいのボールを破り世界タイトルを保持</h3><div class='summary'>アンソニー・カカースがベルファストのO2で気迫あふれるニック・ボールを破りWBAスーパーフェザー級タイトルを保持した。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/boxing/videos/cry44yg2jdkwo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-541ba38bc5aa'
@@ -1732,94 +1456,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/american-football/articles/cm0ev1d54n52o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-4f849bbc7424'
-  data-themes='科学|文化・エンタメ'
-  data-lang='en'
-  data-score='3'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-4f849bbc7424')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>NASA Odyssey’s Final Images of Mars Show Cratered Landscape</h3><div class='summary'>For 25 years, NASA’s 2001 Mars Odyssey orbiter mapped the ice, chemical makeup, and elements of the Red Planet’s surface, providing data that scientists still use today when looking for potential landing sites. Odyssey’s mission at Mars came to an end on Dec. 7, when the spacecraft’s propellant tank</div></div>
-<div class='lang-pane lang-ja hidden'><h3>NASA オデッセイの火星の最終画像にはクレーターのある風景が示されている</h3><div class='summary'>NASA の 2001 年マーズ オデッセイ探査機は、25 年間にわたり、火星の表面の氷、化学組成、元素をマッピングし、科学者が現在も着陸候補地を探す際に使用しているデータを提供しました。オデッセイの火星でのミッションは、宇宙船の推進剤タンクが故障した12月7日に終了した。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-7ae8508f898c'
-  data-themes='科学'
-  data-lang='en'
-  data-score='3'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-7ae8508f898c')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>APOD: 2026 December 21 – NGC 1365: The Great Barred Spiral Galaxy</h3><div class='summary'>APOD Science APOD APOD: 2026 December 21 – NGC… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation w</div></div>
-<div class='lang-pane lang-ja hidden'><h3>エイポッド: 2026 年 12 月 21 日 – NGC 1365: 大棒状渦巻銀河</h3><div class='summary'>APOD サイエンス APOD APOD: 2026 年 12 月 21 日 – NGC… 今日の APOD アーカイブ 提出物 インデックス 検索 カレンダー RSS 教育 APOD について議論する 天文学 今日の写真 宇宙を発見しましょう!毎日、私たちの魅力的な宇宙の異なる画像や写真が、簡単な説明とともに紹介されます。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-8416e6bbe843'
-  data-themes='科学'
-  data-lang='en'
-  data-score='3'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-8416e6bbe843')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>APOD: 2026 December 20 – Solstice: A Year of California Sunsets</h3><div class='summary'>APOD Science APOD APOD: 2026 December 20 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation writt</div></div>
-<div class='lang-pane lang-ja hidden'><h3>エイポッド: 2026 年 12 月 20 日 – 夏至: カリフォルニアの日没の年</h3><div class='summary'>APOD 科学 APOD APOD: 2026 年 12 月 20 日 –… 今日の APOD アーカイブ 投稿 インデックス 検索 カレンダー RSS 教育 APOD について議論する 天文学 今日の写真 宇宙を発見しましょう!毎日、私たちの魅力的な宇宙の異なる画像や写真が、簡単な説明とともに紹介されます。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-e8dd35213963'
-  data-themes='科学'
-  data-lang='en'
-  data-score='3'
-  data-source='NASA News'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>NASA News</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-e8dd35213963')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>APOD: 2026 December 19 – Pinhole Panorama Solargraph</h3><div class='summary'>APOD Science APOD APOD: 2026 December 19 –… Today’s APOD Archive Submissions Index Search Calendar RSS Education About Discuss APOD Astronomy Picture of the Day Discover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation writt</div></div>
-<div class='lang-pane lang-ja hidden'><h3>APOD: 2026 年 12 月 19 日 – ピンホール パノラマ ソーラーグラフ</h3><div class='summary'>APOD 科学 APOD APOD: 2026 年 12 月 19 日 –… 今日の APOD アーカイブ 投稿 インデックス 検索 カレンダー RSS 教育 APOD について議論する 天文学 今日の写真 宇宙を発見しましょう!毎日、私たちの魅力的な宇宙の異なる画像や写真が、簡単な説明とともに紹介されます。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-a1a70bc5f2ad'
   data-themes='総合・国際|スポーツ'
   data-lang='ja'
@@ -1852,91 +1488,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>カリブ海のトリニダード・トバゴと協力推進で一致 茂木外相</h3><div class='summary'>中南米を歴訪中の茂木外務大臣は、カリブ海のトリニダード・トバゴでソバース外相と会談し、エネルギー分野を含む幅広い分野で協力を推進していくことで一致しました。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015199761000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-53aa29c6a79d'
-  data-themes='政治・政策|市場・ビジネス'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='food_recall'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-53aa29c6a79d')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>熊本地震 中小企業の復旧補助など支援パッケージ急ぐ 政府</h3><div class='summary'>今回の熊本地震を受けて政府は、被災者の生活やなりわいの再建に向けた支援パッケージのとりまとめを急ぐ方針で、中小企業や小規模事業者の施設復旧にかかる費用の補助などを検討しています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015199751000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-5a8768db9830'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-5a8768db9830')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>食料品の消費税減税 ねらいは カギを握る片山財務相に聞く</h3><div class='summary'>暮らしに関わる食料品の消費税減税。カギを握る片山財務大臣が閣議決定後、NHKのインタビューに応じました。財源は確保できるのか。足元の財務省内に反対論はないのか。ニュースウオッチ9の広内キャスターが直撃しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199621000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-8385f100add8'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='food_recall'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8385f100add8')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>6月景気動向指数が上昇 景気の基調判断「改善」を維持 内閣府</h3><div class='summary'>ことし6月の景気動向指数は、景気の現状を示す「一致指数」が118.2と、前の月を0.3ポイント上回り、内閣府は「改善を示している」という景気の基調判断を維持しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199331000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-06458bf0b508'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-06458bf0b508')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>中道・立民・公明 防災相と面会 熊本復興支援で緊急の申し入れ</h3><div class='summary'>今回の熊本地震を受けて中道改革連合、立憲民主党、公明党の幹事長らは7日、赤間防災担当大臣と面会し、緊急の申し入れを行いました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199291000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-6e44a6bc6b61'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-6e44a6bc6b61')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>拉致問題中学生サミット 解決に向けた発信を 官房長官</h3><div class='summary'>北朝鮮による拉致問題について考える「中学生サミット」が、7日、東京都内で開かれ、木原官房長官は、問題の解決に向けて若い世代に積極的に発信してもらいたいと呼びかけました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199041000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-56bd010e9a2b'
@@ -1990,57 +1541,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198431000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-b8a66d5150e5'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-b8a66d5150e5')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>福岡 県議会が3年間の海外視察費用公表 23件 計2億6000万円余</h3><div class='summary'>福岡県議会は、昨年度までの3年間に議員が行った23件の海外視察の費用を公表しました。総額は2億6000万円余りで、1件当たりの費用が最も高かったのは、議員6人が参加したスイス・フランス訪問のおよそ3000万円でした。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198301000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-42f9a88534e7'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-42f9a88534e7')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>被爆者団体と面会 “原爆症認定審査の迅速化図る” 高市首相</h3><div class='summary'>高市総理大臣は、広島市で被爆者団体の代表と面会し、被爆者の高齢化を踏まえ原爆症の認定について審査の迅速化を図る考えを伝えました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198041000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-d8c82eef6c68'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-d8c82eef6c68')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>OTC類似薬の追加負担 がん患者ら対象外に 中間とりまとめ</h3><div class='summary'>市販薬と似た成分や効能を持つ「OTC類似薬」を処方された患者に、追加負担を求める新たな仕組みをめぐり、厚生労働省の検討会は、がんや入院中の患者などを対象から外すとした中間とりまとめを示しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015197641000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-0e21c5bb16af'
   data-themes='総合・国際|政治・政策'
   data-lang='ja'
@@ -2075,108 +1575,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015196891000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-7c7eac8d8ce1'
-  data-themes='総合・国際|テクノロジー'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-7c7eac8d8ce1')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>防衛白書「新しい戦い方」に対応 防衛関係の産業基盤を強化</h3><div class='summary'>ことしの防衛白書はAIやドローンを活用した「新しい戦い方」に対応するため、防衛関係の生産・技術基盤を強化する重要性を強調しています。また、中国については、軍事力の質と量を急速に強化しており、日本と国際社会の深刻な懸念事項だと指摘しています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195621000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-a47e2eaf78e9'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a47e2eaf78e9')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>熊本地震1週間 被災地は NW9広内キャスターが現地取材</h3><div class='summary'>熊本県で最大震度7の揺れを観測した地震から1週間。いまも地震活動が活発な状態が続く現地をニュースウオッチ9の広内キャスターが取材しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015196211000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-f3b5d850f75d'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-f3b5d850f75d')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>愛知県大治町長が辞職へ 事務所の無断立ち入りで被害届受け</h3><div class='summary'>元衆議院議員の事務所に無断で立ち入ったとして、警察に被害届が出されていた愛知県大治町の鈴木康友町長が4日、辞職願を提出しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195961000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-20bfe17e8a4e'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='bullish'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-20bfe17e8a4e')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>国旗損壊処罰法 憲法学者のグループが廃止求める抗議声明発表</h3><div class='summary'>日本の国旗を損壊する行為を罰する法律が成立したことについて、憲法学者のグループが会見を開き、法律の廃止を求める抗議声明を発表しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015196151000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-fb2b5f3eed17'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-fb2b5f3eed17')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>熊本地震 今月末までの断水の完全解消を指示 高市首相</h3><div class='summary'>今回の地震で断水が続いていることについて高市総理大臣は今月末までの完全な解消に向けて全力で取り組むよう関係閣僚に指示しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195801000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-b8aea83a2073'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-b8aea83a2073')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>高市首相 広島 長崎での原爆の日の式典に出席へ</h3><div class='summary'>高市総理大臣は今月、広島市と長崎市でそれぞれ開かれる原爆の日の式典に出席することになりました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195741000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-4d2c32d7128f'
   data-themes='総合・国際|政治・政策'
   data-lang='ja'
@@ -2192,57 +1590,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>高市首相動静 8月3日</h3><div class='summary'>（高市首相動静 2026年8月3日）09:17 公邸発09:45 羽田空港着10:13 日本航空627便で同空港発11:29 熊本空港着11:35 同空港発11:39 熊本県益城町の陸上自衛隊高遊原分屯地着12:13 陸上自衛隊のヘリコプターで同所発。地震で被災した同県嘉島町の「イオンモール熊本」、同県八代市の日本製紙八代工場などを上空から視察12:55 同分屯地着。金子恭之国土交通大臣、赤間二郎防災担当大臣らと打ち合わせ13:38 同所発15:13 同県氷川町の氷川中学校着。避難所を視察15:21 氷川町の藤本一臣町長と面会。金子国土交通大臣、赤間防災担当大臣、津島淳内閣府副大臣同席（～15</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195521000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-8c25f4a6465a'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8c25f4a6465a')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>熊本地震 激甚災害に指定へ あす予備費使用閣議決定 高市首相</h3><div class='summary'>今回の熊本地震について、高市総理大臣は、国が復旧にかかる費用を支援する「激甚災害」に指定する方針を明らかにしました。また4日、200億円を超える規模の今年度予算の予備費の使用を閣議決定し、必要な予算を確保する考えを示しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015194841000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-f55e48b94f8f'
-  data-themes='政治・政策|科学'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-f55e48b94f8f')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>熊本地震 猛暑の中での災害関連死防ぐ対策を強化 政府</h3><div class='summary'>今回の地震で、政府は、猛暑の中での災害関連死を防ぐ対策を強化する必要があるとして、車中泊や在宅避難をしている人のもとを行政側から積極的に訪れ、医療や福祉につなげる支援などを進めることにしています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-theme' style='background:#00b89422;border-color:#00b894;color:#00b894'>科学</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015194451000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-72166112688a'
-  data-themes='総合・国際|政治・政策'
-  data-lang='ja'
-  data-score='3'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-72166112688a')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>消費税減税 自民党執行部 今週中の意見集約目指す</h3><div class='summary'>食料品の消費税減税をめぐり、自民党執行部は、来年4月から2年間、税率を1％に引き下げるなどとした方針について、今週中にも党内の意見集約を終えたいとしています。財政への影響に対する懸念も根強い中、財源の確保に向けた道筋などを丁寧に説明し、理解を得たい考えです。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015194461000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-735601a0d860'
@@ -2330,40 +1677,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/18/2000004169/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-941ac6feaeca'
-  data-themes='市場・ビジネス|テクノロジー'
-  data-lang='ja'
-  data-score='3'
-  data-source='ITmedia NEWS'
-  data-sentiment='bullish'
-  data-importance='food_recall'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-941ac6feaeca')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>バッファロー、外付けSSD最大6割値下げ 半導体バブルの最中になぜ？</h3><div class='summary'>バッファローが外付けSSD30製品やカードリーダー・ライター3製品の値下げを発表した、最低でも現行価格から0.9％、最高で60.1％値下げする。半導体バブルが指摘される中だが、調達環境の変化や企業努力によって価格見直しの余地が生まれたという。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/17/2000004155/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-92a3528cb2af'
-  data-themes='市場・ビジネス|テクノロジー'
-  data-lang='ja'
-  data-score='3'
-  data-source='ITmedia NEWS'
-  data-sentiment='neutral'
-  data-importance='food_recall'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-92a3528cb2af')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>伊藤忠テクノソリューションズのクラウドサービスで認証情報漏えい 顧客システムに侵入試みた形跡も</h3><div class='summary'>伊藤忠テクノソリューションズのクラウドサービス「StageCrew」で認証情報の一部が漏えいした。同じIPアドレスから契約企業の別のシステムにも侵入の試みがあり、同社は14日、サービスを全面停止した。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#e74c3c22;border-color:#e74c3c;color:#e74c3c'>市場・ビジネス</span><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-usd-weak'>市場・ビジネス</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score3'>★3</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/17/2000004154/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-60025eab87e3'
   data-themes='テクノロジー'
   data-lang='en'
@@ -2386,6 +1699,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-f59829325cb2'
+  data-themes='総合・国際'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC World'
+  data-sentiment='bullish'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-f59829325cb2')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace</h3><div class='summary'>Israel&#x27;s military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace</h3><div class='summary'>Israel&#x27;s military says it was targeting Hamas fighters in the strikes, one of which killed a child sheltering in a closed UN office building.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-5a60889dd72a'
   data-themes='テクノロジー'
   data-lang='en'
@@ -2406,28 +1741,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>アイスランドで稀に目撃されたホッキョクグマ2頭が死亡</h3><div class='summary'>警察によると、この動物たちは親子とみられ、「予測不可能な捕食者」だったため射殺されたという。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/news/articles/c5evvjwm0l7no?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-0949a9db4f96'
-  data-themes='総合・国際'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC World'
-  data-sentiment='neutral'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-0949a9db4f96')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Four Seasons singer Frankie Valli dies aged 92</h3><div class='summary'>The American singer rose to fame in the 60s and 70s and was known for hits such as Oh What a Night and Can&#x27;t Take My Eyes Off You.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>フォー・シーズンズの歌手フランキー・ヴァリさんが92歳で死去</h3><div class='summary'>このアメリカの歌手は 60 年代から 70 年代に名声を博し、「Oh What a Night」や「Can&#x27;t Take My Eyes Off You」などのヒット曲で知られていました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/c3y00rpvzy8yo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-d9c76e980aa5'
@@ -2474,6 +1787,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/news/articles/c6reed4zxn88o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-8bf83cfbca24'
+  data-themes='テクノロジー'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC World'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-8bf83cfbca24')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Why Canada is asking citizens to keep cash on hand</h3><div class='summary'>New cyber-attack preparedness guidelines in Canada have sparked a conversation on how to best be ready for possible AI-enabled attacks.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Why Canada is asking citizens to keep cash on hand</h3><div class='summary'>New cyber-attack preparedness guidelines in Canada have sparked a conversation on how to best be ready for possible AI-enabled attacks.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cm3eejk80n51o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-f228ffa6ca05'
   data-themes='総合・国際'
   data-lang='en'
@@ -2494,6 +1829,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>欧州捜査当局、セルビアによる致死的爆発の原因究明を支援</h3><div class='summary'>ユーロジャストのチームは、地元検察が妨害行為の疑いと欧州各地からのドローン攻撃を比較するのを支援する。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cvrllr2w18n0o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-0949a9db4f96'
+  data-themes='総合・国際'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC World'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-0949a9db4f96')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Four Seasons singer Frankie Valli dies aged 92</h3><div class='summary'>The American singer rose to fame in the 60s and 70s and was known for hits such as Oh What a Night and Can&#x27;t Take My Eyes Off You.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>フォー・シーズンズの歌手フランキー・ヴァリさんが92歳で死去</h3><div class='summary'>このアメリカの歌手は 60 年代から 70 年代に名声を博し、「Oh What a Night」や「Can&#x27;t Take My Eyes Off You」などのヒット曲で知られていました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/c3y00rpvzy8yo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-33aba528f739'
@@ -2848,6 +2205,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/news/videos/c68x0x8pp517o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-f7a8214c145d'
+  data-themes='テクノロジー'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC World'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-f7a8214c145d')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Hydropower project threatens one of India&#x27;s richest biodiversity hotspots</h3><div class='summary'>A push for clean energy is raising concerns over the future of forests and communities in the Western Ghats.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Hydropower project threatens one of India&#x27;s richest biodiversity hotspots</h3><div class='summary'>A push for clean energy is raising concerns over the future of forests and communities in the Western Ghats.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cqkgr84npymno?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-80c0436a2b62'
   data-themes='総合・国際'
   data-lang='en'
@@ -2870,26 +2249,48 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cw1mdmrekrjeo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-fb35042ad328'
-  data-themes='総合・国際'
+  data-cardid='item-70d01d6ab41d'
+  data-themes='テクノロジー'
   data-lang='en'
   data-score='2'
-  data-source='BBC World'
+  data-source='TechCrunch'
   data-sentiment='neutral'
-  data-importance='health_alert'
+  data-importance='training_behavior'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC World</span><span></span></div>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-fb35042ad328')">既読</button>
+  <button class='read-btn' onclick="markRead(this,'item-70d01d6ab41d')">既読</button>
 </div>
   </div>
-  <div class='lang-pane lang-en'><h3>This family share a home with young offenders - and say it&#x27;s tougher than regular prison</h3><div class='summary'>Can some young men be stopped from reoffending if they experience family life rather than prison life?</div></div>
-<div class='lang-pane lang-ja hidden'><h3>この家族は若い犯罪者たちと同居しているが、通常の刑務所よりも厳しいと言う</h3><div class='summary'>刑務所生活ではなく家庭生活を経験すれば、再犯を阻止できる若者もいるだろうか。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/cjy5x549lenro?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <div class='lang-pane lang-en'><h3>This retro-looking Bluetooth speaker from Syitren is my new favorite desktop accessory</h3><div class='summary'>Syitren&#x27;s N200 Bluetooth speaker will give your office setup a fun, early-Internet-era feel.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>This retro-looking Bluetooth speaker from Syitren is my new favorite desktop accessory</h3><div class='summary'>Syitren&#x27;s N200 Bluetooth speaker will give your office setup a fun, early-Internet-era feel.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://techcrunch.com/2026/12/21/this-retro-looking-bluetooth-speaker-from-syitren-is-my-new-favorite-desktop-accessory/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-f6c8b31ce80c'
+  data-themes='テクノロジー'
+  data-lang='en'
+  data-score='2'
+  data-source='TechCrunch'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>TechCrunch</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-f6c8b31ce80c')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>OpenAI is loosening restrictions on its models for cybersecurity pros</h3><div class='summary'>Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>OpenAI is loosening restrictions on its models for cybersecurity pros</h3><div class='summary'>Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-6de10fd07aa2'
@@ -3090,6 +2491,94 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-c94db7752f2c'
+  data-themes='総合・国際'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-c94db7752f2c')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Self, 17, wins thriller but Aspinall out of Worlds</h3><div class='summary'>Archie Self got the better of Joe Hunt as the 17-year-old marched on to round three of the PDC World Championship, but there was disappointment for Nathan Aspinall.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Self, 17, wins thriller but Aspinall out of Worlds</h3><div class='summary'>Archie Self got the better of Joe Hunt as the 17-year-old marched on to round three of the PDC World Championship, but there was disappointment for Nathan Aspinall.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/darts/articles/ck4ggl3r5209o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-6f9272983a6c'
+  data-themes='スポーツ'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-6f9272983a6c')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Alysson double helps 10-man Villa beat Chelsea to extend unbeaten run</h3><div class='summary'>Alysson scores twice as 10-man Aston Villa extend their unbeaten run to 12 Premier League games with victory over Chelsea in a dramatic match at Stamford Bridge.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Alysson double helps 10-man Villa beat Chelsea to extend unbeaten run</h3><div class='summary'>Alysson scores twice as 10-man Aston Villa extend their unbeaten run to 12 Premier League games with victory over Chelsea in a dramatic match at Stamford Bridge.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/videos/cxj05vve9lr1o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-729c20c1be21'
+  data-themes='スポーツ'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-729c20c1be21')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Who has made Troy&#x27;s Premier League team of the week?</h3><div class='summary'>After every round of Premier League matches this season, Troy Deeney gives us his team of the week. Do you agree with his choices?</div></div>
+<div class='lang-pane lang-ja hidden'><h3>トロイのプレミアリーグの今週のチームに誰が選ばれましたか?</h3><div class='summary'>今シーズンのプレミアリーグの試合が終わるたびに、トロイ・ディーニーが今週のチームを表彰します。あなたは彼の選択に同意しますか?</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/ck988582qyngo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-37a78c931615'
+  data-themes='テクノロジー'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='training_behavior'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-37a78c931615')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>&#x27;People expected us to get smashed&#x27; - Atkinson on &#x27;huge&#x27; win</h3><div class='summary'>Gus Atkinson says England&#x27;s win in the first Test against South Africa is &quot;huge&quot; after some had expected the tourists to get &quot;smashed&quot; in Johannesburg.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>「人々は我々が打ち負かされることを期待していた」－アトキンソン氏「巨大な」勝利について</h3><div class='summary'>ガス・アトキンソン氏は、ヨハネスブルグで観光客が「打ちのめされる」と予想する人もいた中、第１回テスト南アフリカ戦でのイングランドの勝利は「非常に大きい」と語った。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/cricket/articles/c39wwjej42jjo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-201743d0374f'
   data-themes='スポーツ'
   data-lang='en'
@@ -3134,28 +2623,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/cwp99rp8emgzo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-37a78c931615'
-  data-themes='テクノロジー'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-37a78c931615')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>&#x27;People expected us to get smashed&#x27; - Atkinson on &#x27;huge&#x27; win</h3><div class='summary'>Gus Atkinson says England&#x27;s win in the first Test against South Africa is &quot;huge&quot; after some had expected the tourists to get &quot;smashed&quot; in Johannesburg.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>「人々は我々が打ち負かされることを期待していた」－アトキンソン氏「巨大な」勝利について</h3><div class='summary'>ガス・アトキンソン氏は、ヨハネスブルグで観光客が「打ちのめされる」と予想する人もいた中、第１回テスト南アフリカ戦でのイングランドの勝利は「非常に大きい」と語った。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/cricket/articles/c39wwjej42jjo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-8532470455f8'
   data-themes='スポーツ'
   data-lang='en'
@@ -3176,50 +2643,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>バーンリー、アカウント遅延のため移籍禁止処分を受ける</h3><div class='summary'>バーンリーは年次決算の提出が遅れたため、移籍禁止処分を受けている。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/c9m22n6kzz5do?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-64121461d402'
-  data-themes='スポーツ'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='neutral'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-64121461d402')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Wimbledon expansion plans survive legal challenge</h3><div class='summary'>The All England Club wants to build 38 new tennis courts and an 8,000-seat stadium in Wimbledon.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>ウィンブルドンの拡張計画は法的異議申し立てを乗り越える</h3><div class='summary'>オールイングランド・クラブは、ウィンブルドンに38の新しいテニスコートと8,000席のスタジアムを建設したいと考えている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/c5744lry7g0po?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-157ddea82031'
-  data-themes='総合・国際'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-157ddea82031')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>US to host Billie Jean King Cup Finals from 2027</h3><div class='summary'>The Billie Jean King Cup Finals will move to the United States from 2027 in a multi-year deal, World Tennis announces.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>2027年から米国でビリー・ジーン・キングカップ決勝戦が開催される</h3><div class='summary'>ビリー・ジーン・キング・カップ・ファイナルズは、複数年契約で2027年から米国で開催されるとワールドテニスが発表した。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-d840c9220340'
@@ -3266,12 +2689,12 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/videos/cqlyyn8k2v4go?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-9c363bb5237f'
+  data-cardid='item-14ecf4b4627a'
   data-themes='スポーツ'
   data-lang='en'
   data-score='2'
   data-source='BBC Sport'
-  data-sentiment='bullish'
+  data-sentiment='neutral'
   data-importance='neutral'
   data-isnew='false'>
   <div class='card-top'>
@@ -3279,13 +2702,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
     <div class='card-lang-toggle'>
   <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
   <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-9c363bb5237f')">既読</button>
+  <button class='read-btn' onclick="markRead(this,'item-14ecf4b4627a')">既読</button>
 </div>
   </div>
-  <div class='lang-pane lang-en'><h3>Man City put five past Everton to keep pressure on leaders Chelsea</h3><div class='summary'>Manchester City produce a statement 5-1 win over Everton in the WSL, to close the gap on league leaders Chelsea to four points.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>マンシティはエヴァートンに5点差をつけ、首位チェルシーにプレッシャーをかけ続ける</h3><div class='summary'>マンチェスター・シティはWSLでエバートンに5-1で勝利し、リーグ首位のチェルシーとの勝ち点差を4に縮めた。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/videos/ckj00827ge0do?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <div class='lang-pane lang-en'><h3>Man Utd want Espanyol&#x27;s Fernandez - Tuesday&#x27;s gossip</h3><div class='summary'>Manchester United are interested in Espanyol striker Roberto Fernandez, Liverpool will not sell Rio Ngumoha and Arsenal want Danish midfielder Victor Froholdt.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>Man Utd want Espanyol&#x27;s Fernandez - Tuesday&#x27;s gossip</h3><div class='summary'>Manchester United are interested in Espanyol striker Roberto Fernandez, Liverpool will not sell Rio Ngumoha and Arsenal want Danish midfielder Victor Froholdt.</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/cm7885gnddp0o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-e6db43f79a37'
@@ -3310,6 +2733,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/c6177gn1ppw9o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-64121461d402'
+  data-themes='スポーツ'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-64121461d402')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Wimbledon expansion plans survive legal challenge</h3><div class='summary'>The All England Club wants to build 38 new tennis courts and an 8,000-seat stadium in Wimbledon.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>ウィンブルドンの拡張計画は法的異議申し立てを乗り越える</h3><div class='summary'>オールイングランド・クラブは、ウィンブルドンに38の新しいテニスコートと8,000席のスタジアムを建設したいと考えている。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/news/articles/c5744lry7g0po?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-028d0515e2f4'
   data-themes='文化・エンタメ'
   data-lang='en'
@@ -3332,6 +2777,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/cvp86877252eo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
+  data-cardid='item-157ddea82031'
+  data-themes='総合・国際'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-157ddea82031')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>US to host Billie Jean King Cup Finals from 2027</h3><div class='summary'>The Billie Jean King Cup Finals will move to the United States from 2027 in a multi-year deal, World Tennis announces.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>2027年から米国でビリー・ジーン・キングカップ決勝戦が開催される</h3><div class='summary'>ビリー・ジーン・キング・カップ・ファイナルズは、複数年契約で2027年から米国で開催されるとワールドテニスが発表した。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/tennis/articles/c6877g28vw4qo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
   data-cardid='item-4793be58122e'
   data-themes='テクノロジー'
   data-lang='en'
@@ -3352,72 +2819,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>ニュージーランドがオーストラリアに最後の勝利を収めた</h3><div class='summary'>アデレードでの古典的な最終時間のフィナーレでホストチームの抵抗を破り、体力の衰えたニュージーランドがオーストラリアに対して15年ぶりのテスト勝利を収めた。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/sport/cricket/articles/cmpqqjwe7918o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-0b2a6a56c466'
-  data-themes='スポーツ'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='neutral'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-0b2a6a56c466')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>After Fury-Joshua, British boxing heads into new era</h3><div class='summary'>After Anthony Joshua beat Tyson Fury, BBC Sport takes a look at what the future of British boxing holds in 2027.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>フューリー対ジョシュアの後、英国ボクシングは新たな時代へ</h3><div class='summary'>アンソニー・ジョシュアがタイソン・フューリーを破った後、BBCスポーツは2027年の英国ボクシングの未来を考察する。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/boxing/articles/c6eq4qvzqej9o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-8402f3c19da7'
-  data-themes='スポーツ'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='neutral'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-8402f3c19da7')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Professional &amp; disciplined England is just what was needed - Agnew</h3><div class='summary'>Stephen Fleming and Joe Root delivered the professional and disciplined performance England will have hoped for in the first Test win over South Africa, writes Jonathan Agnew.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>プロフェッショナルで規律あるイングランドはまさに必要なものだった - アグニュー</h3><div class='summary'>スティーブン・フレミングとジョー・ルートは、南アフリカに対する最初のテスト勝利でイングランドが望むであろうプロフェッショナルで規律あるパフォーマンスを披露した、とジョナサン・アグニューは書いている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/cricket/articles/cmy00nd86w46o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-627a273af6ca'
-  data-themes='スポーツ'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='neutral'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-627a273af6ca')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Man Utd bottom of the table at Christmas - what does history tell us?</h3><div class='summary'>Manchester United are bottom of the Premier League at Christmas - but what does history tell us about the significance of the festive table?</div></div>
-<div class='lang-pane lang-ja hidden'><h3>マンチェスター・ユナイテッドはクリスマスで最下位に - 歴史は何を教えてくれるのでしょうか?</h3><div class='summary'>マンチェスター・ユナイテッドはクリスマスの時点でプレミアリーグ最下位に沈んでいるが、歴史はお祝いのテーブルの重要性について何を語っているのだろうか？</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/c6jrrd7gr1d2o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-d2fdff283773'
@@ -3484,6 +2885,72 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>リバプールがスパーズを破り、ガクポ選手が2ゴールを決め、トップ2にプレッシャーを与え続けた</h3><div class='summary'>コディ・ガクポの二塁打により、リヴァプールは接戦の試合でトッテナムに2-1で勝利し、プレミアリーグで3位に浮上した。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/videos/cx8dvllr906vo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-0b2a6a56c466'
+  data-themes='スポーツ'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-0b2a6a56c466')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>After Fury-Joshua, British boxing heads into new era</h3><div class='summary'>After Anthony Joshua beat Tyson Fury, BBC Sport takes a look at what the future of British boxing holds in 2027.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>フューリー対ジョシュアの後、英国ボクシングは新たな時代へ</h3><div class='summary'>アンソニー・ジョシュアがタイソン・フューリーを破った後、BBCスポーツは2027年の英国ボクシングの未来を考察する。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/boxing/articles/c6eq4qvzqej9o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-8402f3c19da7'
+  data-themes='スポーツ'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-8402f3c19da7')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Professional &amp; disciplined England is just what was needed - Agnew</h3><div class='summary'>Stephen Fleming and Joe Root delivered the professional and disciplined performance England will have hoped for in the first Test win over South Africa, writes Jonathan Agnew.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>プロフェッショナルで規律あるイングランドはまさに必要なものだった - アグニュー</h3><div class='summary'>スティーブン・フレミングとジョー・ルートは、南アフリカに対する最初のテスト勝利でイングランドが望むであろうプロフェッショナルで規律あるパフォーマンスを披露した、とジョナサン・アグニューは書いている。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/cricket/articles/cmy00nd86w46o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-627a273af6ca'
+  data-themes='スポーツ'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-627a273af6ca')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Man Utd bottom of the table at Christmas - what does history tell us?</h3><div class='summary'>Manchester United are bottom of the Premier League at Christmas - but what does history tell us about the significance of the festive table?</div></div>
+<div class='lang-pane lang-ja hidden'><h3>マンチェスター・ユナイテッドはクリスマスで最下位に - 歴史は何を教えてくれるのでしょうか?</h3><div class='summary'>マンチェスター・ユナイテッドはクリスマスの時点でプレミアリーグ最下位に沈んでいるが、歴史はお祝いのテーブルの重要性について何を語っているのだろうか？</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/c6jrrd7gr1d2o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-e08262230cbd'
@@ -3574,28 +3041,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/boxing/articles/c30rkq4qnxp7o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-c0602910fa25'
-  data-themes='総合・国際'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-c0602910fa25')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Cacace could be Ireland&#x27;s greatest - Frampton</h3><div class='summary'>Former two-weight world champion Carl Frampton believes Anthony Cacace is one win away from being known as Ireland&#x27;s greatest ever men&#x27;s boxer.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>カカーセはアイルランド史上最高の選手になるかもしれない - フランプトン</h3><div class='summary'>元2階級世界チャンピオンのカール・フランプトンは、アンソニー・カカースがアイルランド史上最高の男子ボクサーとして知られるまであと1勝だと信じている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/boxing/articles/cqn77lrm0evno?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-eb946c012462'
   data-themes='スポーツ'
   data-lang='en'
@@ -3618,28 +3063,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/cm9wwjne728qo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-d64bbad4482d'
-  data-themes='スポーツ'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='neutral'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-d64bbad4482d')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Bayern confident of Ngumoha deal - Monday&#x27;s gossip</h3><div class='summary'>Bayern Munich believe they can convince Rio Ngumoha to leave Liverpool, Juventus want a permanent Nick Woltemade deal, Atletico Madrid are eyeing Amad Diallo, plus more.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>バイエルン、ングモハとの契約に自信 - 月曜日のゴシップ</h3><div class='summary'>バイエルン・ミュンヘンはリオ・ングモハにリヴァプール退団を説得できると信じており、ユベントスはニック・ウォルテマデとの完全契約を望んでおり、アトレティコ・マドリーはアマド・ディアロの獲得に注目している。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/cm366new5y0jo?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-0ca343288b8c'
   data-themes='テクノロジー'
   data-lang='en'
@@ -3660,6 +3083,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>私は誰ですか？今日のその他のクイズも</h3><div class='summary'>今日の Who Am I?、Five in Five、Brain Teaser でボールの知識をテストしてください。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/c5dj11e8xxxro?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-c0602910fa25'
+  data-themes='総合・国際'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='neutral'
+  data-importance='health_alert'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-c0602910fa25')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Cacace could be Ireland&#x27;s greatest - Frampton</h3><div class='summary'>Former two-weight world champion Carl Frampton believes Anthony Cacace is one win away from being known as Ireland&#x27;s greatest ever men&#x27;s boxer.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>カカーセはアイルランド史上最高の選手になるかもしれない - フランプトン</h3><div class='summary'>元2階級世界チャンピオンのカール・フランプトンは、アンソニー・カカースがアイルランド史上最高の男子ボクサーとして知られるまであと1勝だと信じている。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/boxing/articles/cqn77lrm0evno?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-d9eaf3d86653'
@@ -3706,50 +3151,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/c6800ekrn2j1o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-b2e9ddf07760'
-  data-themes='文化・エンタメ'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='neutral'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-b2e9ddf07760')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Top at Christmas - are McInnes&#x27; Rangers finally the real deal?</h3><div class='summary'>Rangers dismantled Hearts at Ibrox for a 17th win in 19 games - are they the team to beat in the Scottish Premiership title race?</div></div>
-<div class='lang-pane lang-ja hidden'><h3>クリスマスのトップ - マキネスのレンジャーズはついに本物なのか?</h3><div class='summary'>レンジャーズはアイブロックス戦でハーツを破り、19試合中17勝目を挙げた。スコットランド・プレミアシップのタイトル争いで勝つチームは彼らだろうか？</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#a29bfe22;border-color:#a29bfe;color:#a29bfe'>文化・エンタメ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/c62eedw4x7r8o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-687c013bd0d4'
-  data-themes='スポーツ'
-  data-lang='en'
-  data-score='2'
-  data-source='BBC Sport'
-  data-sentiment='neutral'
-  data-importance='neutral'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
-    <div class='card-lang-toggle'>
-  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
-  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
-  <button class='read-btn' onclick="markRead(this,'item-687c013bd0d4')">既読</button>
-</div>
-  </div>
-  <div class='lang-pane lang-en'><h3>Moyes questions desire as Everton&#x27;s season continues to drift</h3><div class='summary'>David Moyes questions desire of Everton as they slip to defeat at Nottingham Forest to extend their winless run.</div></div>
-<div class='lang-pane lang-ja hidden'><h3>エバートンのシーズンが漂い続ける中、モイーズ監督は要望に疑問を抱く</h3><div class='summary'>デビッド・モイーズ監督は、エヴァートンがノッティンガム・フォレスト戦で敗北を喫し、未勝利記録を伸ばす意欲に疑問を抱いている。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/articles/c6399kvl4re1o?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-6dc2ed8647d8'
   data-themes='文化・エンタメ'
   data-lang='en'
@@ -3792,6 +3193,28 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
 <div class='lang-pane lang-ja hidden'><h3>アントネッリの起源</h3><div class='summary'>新しいF1チャンピオン、キミ・アントネッリの物語。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.bbc.co.uk/iplayer/episode/m0034f4k/antonelli-origins?at_mid=GXn5Etshzw&amp;at_campaign=Antonelli_origins_sport_rail&amp;at_medium=display_ad&amp;at_campaign_type=owned&amp;at_nation=NET&amp;at_audience_id=SS&amp;at_product=iplayer&amp;at_brand=m002st4f&amp;at_ptr_name=bbc&amp;at_ptr_type=media&amp;at_format=image&amp;at_objective=consumption&amp;at_link_title=Antonelli_origins_sport_rail&amp;at_bbc_team=BBC&amp;at_creation=Antonelli_origins_sport_rail' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+</article>
+<article class='card item-card'
+  data-cardid='item-9c363bb5237f'
+  data-themes='スポーツ'
+  data-lang='en'
+  data-score='2'
+  data-source='BBC Sport'
+  data-sentiment='bullish'
+  data-importance='neutral'
+  data-isnew='false'>
+  <div class='card-top'>
+    <div class='card-meta'><span class='lang-badge en'>海外</span><span>BBC Sport</span><span></span></div>
+    <div class='card-lang-toggle'>
+  <button class='card-lang-btn active' data-l='en' onclick="switchCardLang(this,'en')">EN</button>
+  <button class='card-lang-btn' data-l='ja' onclick="switchCardLang(this,'ja')">JA</button>
+  <button class='read-btn' onclick="markRead(this,'item-9c363bb5237f')">既読</button>
+</div>
+  </div>
+  <div class='lang-pane lang-en'><h3>Man City put five past Everton to keep pressure on leaders Chelsea</h3><div class='summary'>Manchester City produce a statement 5-1 win over Everton in the WSL, to close the gap on league leaders Chelsea to four points.</div></div>
+<div class='lang-pane lang-ja hidden'><h3>マンシティはエヴァートンに5点差をつけ、首位チェルシーにプレッシャーをかけ続ける</h3><div class='summary'>マンチェスター・シティはWSLでエバートンに5-1で勝利し、リーグ首位のチェルシーとの勝ち点差を4に縮めた。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-neutral'>その他</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.bbc.co.uk/sport/football/videos/ckj00827ge0do?at_medium=RSS&amp;at_campaign=rss' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-0060c3cbce50'
@@ -4138,176 +3561,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015200331000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-53a0b5317f49'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-53a0b5317f49')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>「なりすまし広告」詐欺対策強化を 政府がSNS事業者に要請</h3><div class='summary'>SNS上で有名人の写真などを無断で使った「なりすまし広告」による詐欺の被害が相次ぐなか、政府は、SNSの運営事業者に対して、広告主の本人確認といった対策を強化するよう文書で要請しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260808/k10015199771000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-1aaee55d7172'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1aaee55d7172')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>国家公務員の月給 2年連続で3％超の引き上げを勧告 人事院</h3><div class='summary'>今年度の国家公務員の給与について、人事院は月給を3.51％引き上げるよう内閣と国会に勧告しました。3％を超える引き上げ率は2年連続で、若手職員に加えて中堅以上の処遇改善も求める内容となっています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199181000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-dea6ce9b6a06'
-  data-themes='テクノロジー'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-dea6ce9b6a06')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>声も権利保護の対象に 法務省の有識者検討会の報告書まとまる</h3><div class='summary'>生成AIが普及する中、法務省の有識者検討会は、著名人の名前や写真などを無断で使われない権利「パブリシティ権」について、声も保護の対象に含まれるなどとした報告書をまとめました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199061000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-52cc101aca9f'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='bullish'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-52cc101aca9f')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>公的年金積立金運用実績 四半期として過去最高の黒字 GPIF</h3><div class='summary'>公的年金の積立金を運用しているGPIF＝年金積立金管理運用独立行政法人は、ことし4月から6月までの運用実績が24兆円余りの黒字で、四半期としては過去最高になったと発表しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199351000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-fc3ef5ca8f06'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-fc3ef5ca8f06')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>福岡県議 現職アンケート 金銭授受「うわさ聞いた」半数近く</h3><div class='summary'>福岡県議会の正副議長ポストをめぐり、金銭授受があったと指摘されている問題などについて、NHKがすべての現職の県議会議員を対象にアンケートを行った結果、金銭のやり取りについて「うわさを聞いたことがある」と答えたのは回答したうちの半数近い40人だったことが分かりました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015198861000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-ac620952c32b'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-ac620952c32b')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>熊本地震の被害を「激甚災害」に指定 自治体の復旧費用支援へ</h3><div class='summary'>熊本県で最大震度7を観測した今回の熊本地震について、政府は7日の持ち回り閣議で「激甚災害」に指定し、復旧にかかる自治体の費用について支援することを決めました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015198971000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-1bc12514a191'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-1bc12514a191')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>福岡 県が議員などの不当な要求から職員を守る条例案提出方針</h3><div class='summary'>福岡県で県議会と県職員の関係が問題となる中、福岡県の服部知事は、議員などから不当な要求があった場合に職員を守るための条例案を来月開会する定例議会に提出する考えを示しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260807/k10015199151000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-7adaac52df2d'
-  data-themes='総合・国際'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-7adaac52df2d')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>広島原爆の日 被爆地の思いは NW9広内キャスター 現地から報告</h3><div class='summary'>広島に原爆が投下されてきょうで81年です。被爆者は高齢化が進み、年々減少しています。被爆の実相をどう伝え、核兵器のない世界を目指していくのか。祈りに包まれた被爆地の1日をニュースウオッチ9の広内キャスターが取材しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198471000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-79ae4c87d292'
-  data-themes='総合・国際'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-79ae4c87d292')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>広島原爆の日 被爆から81年 核兵器廃絶の訴え続く</h3><div class='summary'>広島に原爆が投下されて6日で81年です。世界で核による脅しや、核抑止力を強化しようとする動きがみられる中、被爆地・広島では、犠牲者を追悼するとともに、核兵器の廃絶を改めて国内外に訴える1日が続いています。記事の後半では、平和記念式典でのあいさつや平和への誓いのノーカット動画、全文も掲載しています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015197811000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-a511d9973669'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a511d9973669')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>熊本地震で政府対応など聴取 衆院災害対策特別委が理事懇談会</h3><div class='summary'>今回の地震を受けて、衆議院災害対策特別委員会の理事懇談会が開かれ、政府から被害の状況やこれまでの対応などについて聴き取りました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015198181000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-e9f89cf80b31'
   data-themes='政治・政策'
   data-lang='ja'
@@ -4340,40 +3593,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>参政 神谷代表 核兵器めぐる議論 “タブー視せずに”</h3><div class='summary'>核兵器をめぐる議論について、参政党の神谷代表は広島市で記者団に対し、国際状況が変化する中、タブー視せずに行うことが重要だという認識を示しました。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260806/k10015197661000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-c660f34121ab'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c660f34121ab')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>食料品消費税減税 政府が基本方針決定 来年4月から2年間1％に</h3><div class='summary'>食料品の消費税減税について、政府は、5日の臨時閣議で、来年4月から2年間、税率を1％に引き下げるなどとした基本方針を決定しました。決定された基本方針では、中低所得の人などの税や社会保険料の負担軽減を図っていく必要性などとともに、今後の減税や給付措置の進め方が明記されています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015197191000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-6ffd0a4d5c1a'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='bullish'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-6ffd0a4d5c1a')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>福岡 正副議長ポストめぐる問題 県議会が第三者委設置を決定</h3><div class='summary'>福岡県議会は、正副議長ポストをめぐり、金銭授受があったと指摘されている問題について、日本弁護士連合会のガイドラインに基づく第三者委員会を設置して事実関係を調査することを決めました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015197401000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-b88378834b76'
@@ -4427,25 +3646,8 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015196581000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-84058ef1065e'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='bullish'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-84058ef1065e')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>福岡県議会 藏内議長 第三者委員会設置し調査の意向を固める</h3><div class='summary'>福岡県議会の正副議長ポストをめぐり、金銭授受があったと指摘されている問題で、藏内勇夫議長は日本弁護士連合会のガイドラインに基づく第三者委員会を設置して事実関係を調査する意向を固め、5日、県議会の主要な会派に説明する方針です。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260805/k10015196751000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-8417c61a8a39'
-  data-themes='政治・政策'
+  data-cardid='item-7169e61dd829'
+  data-themes='スポーツ'
   data-lang='ja'
   data-score='2'
   data-source='NHK 政治'
@@ -4454,62 +3656,11 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   data-isnew='false'>
   <div class='card-top'>
     <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-8417c61a8a39')">既読</button></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-7169e61dd829')">既読</button></div>
   </div>
-  <div class='lang-pane lang-ja'><h3>熊本地震 7日にも「激甚災害」指定を閣議決定へ調整 政府</h3><div class='summary'>今回の熊本地震について、政府は今週7日にも「激甚災害」への指定を閣議決定する方向で調整を進めています。「激甚災害」への指定で国が復旧にかかる費用を支援することになり、政府は、被災地の迅速な復旧につなげたい考えです。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015196471000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-179e755b55f3'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-179e755b55f3')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>高市首相 “消費税減税 来月税制大綱決定し法案提出に万全を”</h3><div class='summary'>食料品の消費税減税をめぐって、高市総理大臣は、自民党の役員会で2027年4月から2年間、1％に引き下げるなどとした方針に沿って制度設計を進め、9月には税制改正大綱をとりまとめ、必要な法案の臨時国会への提出に向けて万全を期すよう指示しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195701000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-fb5916ffbc5e'
-  data-themes='総合・国際'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='health_alert'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-fb5916ffbc5e')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>農林水産物 食品の輸出額 上半期2年連続で過去最高に</h3><div class='summary'>ことし6月までの半年間の農林水産物と食品の輸出額は8977億円と、上半期として2年連続で過去最高を更新しました。農林水産省は、海外の抹茶ブームを追い風に「緑茶」が増えるなど、日本食への関心の高まりが輸出を後押ししたとしています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#4ea1ff22;border-color:#4ea1ff;color:#4ea1ff'>総合・国際</span><span class='tag tag-usd-strong'>総合・国際</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195821000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-4fa918503abd'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-4fa918503abd')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>外国人の永住許可 世帯年収が日本人の平均上回る水準かを考慮</h3><div class='summary'>政府は外国人の永住許可の判断を適切に行っていくため、審査の要件を具体化するガイドラインの改定案をまとめました。収入については世帯年収が日本人の平均を上回る水準に継続して達しているかを考慮するなどとしています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195731000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <div class='lang-pane lang-ja'><h3>五輪メダル10個獲得 高木美帆さんに国民栄誉賞を授与</h3><div class='summary'>スピードスケート女子でオリンピックの日本の女子選手で最多となる10個のメダルを獲得した高木美帆さんに、総理大臣官邸で国民栄誉賞が授与されました。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#74b9ff22;border-color:#74b9ff;color:#74b9ff'>スポーツ</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195881000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-9777abcb79d1'
@@ -4546,23 +3697,6 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195671000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-a33678273f68'
-  data-themes='政治・政策'
-  data-lang='ja'
-  data-score='2'
-  data-source='NHK 政治'
-  data-sentiment='neutral'
-  data-importance='breed_adoption'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-a33678273f68')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>熊本地震 プッシュ型支援進める 予備費で予算確保も 政府</h3><div class='summary'>今回の地震は4日で発生から1週間となります。政府は猛暑の中、避難生活の長期化も見込まれるとして、引き続きプッシュ型で飲料水や簡易型のクーラーなどの物資を被災地に届けるとともに、4日に今年度予算の予備費の使用を決定し、必要な予算を確保することにしています。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195331000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
   data-cardid='item-bc21116339a1'
   data-themes='政治・政策'
   data-lang='ja'
@@ -4580,38 +3714,38 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260804/k10015195321000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-c2d79e1e407b'
-  data-themes='政治・政策'
+  data-cardid='item-58e8c3760ae0'
+  data-themes='テクノロジー'
   data-lang='ja'
   data-score='2'
-  data-source='NHK 政治'
+  data-source='ITmedia NEWS'
   data-sentiment='neutral'
-  data-importance='breed_adoption'
+  data-importance='training_behavior'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-c2d79e1e407b')">既読</button></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-58e8c3760ae0')">既読</button></div>
   </div>
-  <div class='lang-pane lang-ja'><h3>福岡 自民党県議団会長 パーティーめぐる発言で会長辞任の意向</h3><div class='summary'>今回の熊本地震が発生した直後の先月28日の夜に、政治資金パーティーを開催し、その後「やってよかった」などと発言した、福岡県議会の最大会派、自民党県議団の松尾統章会長は「私の発言で多くの方に不快な思いをさせた」などと述べ、会長の職を辞任する意向を明らかにしました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015195271000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <div class='lang-pane lang-ja'><h3>ファンケルのECサイトにまた不正アクセス 67万人の個人情報閲覧される</h3><div class='summary'>10月にも不正アクセスによる大規模な会員情報漏えいがあったが、今回も前回も、不正アクセスを受けた経路など詳細は開示していない。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/22/2000004266/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
-  data-cardid='item-0aef55d9c2a4'
-  data-themes='政治・政策'
+  data-cardid='item-3d6f52ac7c7e'
+  data-themes='テクノロジー'
   data-lang='ja'
   data-score='2'
-  data-source='NHK 政治'
+  data-source='ITmedia NEWS'
   data-sentiment='bullish'
-  data-importance='breed_adoption'
+  data-importance='training_behavior'
   data-isnew='false'>
   <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>NHK 政治</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-0aef55d9c2a4')">既読</button></div>
+    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
+    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-3d6f52ac7c7e')">既読</button></div>
   </div>
-  <div class='lang-pane lang-ja'><h3>消費税減税 自民合同会議 賛否両論も税調会長に対応一任</h3><div class='summary'>食料品の消費税減税をめぐり、自民党は税制調査会などの合同会議を開き、来年4月から2年間、税率を1％に引き下げるなどとした政府の基本方針案について意見を交わしました。賛否両論が出ましたが、最終的に今後の対応を小野寺税制調査会長に一任しました。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#f39c1222;border-color:#f39c12;color:#f39c12'>政治・政策</span><span class='tag tag-jpy-weak'>政治・政策</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='http://www3.nhk.or.jp/news/html/20260803/k10015194991000.html' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
+  <div class='lang-pane lang-ja'><h3>Anthropic、「Claude Opus 5.6」と「Sonnet 5.6」を公開 価格は据え置き、年末年始は利用枠が2倍に</h3><div class='summary'>Anthropicは、「Claude Opus 5.6」と「Sonnet 5.6」を公開した。API価格は据え置きつつ性能を高め、無料プランでもSonnet 5.6を使える。「Claude 3D Builds」β版や改定版「Constitution」も発表し、年末年始は有料プランの利用枠を実質2倍にする。</div></div>
+  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
+  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/22/2000004265/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article>
 <article class='card item-card'
   data-cardid='item-85beaf347a5e'
@@ -5173,42 +4307,8 @@ footer{max-width:1480px;margin:0 auto;padding:0 20px 28px;color:var(--muted);fon
   <div class='lang-pane lang-ja'><h3>Claude、ほぼ全てのPCアプリに声で文章を入力できる「クイック入力」 対面会話の音声翻訳も</h3><div class='summary'>Anthropicは、デスクトップ版「Claude」に、ほぼ全てのPCアプリやWebサイトで音声入力や文章編集ができるβ版機能「クイック入力」を追加したと発表した。無料プランでも利用できる。スマホアプリには50言語対応の対面リアルタイム翻訳も加わったほか、音声入力は60言語、音声モードは50言語に拡大した。</div></div>
   <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
   <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/18/2000004168/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-078f32f5d921'
-  data-themes='テクノロジー'
-  data-lang='ja'
-  data-score='2'
-  data-source='ITmedia NEWS'
-  data-sentiment='bullish'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-078f32f5d921')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>ソニー銀行に不正アクセス、121人分の口座番号が漏えい 氏名や住所も</h3><div class='summary'>ソニー銀行は12月17日、Webサイトへの不正アクセスで、顧客121人分の氏名や住所、口座番号などが漏えいしたと発表した。同行は該当機能の修正を終えており、今回の件に起因する不正取引は確認していない。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-bullish'>参考</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/17/2000004153/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
-</article>
-<article class='card item-card'
-  data-cardid='item-b4ee77e48d3a'
-  data-themes='テクノロジー'
-  data-lang='ja'
-  data-score='2'
-  data-source='ITmedia NEWS'
-  data-sentiment='neutral'
-  data-importance='training_behavior'
-  data-isnew='false'>
-  <div class='card-top'>
-    <div class='card-meta'><span class='lang-badge ja'>国内</span><span>ITmedia NEWS</span><span></span></div>
-    <div class='card-lang-toggle'><button class='read-btn' onclick="markRead(this,'item-b4ee77e48d3a')">既読</button></div>
-  </div>
-  <div class='lang-pane lang-ja'><h3>PHP「緊急」脆弱性でサービス一時停止、官民に広がる シャドバやコドモン、図書館や消防サイトも</h3><div class='summary'>PHPの「緊急」脆弱性の修正は、10月の「PHP2Shell」以来3カ月連続。脆弱性の修正に合わせ、サービスを止めてメンテナンスする動きが恒例になりつつある。</div></div>
-  <div class='tags'><span class='tag tag-theme' style='background:#2ecc7122;border-color:#2ecc71;color:#2ecc71'>テクノロジー</span><span class='tag tag-jpy-strong'>テクノロジー</span><span class='tag tag-neutral'>Neutral</span><span class='tag tag-score2'>★2</span></div>
-  <a class='open-btn' href='https://www.itmedia.co.jp/news/article/2612/17/2000004148/' target='_blank' rel='noopener noreferrer'>記事を開く →</a>
 </article></div>
-</div><footer>Smart News Viewer — Generated at 2026-12-22 05:46</footer></body></html>
+</div><footer>Smart News Viewer — Generated at 2026-12-22 09:15</footer></body></html>
 <script>
 var pageLang = 'en';
 function setPageLang(lang) {
