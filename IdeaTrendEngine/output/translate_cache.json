@@ -1153,5 +1153,15 @@
   "We are investigating a security incident affecting the Gem platform": "Gem プラットフォームに影響を与えるセキュリティ インシデントを調査中です",
   "Project Skymetal: Incrementally Porting Bazel from Java to Rust": "プロジェクト Skymetal: Bazel を Java から Rust に段階的に移植",
   "Midnight in Hanoi": "ハノイの真夜中",
-  "CosyAI: Cooperative Self-Hosting": "CosyAI: 協調型セルフホスティング"
+  "CosyAI: Cooperative Self-Hosting": "CosyAI: 協調型セルフホスティング",
+  "Is buffer overflow detection already clean in Qwen3-32B?": "Qwen3-32B ではバッファ オーバーフロー検出はすでにクリーンになっていますか?",
+  "UK Pirate Radio – Archive of British pirate radio stations": "UK Pirate Radio – 英国の海賊ラジオ局のアーカイブ",
+  "The Art of the Holzhausen": "ホルツハウゼンの芸術",
+  "Show HN: An ESP32 Car Gauge": "Show HN: ESP32 カーゲージ",
+  "Filling arbitrary shapes with non-overlapping procedural floral patterns": "任意の形状を重複しない手続き型の花柄で埋める",
+  "Ask HN: How Would AI Smell?": "HN に質問: AI はどのように匂いを嗅ぎますか?",
+  "Chia Amisola: There Are No Gardens on the Internet": "キア・アミソラ: インターネット上に庭園はない",
+  "Rethinking the Linux desktop as a terminal multiplexer": "Linux デスクトップをターミナル マルチプレクサとして再考する",
+  "How BART Works": "BARTの仕組み",
+  "Offline 2026 IRS Schedule C bank CSV categorizer (MIT Python, zero deps)": "オフライン 2026 IRS スケジュール C バンク CSV カテゴライザ (MIT Python、ゼロ deps)"
 }
